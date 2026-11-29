@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Surprise et mémoire : carte des études</title>
+<meta name="author" content="Nicolas Martin Dibot, Marine Lunven">
 <meta name="description" content="Carte des études qui ont testé l'effet de la surprise sur la mémoire, de l'article publié aux données brutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,11 +39,16 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
 a { color: inherit; text-underline-offset: 2px; }
 .page { max-width: 1560px; margin: 0 auto; padding: 0 28px; }
-.grille { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 12px 36px; align-items: start; min-height: 100vh; }
-.texte { padding: 44px 0 28px; }
+.grille { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 12px 36px; align-items: start; min-height: 100vh; }
+.texte { padding: 36px 0 28px; }
 .repere { color: var(--encre-3); font-size: 13px; margin: 0 0 22px; }
 h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; font-weight: 650; font-stretch: 88%; letter-spacing: -.01em; margin: 0 0 16px; }
+.auteurs { margin: -4px 0 12px; }
+.auteurs b { font-weight: 600; }
+.auteurs span { display: block; color: var(--encre-2); font-size: 13.5px; }
 .chapeau { color: var(--encre-2); margin: 0 0 12px; max-width: 42ch; }
+.tutelles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 0 0 18px; padding: 10px 14px; background: #fff; border: 1px solid var(--filet); border-radius: 4px; }
+.tutelles img { display: block; width: auto; }
 h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8px; }
 .niveaux { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
 .niveaux li { border-bottom: 1px solid var(--filet); }
@@ -122,8 +128,16 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
 <div class="page">
   <div class="grille">
     <section class="texte">
-      <p class="repere">Surprise et mémoire · état au <span id="date"></span> · résultats provisoires</p>
+      <p class="repere">Surprise et mémoire · état au <span id="date"></span></p>
       <h1>La surprise aide-t-elle à mémoriser ?</h1>
+      <p class="auteurs"><b>Nicolas Martin Dibot et Marine Lunven</b><span>TRACeR · ENS-PSL · Inserm · UPEC · AP-HP</span></p>
+      <div class="tutelles" aria-label="Tutelles">
+        <img src="logos/tracer.svg" alt="TRACeR" style="height:19px">
+        <img src="logos/ens-psl.svg" alt="École normale supérieure - PSL" style="height:46px">
+        <img src="logos/inserm.svg" alt="Inserm" style="height:28px">
+        <img src="logos/upec.svg" alt="Université Paris-Est Créteil" style="height:28px">
+        <img src="logos/aphp.png" alt="Assistance publique - Hôpitaux de Paris" style="height:16px">
+      </div>
       <p class="chapeau">On dit qu'on retient mieux ce qui nous a surpris. Des dizaines d'équipes l'ont testé, avec des tâches très différentes, et leurs conclusions ne s'accordent pas.</p>
       <p class="chapeau">Cette carte range toutes les études retrouvées selon ce qu'on peut en tirer. Chaque anneau est contenu dans le précédent : plus on va vers le centre, plus la comparaison entre études est directe.</p>
 
@@ -310,7 +324,7 @@ const TEXTES = {
   3: { titre: "Données ouvertes", chiffre: `${fr(N3.etudes)} articles`, court: "Les données brutes sont en ligne : on refait l'analyse.",
        long: [`${fr(N3.etudes)} articles ont mis leurs données en ligne : ${fr(N3.jeux)} jeux de données, ${fr(N3.participants)} participants, ${fr(N3.paradigmes)} tâches différentes.`,
               "Chaque jeu est réanalysé essai par essai avec le même modèle statistique, après avoir retrouvé le résultat principal de l'article.",
-              `Effet moyen de la surprise : ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}), sur une échelle où 0,10 serait le plus petit effet digne d'intérêt.`] },
+              `Effet moyen de la surprise : ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}).`] },
   4: { titre: "Mesure commune", chiffre: `${fr(N4.etudes)} articles`, court: "Un même modèle de langue note la surprise, sur une seule échelle.",
        long: [`Dans ${fr(N4.jeux)} jeux de données (${fr(N4.participants)} participants), un modèle de langue ouvert observe la tâche comme le participant et note la surprise de chaque essai de 0 à 1.`,
               "La surprise est ainsi mesurée avec la même règle dans toutes les tâches, ce qui permet de les comparer.",
@@ -436,16 +450,14 @@ const trois = document.getElementById("trois");
 const bloc = (v, t) => { const d = h("div", null, null, trois); h("div", v, "valeur", d); h("p", t, null, d); };
 const po = 100 * N1.ouvertes.aide / N1.ouvertes.total, pn = 100 * N1.non_ouvertes.aide / N1.non_ouvertes.total;
 bloc(`${fr(po)} % contre ${fr(pn)} %`, `Part des expériences qui concluent « la surprise aide » : ${fr(N1.ouvertes.aide)} sur ${fr(N1.ouvertes.total)} dans les études à données ouvertes (les deux anneaux du centre), ${fr(N1.non_ouvertes.aide)} sur ${fr(N1.non_ouvertes.total)} dans les autres. Les études qui partagent leurs données ne sont pas un échantillon quelconque de la littérature.`);
-bloc(signe(N3.non_signee.effet, 3), `Effet moyen de la surprise sur la mémoire dans les ${fr(N3.jeux)} jeux de données réanalysés (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}). Positif, mais très en dessous de 0,10, le plus petit effet jugé digne d'intérêt avant l'analyse.`);
+bloc(signe(N3.non_signee.effet, 3), `Effet moyen de la surprise sur la mémoire dans les ${fr(N3.jeux)} jeux de données réanalysés (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}).`);
 bloc(`${signe(TH.pente)} à ${signe(TB.pente)}`, `Effet selon la tâche quand la surprise est mesurée avec la même règle partout (tâches couvertes par au moins deux jeux de données) : très positif pour « ${TH.nom} », négatif pour « ${TB.nom} ». Les désaccords entre études ne viennent donc pas seulement de la façon de mesurer la surprise.`);
 
 [`Recherche dans PubMed, OpenAlex, Web of Science et APA PsycNet : ${fr(D.flux.brutes)} notices, ${fr(D.flux.uniques)} une fois les doublons retirés, ${fr(D.flux.resumes_lus)} résumés lus, ${fr(N1.etudes)} études retenues.`,
  "Une expérience est retenue si la surprise y varie d'un essai à l'autre (ou y est mesurée), si la mémoire de l'élément rencontré à ce moment est testée ensuite, et si les participants n'ont pas de trouble neurologique ou psychiatrique.",
  "La couleur d'un point reprend la conclusion des auteurs sur la surprise « non signée » (surprenant ou non, quel que soit le sens). Elle ne dit rien de la taille de l'effet.",
  "Une étude est placée dans l'anneau le plus central qu'elle atteint. Ses expériences sont réparties entre les familles de tâches selon leur type.",
- "Le relevé des conclusions publiées a été fait avec l'aide d'un modèle de langue, puis relu sur un échantillon tiré au hasard et sur toutes les lignes incertaines. Il n'a pas encore été doublé par un second lecteur humain.",
- `${fr(N1.resume)} études ne sont lues que sur leur résumé, ce qui tend à faire pencher leur conclusion vers « la surprise aide ».`,
- "Résultats provisoires, non publiés et non relus par des pairs. Les nombres peuvent encore changer."].forEach(t => h("li", t, null, document.getElementById("notes")));
+ `${fr(N1.resume)} études ne sont lues que sur leur résumé, ce qui tend à faire pencher leur conclusion vers « la surprise aide ».`].forEach(t => h("li", t, null, document.getElementById("notes")));
 
 const table = document.getElementById("liste"), th = h("tr", null, null, h("thead", null, null, table));
 ["Étude", "Titre", "Tâche", "Niveau atteint", "Texte lu", "Conclusion publiée"].forEach(t => h("th", t, null, th));

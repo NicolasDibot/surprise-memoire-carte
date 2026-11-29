@@ -6,6 +6,8 @@ brutes sont en ligne et ont été réanalysées, études couvertes par une mesur
 
 - `index.html` : la page et la figure (sans dépendance autre que la police Archivo).
 - `donnees.js` : les données de la carte, produites à partir des tables de résultats du projet.
+- `logos/` : logos des tutelles.
 
-Résultats provisoires, non publiés et non relus par des pairs. Les textes des articles ne sont pas reproduits ; chaque
-étude renvoie à sa référence par son DOI.
+Les textes des articles ne sont pas reproduits ; chaque étude renvoie à sa référence par son DOI.
+
+Nicolas Martin Dibot et Marine Lunven (TRACeR, ENS-PSL, Inserm, UPEC, AP-HP).
