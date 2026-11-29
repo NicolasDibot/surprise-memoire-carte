@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Surprise et mémoire : carte des études</title>
+<meta name="description" content="Carte des études qui ont testé l'effet de la surprise sur la mémoire, de l'article publié aux données brutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --fond: #f6f7f9; --encre: #12161a; --encre-2: #4a5158; --encre-3: #7d858d; --filet: #dde1e5;
+  --a1: #eef1f4; --a2: #e7ebef; --a3: #dfe4e9; --a4: #d6dde4;
+  --aide: #2a78d6; --nuit: #d4501c; --aucun: #a7aeb5; --creux: #868e96; --poussiere: #c2c8ce;
+  --carte: #ffffff; --ombre: 0 10px 34px rgba(18, 22, 26, .14), 0 1px 3px rgba(18, 22, 26, .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --fond: #14171a; --encre: #eceef0; --encre-2: #b9bfc5; --encre-3: #858c94; --filet: #2a2f34;
+    --a1: #1a1e22; --a2: #1f2429; --a3: #262c32; --a4: #2e353c;
+    --aide: #3987e5; --nuit: #d95926; --aucun: #6c737b; --creux: #7b828a; --poussiere: #394047;
+    --carte: #1d2125; --ombre: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #14171a; --encre: #eceef0; --encre-2: #b9bfc5; --encre-3: #858c94; --filet: #2a2f34;
+  --a1: #1a1e22; --a2: #1f2429; --a3: #262c32; --a4: #2e353c;
+  --aide: #3987e5; --nuit: #d95926; --aucun: #6c737b; --creux: #7b828a; --poussiere: #394047;
+  --carte: #1d2125; --ombre: 0 10px 34px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
+a { color: inherit; text-underline-offset: 2px; }
+.page { max-width: 1560px; margin: 0 auto; padding: 0 28px; }
+.grille { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 12px 36px; align-items: start; min-height: 100vh; }
+.texte { padding: 44px 0 28px; }
+.repere { color: var(--encre-3); font-size: 13px; margin: 0 0 22px; }
+h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; font-weight: 650; font-stretch: 88%; letter-spacing: -.01em; margin: 0 0 16px; }
+.chapeau { color: var(--encre-2); margin: 0 0 12px; max-width: 42ch; }
+h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8px; }
+.niveaux { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.niveaux li { border-bottom: 1px solid var(--filet); }
+.niveau { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 4px 9px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.niveau svg { grid-row: span 2; }
+.niveau b { font-weight: 600; }
+.niveau .chiffre { font-weight: 600; font-variant-numeric: tabular-nums; }
+.niveau small { grid-column: 2 / 4; color: var(--encre-2); font-size: 13px; line-height: 1.35; }
+.niveau:hover b, .niveau:focus-visible b, .niveau.actif b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.niveau:focus-visible, .puce:focus-visible, summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.legende { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
+.legende li { display: flex; align-items: center; gap: 8px; }
+.legende svg { flex: none; }
+.aide { margin: 18px 0 0; font-size: 13px; color: var(--encre-3); max-width: 44ch; }
+#fiche h3 { margin: 0 0 5px; font-size: 15px; font-weight: 650; }
+#fiche p { margin: 0 0 6px; color: var(--encre-2); }
+#fiche ul.sous { margin: 4px 0 0; padding-left: 16px; color: var(--encre-2); }
+#fiche .grand { color: var(--encre); font-weight: 600; }
+.figure { position: sticky; top: 0; padding: 14px 0 6px; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; min-height: 34px; font-size: 13px; color: var(--encre-3); }
+.puce { font: inherit; font-size: 13px; color: var(--encre-2); background: none; border: 1px solid var(--filet); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.puce[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 62px); margin: 0 auto; }
+#carte text { font-family: inherit; fill: var(--encre-2); }
+.anneau { transition: opacity .25s; }
+.pt { transition: opacity .25s; }
+.pt.eteint { opacity: .13; }
+.zone.eteinte { opacity: .45; }
+.pt .cible { fill: transparent; cursor: pointer; }
+.pt.survol .marque { stroke: var(--encre); stroke-width: 1.6; }
+.etiq-famille { font-size: 14.5px; font-weight: 550; cursor: default; }
+.etiq-famille .n { fill: var(--encre-3); font-weight: 400; }
+.etiq-anneau { font-size: 11.5px; fill: var(--encre-3); pointer-events: none; }
+.etiq-halo { font-size: 12px; fill: var(--encre-3); }
+#fiche { position: fixed; z-index: 5; width: min(390px, calc(100vw - 24px)); background: var(--carte); color: var(--encre); border-radius: 6px; box-shadow: var(--ombre); padding: 14px 16px 12px; font-size: 13px; line-height: 1.42; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+#fiche.visible { opacity: 1; transform: none; }
+#fiche.epinglee { pointer-events: auto; }
+#fiche .qui { font-weight: 650; font-size: 15px; }
+#fiche .ou { color: var(--encre-3); }
+#fiche .titre { margin: 3px 0 8px; color: var(--encre-2); }
+#fiche .etapes { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+#fiche .etapes li { border: 1px solid var(--filet); border-radius: 3px; padding: 0 6px; font-size: 12px; color: var(--encre-3); }
+#fiche .etapes li.oui { color: var(--encre); border-color: var(--encre-3); }
+#fiche h4 { margin: 8px 0 3px; font-size: 12px; font-weight: 600; color: var(--encre-3); }
+#fiche table { border-collapse: collapse; width: 100%; }
+#fiche td { padding: 1.5px 8px 1.5px 0; vertical-align: top; }
+#fiche td:last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#fiche tr.ici td { font-weight: 600; }
+#fiche .gris { color: var(--encre-3); }
+#fiche .pied { margin-top: 8px; color: var(--encre-3); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; }
+.pastille { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.suite { border-top: 1px solid var(--filet); padding: 30px 0 10px; }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.trois .valeur { font-size: clamp(28px, 3vw, 40px); font-weight: 650; font-stretch: 88%; line-height: 1.1; }
+.trois p { margin: 6px 0 0; color: var(--encre-2); max-width: 44ch; }
+.notes { columns: 2; column-gap: 36px; color: var(--encre-2); font-size: 14px; padding: 0 0 0 18px; margin: 8px 0 22px; }
+.notes li { break-inside: avoid; margin-bottom: 6px; }
+details { border-top: 1px solid var(--filet); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.liste { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.liste th { text-align: left; font-weight: 600; color: var(--encre-3); border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; }
+.liste td { border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; vertical-align: top; }
+footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
+@media (max-width: 980px) {
+  .grille { grid-template-columns: 1fr; min-height: 0; }
+  .figure { position: static; }
+  .texte { padding: 28px 0 0; }
+  #carte { max-height: none; }
+  .trois { grid-template-columns: 1fr; gap: 18px; }
+  .notes { columns: 1; }
+  .page { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="grille">
+    <section class="texte">
+      <p class="repere">Surprise et mémoire · état au <span id="date"></span> · résultats provisoires</p>
+      <h1>La surprise aide-t-elle à mémoriser ?</h1>
+      <p class="chapeau">On dit qu'on retient mieux ce qui nous a surpris. Des dizaines d'équipes l'ont testé, avec des tâches très différentes, et leurs conclusions ne s'accordent pas.</p>
+      <p class="chapeau">Cette carte range toutes les études retrouvées selon ce qu'on peut en tirer. Chaque anneau est contenu dans le précédent : plus on va vers le centre, plus la comparaison entre études est directe.</p>
+
+      <h2>Quatre niveaux, du plus large au plus précis</h2>
+      <ol class="niveaux" id="niveaux"></ol>
+
+      <h2>Un point = une expérience. Sa couleur = ce que concluent ses auteurs</h2>
+      <ul class="legende" id="legende"></ul>
+
+      <p class="aide">Passer la souris sur un point, sur le nom d'une famille de tâches ou sur un niveau. Un clic sur un point garde sa fiche ouverte.</p>
+    </section>
+
+    <section class="figure">
+      <div class="puces" role="group" aria-label="Mettre en avant">
+        <span>Mettre en avant</span>
+        <button class="puce" data-filtre="tout" aria-pressed="true">tout</button>
+        <button class="puce" data-filtre="resume" aria-pressed="false">lues sur résumé seulement</button>
+        <button class="puce" data-filtre="stat" aria-pressed="false">statistique publiée utilisable</button>
+        <button class="puce" data-filtre="prereg" aria-pressed="false">préenregistrées</button>
+      </div>
+      <svg id="carte" viewBox="0 0 1240 1240" role="img" aria-label="Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page."></svg>
+    </section>
+  </div>
+
+  <section class="suite">
+    <h2 style="margin-top:0">Ce que la carte laisse voir</h2>
+    <div class="trois" id="trois"></div>
+  </section>
+
+  <section class="suite">
+    <h2 style="margin-top:0">Comment la carte est faite, et ses limites</h2>
+    <ul class="notes" id="notes"></ul>
+    <details>
+      <summary>Voir la liste des études</summary>
+      <table class="liste" id="liste"></table>
+    </details>
+  </section>
+
+  <footer>Carte construite à partir des tables de résultats du projet. Les textes des articles ne sont pas reproduits ici ; chaque étude renvoie à sa référence.</footer>
+</div>
+<div id="fiche" role="tooltip"></div>
+
+<script src="donnees.js"></script>
+<script>
+(() => {
+"use strict";
+const D = window.CARTE, NS = "http://www.w3.org/2000/svg";
+const fr = (x, d = 0) => Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const signe = (x, d = 2) => (x > 0 ? "+" : x < 0 ? "−" : "") + fr(Math.abs(x), d);
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const h = (tag, txt, cls, parent) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; };
+const NV = D.niveaux, N1 = NV["1"], N2 = NV["2"], N3 = NV["3"], N4 = NV["4"];
+document.getElementById("date").textContent = new Date(D.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+// ---------- les points : une expérience éligible, ou une marque par étude sans expérience éligible ----------
+const ORDRE = ["aide", "mixte", "U", "U inversé", "aucun", "nuit", "non testé", "en doute", "non éligible"];
+const GROUPE = s => s === "aide" ? "aide" : s === "nuit" ? "nuit" : s === "aucun" ? "aucun" : (s === "mixte" || s === "U" || s === "U inversé") ? "mixte" : s === "non testé" ? "creux" : "hors";
+const pts = [];
+D.etudes.forEach(e => {
+  if (e.experiences.length) e.experiences.forEach((x, j) => pts.push({ e, x, j, fam: x.fam, niv: e.niveau, sens: x.sens }));
+  else pts.push({ e, x: null, j: -1, fam: e.famille, niv: e.niveau, sens: e.sens });
+});
+
+// ---------- géométrie : anneaux (aire selon le nombre de points) et secteurs (familles de tâches) ----------
+const W = 1240, CX = W / 2, CY = W / 2, R0 = 62, R = 470, GOUT = 36;
+const P = (r, a) => [CX + r * Math.sin(a * Math.PI / 180), CY - r * Math.cos(a * Math.PI / 180)];
+const fams = D.familles.map(f => ({ ...f, n: pts.filter(p => p.fam === f.cle).length }));
+// Partage de la place : l'aire de chaque anneau et l'angle de chaque famille sont ajustés l'un sur l'autre pour que la case
+// la plus chargée (anneau × famille) soit la moins serrée possible ; un plancher évite les anneaux ou secteurs trop minces.
+const NIV = [4, 3, 2, 1], compte = (k, f) => pts.filter(p => p.niv === k && p.fam === f.cle).length, POIDS = { 4: 1.45, 3: 1.2, 2: 1, 1: 1 };
+let aire = NIV.map(() => 0.25), angle = fams.map(() => 1 / fams.length);
+const norme = v => { const t = v.reduce((x, y) => x + y, 0); return v.map(x => x / t); };
+for (let it = 0; it < 60; it++) {
+  aire = norme(NIV.map((k, i) => Math.max(0.13, ...fams.map((f, j) => POIDS[k] * compte(k, f) / angle[j] / 1000))));
+  angle = norme(fams.map((f, j) => Math.max(0.075, ...NIV.map((k, i) => POIDS[k] * compte(k, f) / aire[i] / 1000))));
+}
+let cum = 0; const bornes = [R0];
+aire.forEach(x => { cum += x; bornes.push(Math.sqrt(R0 * R0 + (R * R - R0 * R0) * cum)); });
+bornes[4] = R;
+const rayon = { 4: [bornes[0], bornes[1]], 3: [bornes[1], bornes[2]], 2: [bornes[2], bornes[3]], 1: [bornes[3], bornes[4]] };
+const dispo = 360 - GOUT; let a = GOUT / 2;
+fams.forEach((f, j) => { f.a0 = a; a += dispo * angle[j]; f.a1 = a; f.am = (f.a0 + f.a1) / 2; });
+
+const arc = (r, a0, a1, sens = 1) => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${sens} ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+const secteur = (r0, r1, a0, a1) => { const [x0, y0] = P(r1, a0), [x1, y1] = P(r1, a1), [x2, y2] = P(r0, a1), [x3, y3] = P(r0, a0), g = a1 - a0 > 180 ? 1 : 0;
+  return `M${x0} ${y0}A${r1} ${r1} 0 ${g} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${g} 0 ${x3} ${y3}Z`; };
+
+// placement : dans chaque case (anneau × famille), une grille le long des arcs, remplie depuis l'axe de la case
+function place(pas) {
+  const out = [];
+  for (const k of [1, 2, 3, 4]) for (const f of fams) {
+    const lot = pts.filter(p => p.niv === k && p.fam === f.cle);
+    if (!lot.length) continue;
+    const [ri, ro] = rayon[k], marge = pas * 0.72, nr = Math.max(1, Math.floor((ro - ri - 2 * marge) / pas) + 1), r0 = (ri + ro) / 2 - (nr - 1) * pas / 2, cand = [];
+    for (let i = 0; i < nr; i++) {
+      const r = r0 + i * pas, demi = (f.a1 - f.a0) / 2 * Math.PI / 180 * r - pas * 0.62, nc = Math.floor(demi / pas);
+      if (demi < 0) continue;
+      const dec = (i % 2) * 0.5;
+      for (let c = -nc; c <= nc; c++) { const d = (c + dec) * pas; if (Math.abs(d) <= demi) cand.push({ r, a: f.am + d / r * 180 / Math.PI, d: Math.abs(d), s: d, i }); }
+    }
+    if (cand.length < lot.length) return null;
+    const rm = Math.sqrt((ri * ri + ro * ro) / 2), dist = u => u.d * u.d + (u.r - rm) * (u.r - rm);   // amas autour du centre de la case
+    cand.sort((u, v) => dist(u) - dist(v));
+    const pris = cand.slice(0, lot.length).sort((u, v) => u.s - v.s || u.i - v.i);
+    lot.sort((u, v) => ORDRE.indexOf(u.sens) - ORDRE.indexOf(v.sens) || u.e.id.localeCompare(v.e.id) || u.j - v.j);
+    lot.forEach((p, n) => { const [x, y] = P(pris[n].r, pris[n].a); p.x0 = x; p.y0 = y; out.push(p); });
+  }
+  return out;
+}
+let PAS = 27; while (!place(PAS)) PAS *= 0.97;
+const RP = PAS * 0.37;
+
+// ---------- dessin ----------
+const svg = document.getElementById("carte");
+const defs = el("defs", {}, svg);
+const gr = el("linearGradient", { id: "mi", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+[["0", "var(--aide)"], ["0.5", "var(--aide)"], ["0.5", "var(--nuit)"], ["1", "var(--nuit)"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, gr));
+
+// poussière : les notices triées puis écartées
+(() => {
+  let s = 20261129; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const n = D.flux.uniques - D.etudes.length, h0 = R + 58, h1 = W / 2 - 6; let d = "";
+  for (let i = 0; i < n; i++) { const u = rnd(), r = h0 + (h1 - h0) * (1 - Math.sqrt(1 - u * 0.985)), [x, y] = P(r, rnd() * 360); d += `M${x.toFixed(1)} ${y.toFixed(1)}h.01`; }
+  el("path", { d, fill: "none", stroke: "var(--poussiere)", "stroke-width": 2.1, "stroke-linecap": "round" }, svg);
+  el("path", { id: "arc-halo", d: arc(W / 2 - 22, -30, 30), fill: "none" }, defs);
+  const t = el("text", { class: "etiq-halo", "text-anchor": "middle" }, svg), tp = el("textPath", { href: "#arc-halo", startOffset: "50%" }, t);
+  tp.textContent = `${fr(D.flux.uniques)} notices triées, ${fr(D.flux.resumes_lus)} résumés lus`;
+  el("path", { d: arc(W / 2 - 18, -19, 19), fill: "none", stroke: "var(--fond)", "stroke-width": 22, opacity: .86 }, svg).parentNode.insertBefore(t, null);
+})();
+
+const gA = el("g", {}, svg), zones = {};
+[1, 2, 3, 4].forEach(k => {
+  const z = el("path", { class: "zone anneau", d: `${secteur(rayon[k][0], rayon[k][1], 0.001, 359.999)}`, fill: `var(--a${k})`, "data-niv": k }, gA);
+  zones[k] = z;
+});
+// séparations : le fond fait la séparation (pas de trait dessiné autour des marques)
+[1, 2, 3].forEach(k => el("circle", { cx: CX, cy: CY, r: rayon[k][0], fill: "none", stroke: "var(--fond)", "stroke-width": 3 }, gA));
+el("circle", { cx: CX, cy: CY, r: R0, fill: "var(--fond)" }, gA);
+[...fams.map(f => f.a0), fams[fams.length - 1].a1].forEach(ang => { const [x0, y0] = P(R0, ang), [x1, y1] = P(R + 2, ang); el("line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke: "var(--fond)", "stroke-width": 3 }, gA); });
+
+// noms des anneaux, dans la gouttière du haut
+const NOMS = { 1: "Études retenues", 2: "Taille d'effet", 3: "Données ouvertes", 4: "Mesure commune" };
+[1, 2, 3, 4].forEach(k => {
+  const r = rayon[k][1] - 17;
+  el("path", { id: "arc-n" + k, d: arc(r, -GOUT / 2 + 1, GOUT / 2 - 1), fill: "none" }, defs);
+  const t = el("text", { class: "etiq-anneau", "text-anchor": "middle" }, svg); el("textPath", { href: "#arc-n" + k, startOffset: "50%" }, t).textContent = NOMS[k];
+});
+
+// noms des familles autour
+const gF = el("g", {}, svg);
+fams.forEach(f => {
+  const bas = f.am > 90 && f.am < 270, r = bas ? R + 34 : R + 20, id = "arc-f-" + f.cle;
+  el("path", { id, d: bas ? arc(r, f.a1, f.a0, 0) : arc(r, f.a0, f.a1), fill: "none" }, defs);
+  const t = el("text", { class: "etiq-famille", "text-anchor": "middle", "data-fam": f.cle, tabindex: 0 }, gF), tp = el("textPath", { href: "#" + id, startOffset: "50%" }, t);
+  const etroit = (f.a1 - f.a0) * Math.PI / 180 * r < f.nom.length * 8.4 + 44;
+  tp.textContent = etroit && f.nom.includes(" ") ? f.nom.split(" ")[0] : f.nom;
+  el("tspan", { class: "n", dx: 7 }, tp).textContent = D.par_famille[f.cle].experiences;
+  f.etiq = t;
+});
+
+// points
+const gP = el("g", {}, svg);
+pts.forEach((p, i) => {
+  const g = el("g", { class: "pt", "data-i": i }, gP), grp = GROUPE(p.sens);
+  if (grp === "hors") el("circle", { class: "marque", cx: p.x0, cy: p.y0, r: RP * 0.42, fill: "var(--creux)", opacity: .7 }, g);
+  else if (grp === "creux") el("circle", { class: "marque", cx: p.x0, cy: p.y0, r: RP - 0.9, fill: "none", stroke: "var(--creux)", "stroke-width": 1.5 }, g);
+  else el("circle", { class: "marque", cx: p.x0, cy: p.y0, r: RP, fill: grp === "mixte" ? "url(#mi)" : `var(--${grp})` }, g);
+  el("circle", { class: "cible", cx: p.x0, cy: p.y0, r: PAS * 0.5 }, g);
+  p.g = g;
+});
+
+// ---------- colonne de gauche : niveaux, légende, détail ----------
+const icone = k => { const s = el("svg", { width: 26, height: 26, viewBox: "-13 -13 26 26", "aria-hidden": "true" }); [1, 2, 3, 4].forEach(j => el("circle", { r: [12, 9, 6, 3][j - 1], fill: j === k ? "var(--encre)" : `var(--a${j})`, stroke: "var(--fond)", "stroke-width": 1 }, s)); return s; };
+const T2 = N4.taches.filter(t => t.jeux >= 2), TH = T2[0], TB = T2[T2.length - 1];   // une tâche à un seul jeu de données ne fait pas un titre
+const TEXTES = {
+  1: { titre: "Études retenues", chiffre: `${fr(N1.etudes)} études`, court: "On a lu l'article et relevé ce que concluent ses auteurs.",
+       long: [`${fr(N1.etudes)} études répondent à la question, d'après une recherche dans quatre bases de publications (${fr(D.flux.uniques)} notices triées).`,
+              `Texte entier lu pour ${fr(N1.texte_entier)} études, résumé seul pour ${fr(N1.resume)}, aucun texte pour ${fr(N1.aucun)}.`,
+              `On y relève ${fr(N1.experiences)} expériences ; ${fr(N1.avec_sens)} testent l'effet de la surprise, et leur conclusion donne la couleur du point.`] },
+  2: { titre: "Taille d'effet", chiffre: `${fr(N2.etudes)} études`, court: "L'effet peut être chiffré, pas seulement décrit.",
+       long: [`Pour ${fr(N2.etudes)} études, l'effet peut être mis en nombre : par une statistique publiée (${fr(N2.etudes_stat_publiee)} études) ou par nos propres calculs sur les données (${fr(N3.etudes)}) ; ${fr(N2.les_deux)} ont les deux.`,
+              `Les statistiques publiées de ${fr(N2.experiences)} expériences, ramenées à une même unité (une corrélation), donnent un effet moyen de ${signe(N2.effet)} (intervalle à 90 % : ${signe(N2.bas)} à ${signe(N2.haut)}).`,
+              "Cette mise en commun reste fragile : les statistiques publiées ne sont pas toutes calculées de la même façon."] },
+  3: { titre: "Données ouvertes", chiffre: `${fr(N3.etudes)} articles`, court: "Les données brutes sont en ligne : on refait l'analyse.",
+       long: [`${fr(N3.etudes)} articles ont mis leurs données en ligne : ${fr(N3.jeux)} jeux de données, ${fr(N3.participants)} participants, ${fr(N3.paradigmes)} tâches différentes.`,
+              "Chaque jeu est réanalysé essai par essai avec le même modèle statistique, après avoir retrouvé le résultat principal de l'article.",
+              `Effet moyen de la surprise : ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}), sur une échelle où 0,10 serait le plus petit effet digne d'intérêt.`] },
+  4: { titre: "Mesure commune", chiffre: `${fr(N4.etudes)} articles`, court: "Un même modèle de langue note la surprise, sur une seule échelle.",
+       long: [`Dans ${fr(N4.jeux)} jeux de données (${fr(N4.participants)} participants), un modèle de langue ouvert observe la tâche comme le participant et note la surprise de chaque essai de 0 à 1.`,
+              "La surprise est ainsi mesurée avec la même règle dans toutes les tâches, ce qui permet de les comparer.",
+              `Même ainsi, l'effet dépend de la tâche : de ${signe(TH.pente)} (${TH.nom}) à ${signe(TB.pente)} (${TB.nom}), parmi les tâches couvertes par au moins deux jeux de données.`] },
+};
+const liste = document.getElementById("niveaux"), fiche = document.getElementById("fiche"), boutons = {};
+[1, 2, 3, 4].forEach(k => {
+  const li = h("li", null, null, liste), b = h("button", null, "niveau", li);
+  b.appendChild(icone(k)); h("b", TEXTES[k].titre, null, b); h("span", TEXTES[k].chiffre, "chiffre", b); h("small", TEXTES[k].court, null, b);
+  b.dataset.niv = k; boutons[k] = b;
+});
+const LEG = [["aide", "la surprise aide"], ["nuit", "la surprise nuit"], ["aucun", "aucun effet établi"], ["mixte", "résultat mixte ou en U"], ["creux", "effet non testé"], ["hors", "étude sans expérience retenue"]];
+const leg = document.getElementById("legende");
+LEG.forEach(([g, t]) => {
+  const li = h("li", null, null, leg), s = el("svg", { width: 14, height: 14, viewBox: "-7 -7 14 14", "aria-hidden": "true" });
+  if (g === "hors") el("circle", { r: 2.4, fill: "var(--creux)", opacity: .7 }, s);
+  else if (g === "creux") el("circle", { r: 4.8, fill: "none", stroke: "var(--creux)", "stroke-width": 1.5 }, s);
+  else el("circle", { r: 5.6, fill: g === "mixte" ? "url(#mi)" : `var(--${g})` }, s);
+  li.appendChild(s); li.appendChild(document.createTextNode(t));
+});
+
+const part = o => o.total ? `${fr(o.aide)} sur ${fr(o.total)} (${fr(100 * o.aide / o.total)} %)` : "aucune";
+function ficheCategorie(kind, cle) {
+  fiche.textContent = "";
+  if (kind === "niveau") { const T = TEXTES[cle]; h("h3", `${T.titre} · ${T.chiffre}`, null, fiche); T.long.forEach(t => h("p", t, null, fiche)); }
+  else {
+    const F = D.par_famille[cle]; h("h3", F.nom, null, fiche); h("p", `${fr(F.experiences)} expériences dans ${fr(F.etudes)} études.`, null, fiche);
+    const p = h("p", null, null, fiche); p.appendChild(document.createTextNode("« La surprise aide » : ")); h("span", part(F.ouvertes), "grand", p); p.appendChild(document.createTextNode(" des expériences à données ouvertes, ")); h("span", part(F.non_ouvertes), "grand", p); p.appendChild(document.createTextNode(" des autres."));
+    h("p", `Du bord vers le centre, en études : ${[1, 2, 3, 4].map(k => `${F.par_niveau[k]} ${["avec le texte seul", "avec une taille d'effet", "avec des données", "avec la mesure commune"][k - 1]}`).join(", ")}.`, null, fiche);
+    if (F.sous_types.length > 1) { h("h4", "Types de tâches, en expériences", null, fiche); const ul = h("ul", null, "sous", fiche); F.sous_types.forEach(s => h("li", `${s.nom} : ${fr(s.experiences)}`, null, ul)); }
+    else if (F.sous_types.length) h("p", `Tâche : ${F.sous_types[0].nom}.`, null, fiche);
+  }
+}
+
+// ---------- survols ----------
+let filtre = "tout", focus = null, epingle = null;
+const passe = p => filtre === "tout" || (filtre === "resume" && (p.x ? p.x.texte === "résumé" : p.e.texte !== "entier")) || (filtre === "stat" && p.x && p.x.r !== null) || (filtre === "prereg" && p.x && p.x.prereg);
+function peint() {
+  pts.forEach(p => {
+    let on = passe(p);
+    if (focus) on = on && (focus.kind === "niveau" ? p.niv >= focus.cle : focus.kind === "famille" ? p.fam === focus.cle : p.e === focus.cle);
+    p.g.classList.toggle("eteint", !on);
+    p.g.classList.toggle("survol", !!focus && focus.kind === "etude" && p.e === focus.cle && (focus.j < 0 || p.j === focus.j));
+  });
+  [1, 2, 3, 4].forEach(k => { zones[k].classList.toggle("eteinte", !!focus && focus.kind === "niveau" && k < focus.cle); boutons[k].classList.toggle("actif", !!focus && focus.kind === "niveau" && focus.cle === k); });
+}
+const vise = (kind, cle, j = -1) => { focus = kind ? { kind, cle, j } : null; peint(); };
+function ancre(node, cote) {            // pose la fiche à côté d'un élément (niveau de la liste, nom de famille)
+  const b = node.getBoundingClientRect(), r = fiche.getBoundingClientRect(), m = 14;
+  let left = cote === "droite" ? b.right + 14 : b.left + b.width / 2 - r.width / 2, top = cote === "droite" ? b.top - 6 : (b.top + b.height / 2 > innerHeight / 2 ? b.top - r.height - 12 : b.bottom + 12);
+  left = Math.max(m, Math.min(left, innerWidth - m - r.width)); top = Math.max(m, Math.min(top, innerHeight - m - r.height));
+  fiche.style.left = left + "px"; fiche.style.top = top + "px";
+}
+const ouvre = (kind, cle, node, cote) => { if (epingle) return; vise(kind, cle); ficheCategorie(kind, cle); fiche.classList.add("visible"); ancre(node, cote); };
+const ferme = () => { if (epingle) return; fiche.classList.remove("visible"); vise(null); };
+[1, 2, 3, 4].forEach(k => { const b = boutons[k]; ["pointerenter", "focus"].forEach(ev => b.addEventListener(ev, () => ouvre("niveau", k, b, innerWidth > 980 ? "droite" : "dessous"))); ["pointerleave", "blur"].forEach(ev => b.addEventListener(ev, ferme)); });
+fams.forEach(f => { ["pointerenter", "focus"].forEach(ev => f.etiq.addEventListener(ev, () => ouvre("famille", f.cle, f.etiq, "dessous"))); ["pointerleave", "blur"].forEach(ev => f.etiq.addEventListener(ev, ferme)); });
+document.querySelectorAll(".puce").forEach(b => b.addEventListener("click", () => { filtre = b.dataset.filtre; document.querySelectorAll(".puce").forEach(x => x.setAttribute("aria-pressed", x === b)); peint(); }));
+
+// ---------- fiche d'une étude ----------
+const COUL = { aide: "var(--aide)", nuit: "var(--nuit)", aucun: "var(--aucun)" };
+const pastille = (sens, parent) => { const s = h("span", null, "pastille", parent), g = GROUPE(sens); s.style.background = g === "mixte" ? "linear-gradient(90deg, var(--aide) 50%, var(--nuit) 50%)" : COUL[g] || "transparent"; if (!COUL[g] && g !== "mixte") s.style.boxShadow = "inset 0 0 0 1.5px var(--creux)"; return s; };
+const LIB = { aide: "la surprise aide", nuit: "la surprise nuit", aucun: "aucun effet établi", mixte: "résultat mixte", "U": "mémoire en U", "U inversé": "mémoire en U inversé", "non testé": "effet non testé", "en doute": "éligibilité en doute", "non éligible": "aucune expérience retenue" };
+function remplitFiche(p) {
+  const e = p.e; fiche.textContent = "";
+  const l1 = h("div", null, null, fiche);
+  h("span", (e.auteur || "Auteur non renseigné") + (e.n_auteurs > 2 ? " et al." : e.n_auteurs === 2 ? " et coll." : "") + (e.annee ? ` (${e.annee})` : ""), "qui", l1);
+  if (e.revue) h("span", " · " + e.revue, "ou", l1);
+  h("div", e.titre, "titre", fiche);
+  const ul = h("ul", null, "etapes", fiche);
+  [[true, e.texte === "entier" ? "texte entier lu" : e.texte === "résumé" ? "résumé lu" : "aucun texte"], [e.niveau >= 2, "taille d'effet"], [e.ouvert, "données ouvertes"], [e.commune, "mesure commune"]].forEach(([ok, t]) => h("li", t, ok ? "oui" : null, ul));
+  if (e.experiences.length) {
+    h("h4", e.experiences.length > 1 ? `Ce que concluent les auteurs, ${e.experiences.length} expériences` : "Ce que concluent les auteurs", null, fiche);
+    const tb = h("table", null, null, fiche), max = 7; let vus = e.experiences.map((x, j) => ({ x, j }));
+    if (vus.length > max) { const ici = vus.find(v => v.j === p.j); vus = vus.slice(0, max - 1); if (ici && !vus.includes(ici)) vus[max - 2] = ici; }
+    vus.forEach(({ x, j }) => { const tr = h("tr", null, j === p.j ? "ici" : null, tb), td = h("td", null, null, tr); pastille(x.sens, td); td.appendChild(document.createTextNode(`${x.nom === "unique" ? "expérience unique" : x.nom} : ${LIB[x.sens] || x.sens}`));
+      if (x.signe && x.signe !== "non testé" && x.signe !== "aucun") h("span", ` ; ${x.signe}`, "gris", td);
+      h("td", [x.n ? `n = ${x.n}` : "", x.r !== null ? `r = ${signe(x.r)}` : ""].filter(Boolean).join(" · "), "gris", tr); });
+    if (e.experiences.length > max) h("div", `et ${e.experiences.length - vus.length} autres expériences`, "gris", fiche);
+    const x = p.x || e.experiences[0]; h("div", `Tâche : ${x.type}${x.test ? " ; " + x.test : ""}.`, "gris", fiche).style.marginTop = "4px";
+  } else h("div", LIB[e.sens] + (e.sous_types.length ? ` (${e.sous_types[0]})` : "") + ".", "gris", fiche);
+  if (e.ouvert) {
+    h("h4", `Notre réanalyse des données, ${fr(e.participants)} participants`, null, fiche);
+    const tb = h("table", null, null, fiche), max = 6;
+    e.jeux.slice(0, max).forEach(j => { const tr = h("tr", null, null, tb), td = h("td", null, null, tr); pastille(j.verdict, td); td.appendChild(document.createTextNode(j.paradigme)); h("span", ` · ${j.participants} p.`, "gris", td);
+      h("td", `${signe(j.beta)} [${signe(j.bas)} ; ${signe(j.haut)}]`, null, tr); });
+    if (e.jeux.length > max) h("div", `et ${e.jeux.length - max} autres jeux de données`, "gris", fiche);
+    const c = e.jeux.filter(j => j.commune);
+    if (c.length) { h("h4", "Avec la mesure commune (pente de 0 à 1)", null, fiche); const t2 = h("table", null, null, fiche);
+      c.slice(0, 4).forEach(j => { const tr = h("tr", null, null, t2); h("td", j.paradigme, null, tr); h("td", `${signe(j.commune.pente)} [${signe(j.commune.bas)} ; ${signe(j.commune.haut)}]`, null, tr); });
+      if (c.length > 4) h("div", `et ${c.length - 4} autres jeux`, "gris", fiche); }
+  }
+  const pied = h("div", null, "pied", fiche);
+  if (e.doi) { const a = h("a", "doi.org/" + e.doi, null, pied); a.href = "https://doi.org/" + e.doi; a.target = "_blank"; a.rel = "noopener"; } else h("span", "sans DOI", null, pied);
+  h("span", epingle ? "Échap pour fermer" : "clic pour garder la fiche", null, pied);
+}
+function poseFiche(x, y) {
+  const r = fiche.getBoundingClientRect(), m = 14; let left = x + 18, top = y - 20;
+  if (left + r.width > innerWidth - m) left = x - r.width - 18;
+  if (left < m) left = m;
+  if (top + r.height > innerHeight - m) top = innerHeight - m - r.height;
+  if (top < m) top = m;
+  fiche.style.left = left + "px"; fiche.style.top = top + "px";
+}
+gP.addEventListener("pointermove", ev => {
+  if (epingle) return;
+  const g = ev.target.closest(".pt"); if (!g) return;
+  const p = pts[+g.dataset.i];
+  if (!focus || focus.kind !== "etude" || focus.cle !== p.e || focus.j !== p.j) { vise("etude", p.e, p.j); remplitFiche(p); fiche.classList.add("visible"); }
+  poseFiche(ev.clientX, ev.clientY);
+});
+gP.addEventListener("pointerleave", () => { if (!epingle) { fiche.classList.remove("visible"); vise(null); } });
+gP.addEventListener("click", ev => {
+  const g = ev.target.closest(".pt"); if (!g) return; ev.stopPropagation();
+  const p = pts[+g.dataset.i]; epingle = p; vise("etude", p.e, p.j); remplitFiche(p); fiche.classList.add("visible", "epinglee"); poseFiche(ev.clientX, ev.clientY);
+});
+const libere = () => { if (!epingle) return; epingle = null; fiche.classList.remove("visible", "epinglee"); vise(null); };
+document.addEventListener("click", ev => { if (!fiche.contains(ev.target)) libere(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") libere(); });
+
+// ---------- bas de page ----------
+const trois = document.getElementById("trois");
+const bloc = (v, t) => { const d = h("div", null, null, trois); h("div", v, "valeur", d); h("p", t, null, d); };
+const po = 100 * N1.ouvertes.aide / N1.ouvertes.total, pn = 100 * N1.non_ouvertes.aide / N1.non_ouvertes.total;
+bloc(`${fr(po)} % contre ${fr(pn)} %`, `Part des expériences qui concluent « la surprise aide » : ${fr(N1.ouvertes.aide)} sur ${fr(N1.ouvertes.total)} dans les études à données ouvertes (les deux anneaux du centre), ${fr(N1.non_ouvertes.aide)} sur ${fr(N1.non_ouvertes.total)} dans les autres. Les études qui partagent leurs données ne sont pas un échantillon quelconque de la littérature.`);
+bloc(signe(N3.non_signee.effet, 3), `Effet moyen de la surprise sur la mémoire dans les ${fr(N3.jeux)} jeux de données réanalysés (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}). Positif, mais très en dessous de 0,10, le plus petit effet jugé digne d'intérêt avant l'analyse.`);
+bloc(`${signe(TH.pente)} à ${signe(TB.pente)}`, `Effet selon la tâche quand la surprise est mesurée avec la même règle partout (tâches couvertes par au moins deux jeux de données) : très positif pour « ${TH.nom} », négatif pour « ${TB.nom} ». Les désaccords entre études ne viennent donc pas seulement de la façon de mesurer la surprise.`);
+
+[`Recherche dans PubMed, OpenAlex, Web of Science et APA PsycNet : ${fr(D.flux.brutes)} notices, ${fr(D.flux.uniques)} une fois les doublons retirés, ${fr(D.flux.resumes_lus)} résumés lus, ${fr(N1.etudes)} études retenues.`,
+ "Une expérience est retenue si la surprise y varie d'un essai à l'autre (ou y est mesurée), si la mémoire de l'élément rencontré à ce moment est testée ensuite, et si les participants n'ont pas de trouble neurologique ou psychiatrique.",
+ "La couleur d'un point reprend la conclusion des auteurs sur la surprise « non signée » (surprenant ou non, quel que soit le sens). Elle ne dit rien de la taille de l'effet.",
+ "Une étude est placée dans l'anneau le plus central qu'elle atteint. Ses expériences sont réparties entre les familles de tâches selon leur type.",
+ "Le relevé des conclusions publiées a été fait avec l'aide d'un modèle de langue, puis relu sur un échantillon tiré au hasard et sur toutes les lignes incertaines. Il n'a pas encore été doublé par un second lecteur humain.",
+ `${fr(N1.resume)} études ne sont lues que sur leur résumé, ce qui tend à faire pencher leur conclusion vers « la surprise aide ».`,
+ "Résultats provisoires, non publiés et non relus par des pairs. Les nombres peuvent encore changer."].forEach(t => h("li", t, null, document.getElementById("notes")));
+
+const table = document.getElementById("liste"), th = h("tr", null, null, h("thead", null, null, table));
+["Étude", "Titre", "Tâche", "Niveau atteint", "Texte lu", "Conclusion publiée"].forEach(t => h("th", t, null, th));
+const tb = h("tbody", null, null, table), nomFam = Object.fromEntries(D.familles.map(f => [f.cle, f.nom]));
+[...D.etudes].sort((u, v) => v.niveau - u.niveau || (u.auteur || "zz").localeCompare(v.auteur || "zz", "fr") || String(u.annee).localeCompare(String(v.annee))).forEach(e => {
+  const tr = h("tr", null, null, tb), td = h("td", null, null, tr), nom = (e.auteur || "Auteur non renseigné") + (e.n_auteurs > 2 ? " et al." : "") + (e.annee ? ` (${e.annee})` : "");
+  if (e.doi) { const a = h("a", nom, null, td); a.href = "https://doi.org/" + e.doi; a.target = "_blank"; a.rel = "noopener"; } else td.textContent = nom;
+  h("td", e.titre, null, tr); h("td", nomFam[e.famille], null, tr); h("td", NOMS[e.niveau], null, tr); h("td", e.texte === "aucun" ? "aucun" : e.texte, null, tr); h("td", LIB[e.sens] || e.sens, null, tr);
+});
+document.querySelector("details summary").textContent = `Voir la liste des ${fr(D.etudes.length)} études`;
+})();
+</script>
+</body>
+</html>
