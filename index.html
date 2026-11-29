@@ -53,7 +53,7 @@ h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; font-weight: 650; f
 .tutelles span { display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 7px; background: #fff; border-radius: 4px; }
 .tutelles img { display: block; width: auto; }
 h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8px; }
-.niveaux { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.niveaux { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--filet); }
 .niveaux li { border-bottom: 1px solid var(--filet); }
 .niveau { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 4px 9px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .niveau svg { grid-row: span 2; }
@@ -62,16 +62,15 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .niveau small { grid-column: 2 / 4; color: var(--encre-2); font-size: 13px; line-height: 1.35; }
 .niveau:hover b, .niveau:focus-visible b, .niveau.actif b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .niveau:focus-visible, summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
-.legende { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
+.legende { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
 .legende li { display: flex; align-items: center; gap: 8px; }
 .legende svg { flex: none; }
-.aide { margin: 18px 0 0; font-size: 13px; color: var(--encre-3); max-width: 44ch; }
 #fiche h3 { margin: 0 0 5px; font-size: 15px; font-weight: 650; }
 #fiche p { margin: 0 0 6px; color: var(--encre-2); }
 #fiche ul.sous { margin: 4px 0 0; padding-left: 16px; color: var(--encre-2); }
 #fiche .grand { color: var(--encre); font-weight: 600; }
-.figure { position: sticky; top: 0; padding: 14px 0 6px; }
-#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 28px); margin: 0 auto; }
+.figure { position: sticky; top: 0; padding: 5px 0 5px; }
+#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 10px); margin: 0 auto; }
 #carte text { font-family: inherit; fill: var(--encre-2); }
 .anneau { transition: opacity .25s; }
 .pt { transition: opacity .25s; }
@@ -84,7 +83,6 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .etiq-famille .n { font-size: 19px; fill: var(--encre-3); }
 .etiq-anneau { font-size: 24px; font-weight: 550; fill: var(--encre-2); pointer-events: none; }
 .etiq-anneau-n { font-size: 19px; fill: var(--encre-3); pointer-events: none; }
-.etiq-halo { font-size: 16px; fill: var(--encre-3); }
 #fiche { position: fixed; z-index: 5; width: min(390px, calc(100vw - 24px)); background: var(--carte); color: var(--encre); border-radius: 6px; box-shadow: var(--ombre); padding: 14px 16px 12px; font-size: 13px; line-height: 1.42; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
 #fiche.visible { opacity: 1; transform: none; }
 #fiche.epinglee { pointer-events: auto; }
@@ -208,17 +206,14 @@ summary { cursor: pointer; font-weight: 600; }
       <p class="chapeau" data-t="chapeau1"></p>
       <p class="chapeau" data-t="chapeau2"></p>
 
-      <h2 data-t="h_niveaux"></h2>
       <ol class="niveaux" id="niveaux"></ol>
 
-      <h2 data-t="h_legende"></h2>
       <ul class="legende" id="legende"></ul>
 
-      <p class="aide" data-t="aide"></p>
     </section>
 
     <section class="figure">
-      <svg id="carte" viewBox="0 0 1240 1240" role="img"></svg>
+      <svg id="carte" viewBox="62 126 1116 1052" role="img"></svg>
     </section>
   </div>
 
@@ -384,10 +379,7 @@ const X = FR ? {
   h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
-  h_niveaux: "Les quatre niveaux", h_legende: "Un point par expérience, coloré selon la conclusion des auteurs",
-  aide: "Passer la souris sur un point, sur le nom d'une famille de tâches ou sur un niveau. Un clic sur un point garde sa fiche ouverte.",
   aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue",
-  halo: (a, b) => `${a} notices triées, ${b} résumés lus`,
   anneaux: { 1: "Études retenues", 2: "Taille d'effet", 3: "Données ouvertes", 4: "Mesure commune" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} études`, court: "Nous avons lu l'article et relevé ce que concluent ses auteurs.",
@@ -490,10 +482,7 @@ const X = FR ? {
   h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
-  h_niveaux: "The four levels", h_legende: "One dot per experiment, coloured by the authors' conclusion",
-  aide: "Hover over a dot, a task-family name or a level. Click a dot to keep its card open.",
   aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language",
-  halo: (a, b) => `${a} records screened, ${b} abstracts read`,
   anneaux: { 1: "Studies retained", 2: "Effect size", 3: "Open data", 4: "Common measure" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} studies`, court: "We read the article and recorded what its authors conclude.",
@@ -663,18 +652,6 @@ const svg = document.getElementById("carte");
 const defs = el("defs", {}, svg);
 const gr = el("linearGradient", { id: "mi", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
 [["0", "var(--aide)"], ["0.5", "var(--aide)"], ["0.5", "var(--nuit)"], ["1", "var(--nuit)"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, gr));
-
-// poussière : les notices triées puis écartées
-(() => {
-  let s = 20261129; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const n = D.flux.uniques - D.etudes.length, h0 = R + 74, h1 = W / 2 - 6; let d = "";
-  for (let i = 0; i < n; i++) { const u = rnd(), r = h0 + (h1 - h0) * (1 - Math.sqrt(1 - u * 0.985)), [x, y] = P(r, rnd() * 360); d += `M${x.toFixed(1)} ${y.toFixed(1)}h.01`; }
-  el("path", { d, fill: "none", stroke: "var(--poussiere)", "stroke-width": 2.1, "stroke-linecap": "round" }, svg);
-  el("path", { id: "arc-halo", d: arc(W / 2 - 27, -30, 30), fill: "none" }, defs);
-  el("path", { d: arc(W / 2 - 21, -19, 19), fill: "none", stroke: "var(--fond)", "stroke-width": 30, opacity: .86 }, svg);
-  const t = el("text", { class: "etiq-halo", "text-anchor": "middle" }, svg);
-  el("textPath", { href: "#arc-halo", startOffset: "50%" }, t).textContent = X.halo(fr(D.flux.uniques), fr(D.flux.resumes_lus));
-})();
 
 const gA = el("g", {}, svg), zones = {};
 [1, 2, 3, 4].forEach(k => { zones[k] = el("path", { class: "zone anneau", d: secteur(rayon[k][0], rayon[k][1], 0.001, 359.999), fill: `var(--a${k})`, "data-niv": k }, gA); });
