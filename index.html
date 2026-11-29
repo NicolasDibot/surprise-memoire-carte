@@ -62,7 +62,7 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .niveau .chiffre { font-weight: 600; font-variant-numeric: tabular-nums; }
 .niveau small { grid-column: 2 / 4; color: var(--encre-2); font-size: 13px; line-height: 1.35; }
 .niveau:hover b, .niveau:focus-visible b, .niveau.actif b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.niveau:focus-visible, .puce:focus-visible, summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.niveau:focus-visible, summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
 .legende { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
 .legende li { display: flex; align-items: center; gap: 8px; }
 .legende svg { flex: none; }
@@ -72,10 +72,7 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 #fiche ul.sous { margin: 4px 0 0; padding-left: 16px; color: var(--encre-2); }
 #fiche .grand { color: var(--encre); font-weight: 600; }
 .figure { position: sticky; top: 0; padding: 14px 0 6px; }
-.puces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-start; min-height: 34px; padding-right: 104px; font-size: 13px; color: var(--encre-3); }
-.puce { font: inherit; font-size: 13px; color: var(--encre-2); background: none; border: 1px solid var(--filet); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
-.puce[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
-#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 62px); margin: 0 auto; }
+#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 28px); margin: 0 auto; }
 #carte text { font-family: inherit; fill: var(--encre-2); }
 .anneau { transition: opacity .25s; }
 .pt { transition: opacity .25s; }
@@ -83,10 +80,10 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .zone.eteinte { opacity: .45; }
 .pt .cible { fill: transparent; cursor: pointer; }
 .pt.survol .marque { stroke: var(--encre); stroke-width: 1.6; }
-.etiq-famille { font-size: 14.5px; font-weight: 550; cursor: default; }
+.etiq-famille { font-size: 19.5px; font-weight: 550; cursor: default; }
 .etiq-famille .n { fill: var(--encre-3); font-weight: 400; }
-.etiq-anneau { font-size: 11.5px; fill: var(--encre-3); pointer-events: none; }
-.etiq-halo { font-size: 12px; fill: var(--encre-3); }
+.etiq-anneau { font-size: 16px; fill: var(--encre-3); pointer-events: none; }
+.etiq-halo { font-size: 16px; fill: var(--encre-3); }
 #fiche { position: fixed; z-index: 5; width: min(390px, calc(100vw - 24px)); background: var(--carte); color: var(--encre); border-radius: 6px; box-shadow: var(--ombre); padding: 14px 16px 12px; font-size: 13px; line-height: 1.42; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
 #fiche.visible { opacity: 1; transform: none; }
 #fiche.epinglee { pointer-events: auto; }
@@ -128,8 +125,6 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .propos p { margin: 0 0 12px; color: var(--encre-2); max-width: 46ch; }
 .rang { font-size: 15px; font-weight: 600; color: var(--encre-3) !important; margin: 0 0 6px !important; }
 .titre2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; font-weight: 650; font-stretch: 88%; color: var(--encre); margin: 0 0 14px; max-width: 18ch; }
-.retenir { border-left: 2px solid var(--encre); padding-left: 14px; margin-top: 18px !important; }
-.retenir b, .constats b, .preuves b { color: var(--encre); font-weight: 600; }
 .inter { font-size: 15px; font-weight: 600; color: var(--encre); margin: 24px 0 8px; }
 .constats, .preuves { margin: 0 0 12px; padding-left: 18px; color: var(--encre-2); max-width: 46ch; }
 .constats li, .preuves li { margin-bottom: 8px; }
@@ -192,7 +187,6 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
   .page { padding: 0 16px; }
   .langue { right: 16px; }
   .repere { padding-right: 104px; }
-  .puces { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche { transition: none; } }
 </style>
@@ -229,13 +223,6 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
     </section>
 
     <section class="figure">
-      <div class="puces" role="group" id="puces">
-        <span data-t="puce_titre"></span>
-        <button class="puce" data-filtre="tout" aria-pressed="true" data-t="puce_tout"></button>
-        <button class="puce" data-filtre="resume" aria-pressed="false" data-t="puce_resume"></button>
-        <button class="puce" data-filtre="stat" aria-pressed="false" data-t="puce_stat"></button>
-        <button class="puce" data-filtre="prereg" aria-pressed="false" data-t="puce_prereg"></button>
-      </div>
       <svg id="carte" viewBox="0 0 1240 1240" role="img"></svg>
     </section>
   </div>
@@ -254,7 +241,7 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
         <div class="propos">
           <p data-t="p1_a"></p>
           <p data-t="p1_b"></p>
-          <p class="retenir" data-h="p1_retenir"></p>
+          <p data-t="p1_c"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p1_fig"></h3>
@@ -279,9 +266,8 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
       <div class="partie">
         <div class="propos">
           <p id="p2-moyenne"></p>
-          <p data-t="p2_melange"></p>
+          <p id="p2-melange"></p>
           <ul class="constats" id="p2-constats"></ul>
-          <p class="retenir" data-h="p2_retenir"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p2_fig1"></h3>
@@ -314,6 +300,8 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
           <ol class="preuves" id="p3-preuves"></ol>
           <h3 class="inter" data-t="p3_h_limites"></h3>
           <ul class="constats" id="p3-limites"></ul>
+          <h3 class="inter" data-t="p3_h_resultat"></h3>
+          <p id="p3-resultat"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p3_fig_schema"></h3>
@@ -400,33 +388,32 @@ const tr = s => (!FR && EN_DONNEES[s]) || s;
 const part = o => o.total ? (FR ? `${fr(o.aide)} sur ${fr(o.total)} (${pc(100 * o.aide / o.total)})` : `${fr(o.aide)} of ${fr(o.total)} (${pc(100 * o.aide / o.total)})`) : (FR ? "aucune" : "none");
 const X = FR ? {
   titre_page: "Surprise et mémoire : méta et méga-analyse",
-  description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire, de l'article publié aux données brutes.",
-  repere: d => `Surprise et mémoire · état au ${d}`, h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Méta et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
-  chapeau1: "On dit qu'on retient mieux ce qui nous a surpris. Des dizaines d'équipes l'ont testé, avec des tâches très différentes, et leurs conclusions ne s'accordent pas.",
-  chapeau2: "Nous avons recherché toutes les études sur la question, relu leurs articles, refait les analyses de celles qui partagent leurs données, et construit une mesure commune de la surprise. Cette carte range les études selon ce que nous avons pu en tirer : chaque anneau est contenu dans le précédent, et plus on va vers le centre, plus la comparaison entre études est directe.",
-  h_niveaux: "Quatre niveaux, du plus large au plus précis", h_legende: "Un point = une expérience. Sa couleur = ce que concluent ses auteurs",
+  description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire.",
+  repere: d => `État au ${d}`, h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Méta et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
+  chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
+  chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
+  h_niveaux: "Les quatre niveaux", h_legende: "Un point par expérience, coloré selon la conclusion des auteurs",
   aide: "Passer la souris sur un point, sur le nom d'une famille de tâches ou sur un niveau. Un clic sur un point garde sa fiche ouverte.",
-  puce_titre: "Mettre en avant", puce_tout: "tout", puce_resume: "lues sur résumé seulement", puce_stat: "statistique publiée utilisable", puce_prereg: "préenregistrées",
   aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue",
   halo: (a, b) => `${a} notices triées, ${b} résumés lus`,
   anneaux: { 1: "Études retenues", 2: "Taille d'effet", 3: "Données ouvertes", 4: "Mesure commune" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} études`, court: "Nous avons lu l'article et relevé ce que concluent ses auteurs.",
-         long: [`Nous avons cherché dans quatre bases de publications et trié ${fr(D.flux.uniques)} notices : ${fr(N1.etudes)} études répondent à la question.`,
-                `Nous avons lu le texte entier de ${fr(N1.texte_entier)} études et le résumé de ${fr(N1.resume)} autres ; pour ${fr(N1.aucun)}, nous n'avons trouvé aucun texte.`,
-                `Nous y avons relevé ${fr(N1.experiences)} expériences ; ${fr(N1.avec_sens)} testent l'effet de la surprise, et leur conclusion donne la couleur du point.`] },
-    2: { chiffre: `${fr(N2.etudes)} études`, court: "Nous pouvons chiffrer l'effet, pas seulement le décrire.",
-         long: [`Pour ${fr(N2.etudes)} études, nous pouvons mettre l'effet en nombre : à partir d'une statistique publiée (${fr(N2.etudes_stat_publiee)} études) ou de nos propres calculs sur les données (${fr(N3.etudes)}) ; ${fr(N2.les_deux)} ont les deux.`,
-                `Nous avons ramené les statistiques publiées de ${fr(N2.experiences)} expériences à une même unité (une corrélation) : l'effet moyen est de ${signe(N2.effet)} (intervalle à 90 % : ${signe(N2.bas)} à ${signe(N2.haut)}).`,
-                "Cette mise en commun reste fragile : les statistiques publiées ne sont pas toutes calculées de la même façon."] },
-    3: { chiffre: `${fr(N3.etudes)} articles`, court: "Les données brutes sont en ligne : nous avons refait les analyses.",
-         long: [`${fr(N3.etudes)} articles ont mis leurs données en ligne : ${fr(N3.jeux)} jeux de données, ${fr(N3.participants)} participants, ${fr(N3.paradigmes)} tâches différentes.`,
-                "Nous avons réanalysé chaque jeu essai par essai avec le même modèle statistique, après avoir retrouvé le résultat principal de l'article.",
-                `Effet moyen de la surprise : ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}).`] },
-    4: { chiffre: `${fr(N4.etudes)} articles`, court: "Nous avons construit une mesure de la surprise valable pour toutes les tâches.",
-         long: [`Dans ${fr(N4.jeux)} jeux de données (${fr(N4.participants)} participants), nous avons fait observer la tâche par un modèle de langage IA (LLM, Large Language Model), comme le participant, et relevé sa surprise à chaque essai, de 0 à 1.`,
-                "La surprise est ainsi mesurée avec la même règle dans toutes les tâches, ce qui nous permet de les comparer.",
-                `Même ainsi, l'effet dépend de la tâche : de ${signe(TH.pente)} (${tr(TH.nom)}) à ${signe(TB.pente)} (${tr(TB.nom)}), parmi les tâches couvertes par au moins deux jeux de données.`] },
+         long: [`Nous avons cherché dans quatre bases de publications et trié ${fr(D.flux.uniques)} notices, parmi lesquelles nous avons retenu ${fr(N1.etudes)} études.`,
+                `Nous avons lu le texte entier de ${fr(N1.texte_entier)} études et seulement le résumé de ${fr(N1.resume)} autres. Pour ${fr(N1.aucun)} études, nous n'avons trouvé aucun texte.`,
+                `Nous y avons relevé ${fr(N1.experiences)} expériences, dont ${fr(N1.avec_sens)} testent l'effet de la surprise. La conclusion des auteurs donne la couleur du point.`] },
+    2: { chiffre: `${fr(N2.etudes)} études`, court: "Nous avons pu exprimer l'effet par un nombre.",
+         long: [`Pour ${fr(N2.etudes)} études, nous avons une taille d'effet, tirée d'une statistique publiée (${fr(N2.etudes_stat_publiee)} études) ou de nos calculs sur les données (${fr(N3.etudes)} études). Les deux sources existent pour ${fr(N2.les_deux)} études.`,
+                `Nous avons converti les statistiques publiées de ${fr(N2.experiences)} expériences en une même unité, une corrélation. L'effet moyen est de ${signe(N2.effet)} (intervalle à 90 % : ${signe(N2.bas)} à ${signe(N2.haut)}).`,
+                "Les statistiques publiées ne sont pas toutes calculées de la même façon, ce qui limite la précision de cette moyenne."] },
+    3: { chiffre: `${fr(N3.etudes)} articles`, court: "Les données brutes sont en ligne et nous avons refait les analyses.",
+         long: [`Les données de ${fr(N3.etudes)} articles sont en ligne. Elles représentent ${fr(N3.jeux)} jeux de données, ${fr(N3.participants)} participants et ${fr(N3.paradigmes)} tâches différentes.`,
+                "Nous avons réanalysé chaque jeu de données essai par essai avec le même modèle statistique, après avoir retrouvé le résultat principal de l'article.",
+                `L'effet moyen de la surprise est de ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}).`] },
+    4: { chiffre: `${fr(N4.etudes)} articles`, court: "Nous y avons appliqué notre mesure commune de la surprise.",
+         long: [`Dans ${fr(N4.jeux)} jeux de données (${fr(N4.participants)} participants), nous avons présenté la tâche à un modèle de langage IA (LLM, Large Language Model), dans l'ordre où le participant l'a vue, et relevé sa surprise à chaque essai, de 0 à 1.`,
+                "La surprise est mesurée de la même façon dans toutes ces tâches, ce qui permet de les comparer.",
+                `Avec cette mesure, l'effet va de ${signe(TH.pente)} (${tr(TH.nom)}) à ${signe(TB.pente)} (${tr(TB.nom)}) selon la tâche, parmi les tâches couvertes par au moins deux jeux de données.`] },
   },
   legende: { aide: "la surprise aide", nuit: "la surprise nuit", aucun: "aucun effet établi", mixte: "résultat mixte ou en U", creux: "effet non testé", hors: "étude sans expérience retenue" },
   sens: { aide: "la surprise aide", nuit: "la surprise nuit", aucun: "aucun effet établi", mixte: "résultat mixte", "U": "mémoire en U", "U inversé": "mémoire en U inversé", "non testé": "effet non testé", "en doute": "éligibilité en doute", "non éligible": "aucune expérience retenue" },
@@ -439,111 +426,108 @@ const X = FR ? {
   fam_niveaux: v => `Du bord vers le centre, en études : ${v[0]} avec le texte seul, ${v[1]} avec une taille d'effet, ${v[2]} avec des données, ${v[3]} avec la mesure commune.`,
   fam_types: "Types de tâches, en expériences", fam_tache: t => `Tâche : ${t}.`,
   voir: "Voir le détail", masquer: "Masquer le détail",
-  p1_titre: "Les études que nous avons pu vérifier ne concluent pas comme les autres",
-  p1_a: "Pour vérifier une conclusion, il faut refaire les calculs, donc disposer des données brutes de l'étude. Seule une partie des équipes les met en ligne : sur la carte, ce sont les deux anneaux du centre. Ce sont les seules études dont nous avons pu refaire les analyses.",
-  p1_b: "Or ces études concluent bien moins souvent que la surprise aide : 3 expériences sur 10, contre un peu plus de 5 sur 10 pour les autres.",
-  p1_retenir: "<b>Pourquoi c'est important.</b> Ce que nous mesurons en refaisant les calculs ne vaut que pour les études qui partagent leurs données. Nous ne pouvons pas l'étendre sans précaution à toutes les autres.",
+  p1_titre: "Les études qui partagent leurs données concluent moins souvent que la surprise aide",
+  p1_a: "Pour refaire les analyses d'une étude, il faut ses données brutes, que seule une partie des équipes met en ligne. Ces études occupent les deux anneaux du centre de la carte et ce sont celles que nous avons réanalysées.",
+  p1_b: "Dans ces études, 3 expériences sur 10 concluent que la surprise aide. Dans les autres, c'est un peu plus de 5 sur 10.",
+  p1_c: "Nos réanalyses portent sur les études qui partagent leurs données. Leurs résultats ne s'appliquent pas forcément aux autres études, dont les conclusions publiées sont différentes.",
   p1_fig: "Part des expériences qui concluent « la surprise aide »", p1_fig_sous: "Parmi les expériences qui testent cet effet.",
   g_ouvertes: "Études qui partagent leurs données", g_fermees: "Études qui ne les partagent pas", g_centre: "les deux anneaux du centre", g_bord: "les deux anneaux extérieurs",
   g_detail: (a, t) => `${a} expériences sur ${t} concluent que la surprise aide`,
-  p1_note1: "L'écart ne vient pas seulement des tâches étudiées : il reste présent quand nous comparons des expériences du même type.",
-  p1_note2: (a, b) => `Il ne vient pas non plus des études lues sur leur seul résumé : en ne gardant que les articles que nous avons lus en entier, nous trouvons ${a} contre ${b}.`,
-  v1_cle: ["les auteurs concluent que la surprise aide", "autre conclusion : elle nuit, aucun effet, résultat mixte"],
+  p1_note1: "L'écart subsiste quand nous comparons des expériences du même type.",
+  p1_note2: (a, b) => `En ne gardant que les articles que nous avons lus en entier, nous trouvons ${a} contre ${b}.`,
+  v1_cle: ["les auteurs concluent que la surprise aide", "autre conclusion (elle nuit, aucun effet ou résultat mixte)"],
   v1_aria: (a, b) => `Part des expériences qui concluent que la surprise aide : ${a} dans les études qui partagent leurs données, ${b} dans les autres.`,
-  p2_titre: "Tout dépend de la tâche", p2_phrase: "Un point = une tâche dont nous avons réanalysé les données. Selon la tâche, la surprise aide, nuit, ou ne change rien de mesurable.",
+  p2_titre: "L'effet de la surprise varie d'une tâche à l'autre", p2_phrase: "Chaque point est une tâche dont nous avons réanalysé les données, placée selon l'effet de la surprise sur la mémoire.",
   v2_nuit: "← la surprise nuit", v2_aide: "la surprise aide →", v2_zero: "aucun effet",
-  v2_chiffres: ["tâches où la surprise aide", "tâches où elle nuit", "tâches où nous ne pouvons pas trancher"],
+  v2_chiffres: ["tâches où la surprise aide", "tâches où elle nuit", "tâches où le sens de l'effet reste incertain"],
   v2_aria: "Effet de la surprise sur la mémoire dans chaque tâche réanalysée, le long d'un axe allant de « la surprise nuit » à « la surprise aide ».",
   b_effet: (mot, v, a, b) => `${mot} : ${v} (intervalle à 95 % : ${a} à ${b}).`, mot_effet: "Effet", mot_pente: "Pente",
   jeux: n => n > 1 ? `${n} jeux` : "1 jeu", jeux_long: (n, p) => `${n > 1 ? n + " jeux" : "1 jeu"} de données, ${p} participants.`, p_court: " p.",
-  p2_moyenne: (n, e, a, b) => `En moyenne, dans les ${n} jeux de données que nous avons réanalysés, la surprise améliore à peine la mémoire : ${e} (intervalle à 90 % : ${a} à ${b}).`,
-  p2_melange: "Cette moyenne mélange des tâches où la surprise aide nettement, d'autres où elle nuit, et beaucoup où nous ne pouvons pas trancher.",
-  p2_c: ["Là où elle aide le plus : ", "Là où elle nuit le plus : ", "Là où nous ne pouvons pas trancher : ", "Dans les articles : "],
-  p2_c3: (a, b) => `${a} tâches sur ${b}, dont l'intervalle contient zéro.`,
-  p2_c4: (s, c, l) => `l'écart entre les études qui partagent leurs données et les autres se concentre dans deux familles, la congruence avec un schéma (${s}) et les connaissances et croyances (${c}). Il s'inverse pour les phrases et le langage (${l}).`,
+  p2_moyenne: (n, e, a, b) => `Dans les ${n} jeux de données que nous avons réanalysés, l'effet moyen de la surprise sur la mémoire est de ${e} (intervalle à 90 % : ${a} à ${b}).`,
+  p2_melange: (a, b, c) => `Cette moyenne réunit ${a} tâches où la surprise améliore la mémoire, ${b} où elle la dégrade et ${c} où l'intervalle de l'effet contient zéro, si bien que son sens reste incertain.`,
+  p2_c: ["Effets positifs les plus forts : ", "Effets négatifs les plus forts : "],
+  p2_c4: (s, c, l) => `Dans les conclusions publiées, l'écart entre les études qui partagent leurs données et les autres vient surtout de deux familles de tâches, la congruence avec un schéma (${s}) et les connaissances et croyances (${c}). Pour les phrases et le langage, il est de sens opposé (${l}).`,
   contre: (o, n) => `${o.aide} sur ${o.total} contre ${n.aide} sur ${n.total}`, sur: (a, b) => `${a} sur ${b}`,
-  p2_retenir: "<b>À retenir.</b> « La surprise aide-t-elle à mémoriser ? » n'a pas une seule réponse : il faut préciser dans quelle situation.",
-  p2_fig1: "Dans les données que nous avons réanalysées : effet de la surprise sur la mémoire, tâche par tâche",
-  p2_fig1_sous: "Un point = l'effet moyen de la tâche, sur une échelle commune où 0 veut dire « aucun effet ». Le trait = l'intervalle à 95 %. À droite de zéro, la surprise aide ; à gauche, elle nuit.",
-  p2_fig2: "Dans les articles : part des expériences qui concluent « la surprise aide », par famille de tâches", p2_fig2_sous: "Chaque ligne compare les études qui partagent leurs données et les autres.",
-  cle_foret: ["la surprise aide", "la surprise nuit", "l'intervalle contient zéro : nous ne pouvons pas trancher"], cle_familles: ["études qui partagent leurs données", "études qui ne les partagent pas"],
+  p2_fig1: "Effet de la surprise sur la mémoire par tâche, dans les données que nous avons réanalysées",
+  p2_fig1_sous: "Chaque point donne l'effet moyen d'une tâche et le trait son intervalle à 95 %. L'échelle est la même pour toutes les tâches. Zéro correspond à une absence d'effet, les valeurs positives à une meilleure mémoire des événements surprenants.",
+  p2_fig2: "Part des expériences publiées qui concluent « la surprise aide », par famille de tâches", p2_fig2_sous: "Chaque ligne compare les études qui partagent leurs données et les autres.",
+  cle_foret: ["la surprise aide", "la surprise nuit", "l'intervalle contient zéro (sens incertain)"], cle_familles: ["études qui partagent leurs données", "études qui ne les partagent pas"],
   aria_foret1: "Effet de la surprise sur la mémoire par tâche, dans les données réanalysées.", aria_foret2: "Effet de la surprise sur la mémoire par tâche, avec la mesure commune.",
   aria_familles: "Part des expériences qui concluent que la surprise aide, par famille de tâches, selon que l'étude partage ses données ou non.",
   b_fam: (a, b) => [`Études qui partagent leurs données : ${a} des expériences concluent que la surprise aide.`, `Études qui ne les partagent pas : ${b}.`],
-  p3_titre: "Un seul instrument pour mesurer la surprise",
-  p3_phrase: "Nous avons construit une mesure commune : un même modèle de langage IA (LLM, Large Language Model) observe toutes les tâches et note la surprise sur une seule échelle. Nous pouvons alors les comparer.",
+  p3_titre: "Une même mesure de la surprise pour toutes les tâches",
+  p3_phrase: "Nous avons construit une mesure commune de la surprise. Un même modèle de langage IA (LLM, Large Language Model) suit chaque tâche et note la surprise de chaque événement de 0 à 1, ce qui permet de comparer les tâches entre elles.",
   v3_taches: ["actions de films", "récompenses", "mots dans des phrases", "objets dans des scènes", "chocs attendus ou non", "mots à apprendre"], v3_noeud: ["un même modèle", "de langage IA (LLM)"],
   v3_surprise: "surprise", v3_attendu: "attendu", v3_inattendu: "inattendu", v3_memoire: "mémoire", v3_tard: "testée plus tard",
-  v3_etroit: [["Des tâches différentes", null], ["Un même modèle de langage IA (LLM)", "Il observe chaque tâche comme le participant."], ["Une seule échelle de surprise", "De 0 (attendu) à 1 (inattendu)."], ["La mémoire", "Testée plus tard, puis reliée à la surprise."]],
-  v3_chiffres: ["jeux de données mesurés avec la même règle", "donnent un effet de même sens que la mesure de l'étude", "l'effet change encore d'une tâche à l'autre"], a: " à ",
-  v3_aria: "Schéma : des tâches différentes sont observées par un même modèle de langage, qui note la surprise de 0 à 1 ; cette note est ensuite reliée à la mémoire.",
-  p3_a: "Chaque étude mesure la surprise à sa façon : une note donnée par des participants, un calcul sur les récompenses passées, une catégorie fixée par les auteurs. Deux études peuvent donc ne pas parler de la même chose.",
-  p3_b: "Nous avons donc construit une mesure commune, confiée à un seul observateur, le même pour toutes les tâches : un modèle de langage IA (LLM, Large Language Model) ouvert, capable de lire du texte et des images. Il suit la tâche comme le participant et dit, avant chaque événement, ce qu'il s'attend à voir.",
-  p3_h_preuves: "Ce qui nous permet de nous y fier", p3_h_limites: "Ses limites",
-  preuves: [["Elle s'accorde avec des jugements humains. ", `Dans trois essais, la surprise du modèle suit celle de personnes réelles : accord de ${fr(CM.humains.films, 2)} pour des actions de films, ${fr(CM.humains.objets, 2)} pour des objets dans des scènes, ${fr(CM.humains.recompense, 2)} pour des attentes de récompense.`],
-            ["Elle retrouve les effets des études. ", `Sur ${CM.n} jeux de données, l'effet que nous calculons avec la mesure commune suit celui calculé avec la mesure de l'étude (corrélation de ${fr(CM.r_effets, 2)}) et va dans le même sens ${CM.meme_signe} fois.`],
-            ["Elle ne tient pas à un modèle particulier. ", `Nous avons refait la mesure avec un second modèle de langage : il donne presque les mêmes résultats (corrélation de ${fr(CM.r_deux_modeles, 2)}).`],
-            ["Nous avions écrit ses règles d'avance. ", "Nous avons choisi le modèle sur son accord avec les jugements humains, jamais sur sa capacité à prédire la mémoire."]],
-  limites: [["Couverture partielle. ", `${CM.n} jeux de données sur ${D.jeux_total} : ceux dont nous pouvons décrire la tâche au modèle.`],
-            ["Accord inégal. ", `L'accord avec la mesure propre à chaque étude est bon en général (médiane de ${fr(CM.accord_mediane, 2)}, au-dessus de ${fr(0.6, 1)} pour ${CM.accord_sup_06} jeux sur ${CM.n}), mais faible dans certaines tâches où l'attente s'apprend par essais et erreurs.`],
-            ["Une règle, pas un modèle de l'esprit. ", "Rien ne garantit que la surprise d'un modèle soit celle d'une personne : c'est une façon de mesurer toutes les tâches avec le même instrument."]],
-  p3_montre: ["Ce que cela montre. ", `Même mesuré avec la même règle, l'effet reste très différent d'une tâche à l'autre : de ${signe(TH.pente)} (${tr(TH.nom)}) à ${signe(TB.pente)} (${tr(TB.nom)}). Les désaccords entre études ne viennent donc pas seulement de la façon de mesurer la surprise.`],
-  p3_fig_schema: "Comment nous faisons la mesure",
-  schema: [["Le participant fait la tâche", "Essai après essai, il voit une situation, puis ce qui arrive.", "indice A → 80 points\nindice A → 75 points\nindice A → 20 points"],
-           ["Le modèle lit le même déroulé", "Nous lui donnons ce que le participant a vu, dans le même ordre. Juste avant chaque issue, nous lisons ce qu'il s'attend à voir.", "indice A → ?\nil attend environ 78"],
-           ["Nous en tirons sa surprise", "L'écart entre ce qu'il attendait et ce qui arrive, ramené entre 0 (tout à fait attendu) et 1 (tout à fait inattendu).", "20 au lieu de 78\nsurprise : 0,6"],
+  v3_etroit: [["Des tâches différentes", null], ["Un même modèle de langage IA (LLM)", "Il suit chaque tâche dans l'ordre vu par le participant."], ["Une échelle de surprise", "De 0 (attendu) à 1 (inattendu)."], ["La mémoire", "Testée plus tard, puis reliée à la surprise."]],
+  v3_chiffres: ["jeux de données mesurés de la même façon", "donnent un effet de même sens qu'avec la mesure de l'étude", "étendue de l'effet d'une tâche à l'autre"], a: " à ",
+  v3_aria: "Schéma : des tâches différentes sont suivies par un même modèle de langage, qui note la surprise de 0 à 1 ; cette note est ensuite reliée à la mémoire.",
+  p3_a: "Les études ne mesurent pas la surprise de la même manière. Selon le cas, c'est une note donnée par les participants, un calcul sur les récompenses passées ou une catégorie fixée par les auteurs, et ces mesures ne sont pas directement comparables.",
+  p3_b: "Nous avons construit une mesure commune en utilisant le même modèle de langage IA (LLM, Large Language Model) pour toutes les tâches. Ce modèle est ouvert et lit du texte et des images. Nous lui présentons la tâche dans l'ordre où le participant l'a vue et relevons, avant chaque événement, ce qu'il s'attend à voir.",
+  p3_h_preuves: "Vérifications", p3_h_limites: "Limites", p3_h_resultat: "Résultat",
+  preuves: [`Dans trois cas, nous avons comparé la surprise du modèle à des jugements humains. L'accord est de ${fr(CM.humains.films, 2)} pour des actions de films, de ${fr(CM.humains.objets, 2)} pour des objets dans des scènes et de ${fr(CM.humains.recompense, 2)} pour des attentes de récompense.`,
+            `Sur les ${CM.n} jeux de données, la corrélation entre l'effet calculé avec la mesure commune et l'effet calculé avec la mesure de l'étude est de ${fr(CM.r_effets, 2)}. Les deux effets ont le même sens dans ${CM.meme_signe} jeux.`,
+            `Un second modèle de langage, utilisé à la place du premier, donne des résultats proches (corrélation de ${fr(CM.r_deux_modeles, 2)}).`,
+            "Les règles de la mesure ont été écrites avant son calcul. Nous avons choisi le modèle d'après son accord avec les jugements humains, sans regarder s'il prédisait la mémoire."],
+  limites: [`La mesure couvre ${CM.n} des ${D.jeux_total} jeux de données, ceux dont la tâche peut être décrite au modèle.`,
+            `Son accord avec la mesure propre à chaque étude a une médiane de ${fr(CM.accord_mediane, 2)} et atteint au moins ${fr(0.6, 1)} dans ${CM.accord_sup_06} jeux sur ${CM.n}. Il est plus faible dans des tâches où l'attente s'apprend par essais et erreurs.`,
+            "Nous ne supposons pas que la surprise du modèle soit celle d'une personne. Elle sert à mesurer toutes les tâches de la même façon."],
+  p3_resultat: `Avec cette mesure, l'effet de la surprise va de ${signe(TH.pente)} (${tr(TH.nom)}) à ${signe(TB.pente)} (${tr(TB.nom)}) selon la tâche. Une partie des écarts entre tâches ne vient donc pas de la façon de mesurer la surprise.`,
+  p3_fig_schema: "Déroulement de la mesure",
+  schema: [["Le participant fait la tâche", "À chaque essai, il voit une situation, puis ce qui arrive.", "indice A → 80 points\nindice A → 75 points\nindice A → 20 points"],
+           ["Le modèle reçoit le même déroulé", "Nous lui donnons ce que le participant a vu, dans le même ordre. Juste avant chaque issue, nous lisons ce qu'il s'attend à voir.", "indice A → ?\nil attend environ 78"],
+           ["Nous en tirons sa surprise", "C'est l'écart entre ce qu'il attendait et ce qui arrive, ramené entre 0 (tout à fait attendu) et 1 (tout à fait inattendu).", "20 au lieu de 78\nsurprise : 0,6"],
            ["Nous la relions à la mémoire", "Plus tard, le participant est testé. Nous regardons si ce qu'il a vu aux moments surprenants est mieux retenu.", "élément vu à cet essai :\nreconnu ou non ?"]],
-  p3_schema_note: "Les nombres du schéma sont un exemple inventé. Quand l'attente vient des connaissances générales et non de la tâche (une phrase, un objet dans une scène, une action dans un film), nous demandons au modèle une note de surprise de 1 à 7. Dans tous les cas, il ne voit ni les prédictions du participant ni ses réponses au test de mémoire.",
-  p3_fig_nuage: "Elle retrouve les effets des études", p3_fig_nuage_sous: "Un point = un jeu de données. En abscisse, l'effet calculé avec la mesure de l'étude ; en ordonnée, avec notre mesure commune.",
+  p3_schema_note: "Les nombres du schéma sont inventés pour l'exemple. Quand l'attente vient des connaissances générales (une phrase, un objet dans une scène, une action dans un film), nous demandons au modèle une note de surprise de 1 à 7. Dans tous les cas, il ne voit ni les prédictions du participant ni ses réponses au test de mémoire.",
+  p3_fig_nuage: "Effet avec la mesure de l'étude et avec la mesure commune", p3_fig_nuage_sous: "Chaque point est un jeu de données. L'axe horizontal donne l'effet calculé avec la mesure de l'étude, l'axe vertical l'effet calculé avec notre mesure commune.",
   nuage_x: "effet avec la mesure de l'étude", nuage_y: "effet avec la mesure commune",
-  nuage_note: (r, m, n) => `Sur la diagonale, les deux mesures donnent le même effet. Corrélation : ${r} ; même sens dans ${m} jeux sur ${n}.`,
+  nuage_note: (r, m, n) => `Sur la diagonale, les deux mesures donnent le même effet. La corrélation est de ${r} et l'effet a le même sens dans ${m} jeux sur ${n}.`,
   nuage_bulle: (p, a, b, c) => [`${p} participants.`, `Effet avec la mesure de l'étude : ${a}. Avec la mesure commune : ${b}.`, `Accord entre les deux mesures : ${c}.`],
   aria_nuage: "Effet calculé avec la mesure de chaque étude contre effet calculé avec la mesure commune, un point par jeu de données.",
-  p3_fig_humains: "Elle s'accorde avec le jugement des gens", p3_fig_humains_sous: "Accord entre le modèle et des jugements humains, de 0 (aucun) à 1 (parfait), dans trois essais.",
+  p3_fig_humains: "Accord entre le modèle et des jugements humains", p3_fig_humains_sous: "Accord de 0 (aucun) à 1 (parfait), dans trois cas.",
   humains: ["Actions de films : notes de surprise de spectateurs", "Objets dans des scènes : notes données par des personnes", "Récompenses : attentes déclarées par les participants"],
-  humains_note: v => `L'accord est plus faible avec les attentes de récompense déclarées par les participants. Le modèle suit en revanche de près la moyenne des récompenses déjà reçues (accord de ${v}).`,
-  p3_fig_commune: "Avec notre mesure commune : effet de la surprise, tâche par tâche", p3_fig_commune_sous: "Variation de la mémoire entre un événement tout à fait attendu (0) et tout à fait inattendu (1). Trait = intervalle à 95 %.",
+  humains_note: v => `L'accord est plus faible avec les attentes de récompense déclarées par les participants. Il est de ${v} avec la moyenne des récompenses déjà reçues.`,
+  p3_fig_commune: "Effet de la surprise par tâche, avec notre mesure commune", p3_fig_commune_sous: "Variation de la mémoire entre un événement tout à fait attendu (0) et un événement tout à fait inattendu (1). Le trait donne l'intervalle à 95 %.",
   p3_fig_sources: "Travaux sur lesquels cette mesure s'appuie",
   themes: ["Surprise calculée par un modèle de langage dans des récits", "Surprise d'un modèle et attentes des lecteurs", "Notes d'un modèle à la place de notes humaines", "Modèles de langage face à des tâches de psychologie"],
-  prepub: "prépublication", et: "et", modeles: "Modèles que nous avons utilisés : InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
-  notes_titre: "Comment nous avons construit la carte, et ses limites",
-  notes: [`Nous avons cherché dans PubMed, OpenAlex, Web of Science et APA PsycNet : ${fr(D.flux.brutes)} notices, ${fr(D.flux.uniques)} une fois les doublons retirés. Nous avons lu ${fr(D.flux.resumes_lus)} résumés et retenu ${fr(N1.etudes)} études.`,
+  prepub: "prépublication", et: "et", modeles: "Nous avons utilisé les modèles InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
+  notes_titre: "Méthode et limites",
+  notes: [`Nous avons cherché dans PubMed, OpenAlex, Web of Science et APA PsycNet. La recherche a donné ${fr(D.flux.brutes)} notices, ${fr(D.flux.uniques)} une fois les doublons retirés. Nous avons lu ${fr(D.flux.resumes_lus)} résumés et retenu ${fr(N1.etudes)} études.`,
           "Nous retenons une expérience si la surprise y varie d'un essai à l'autre (ou y est mesurée), si la mémoire de l'élément rencontré à ce moment est testée ensuite, et si les participants n'ont pas de trouble neurologique ou psychiatrique.",
-          "La couleur d'un point reprend la conclusion des auteurs sur la surprise « non signée » (surprenant ou non, quel que soit le sens). Elle ne dit rien de la taille de l'effet.",
-          "Dans les données que nous avons réanalysées, l'effet est la variation des chances de se souvenir (en logarithme) quand la surprise augmente d'un écart-type. Zéro veut dire aucun effet.",
+          "La couleur d'un point reprend la conclusion des auteurs sur la surprise « non signée » (surprenant ou non, quel que soit le sens). Elle n'indique pas la taille de l'effet.",
+          "Dans les données que nous avons réanalysées, l'effet est la variation des chances de se souvenir (en logarithme) quand la surprise augmente d'un écart-type. Une valeur de zéro correspond à une absence d'effet.",
           "Nous plaçons une étude dans l'anneau le plus central qu'elle atteint. Ses expériences sont réparties entre les familles de tâches selon leur type.",
-          `Nous n'avons pu lire ${fr(N1.resume)} études que sur leur résumé, ce qui tend à faire pencher leur conclusion vers « la surprise aide ».`],
+          `Pour ${fr(N1.resume)} études, nous n'avons pu lire que le résumé. D'après les études lues sous les deux formes, la lecture du seul résumé conduit plus souvent à noter « la surprise aide ».`],
   liste: n => `Voir la liste des ${n} études`, colonnes: ["Étude", "Titre", "Tâche", "Niveau atteint", "Texte lu", "Conclusion publiée"], texte: { entier: "entier", "résumé": "résumé", aucun: "aucun" },
   pied: "Carte construite à partir des tables de résultats de notre projet. Les textes des articles ne sont pas reproduits ici ; chaque étude renvoie à sa référence.",
 } : {
   titre_page: "Surprise and memory: a meta- and mega-analysis",
-  description: "A map of the studies that tested the effect of surprise on memory, from the published article to the raw data.",
-  repere: d => `Surprise and memory · as of ${d}`, h1: "Does surprise help us remember?", sous_titre: "A meta- and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
-  chapeau1: "We are said to remember better what surprised us. Dozens of teams have tested this, with very different tasks, and their conclusions disagree.",
-  chapeau2: "We searched for every study on the question, read the articles, re-ran the analyses of those that share their data, and built a common measure of surprise. This map sorts the studies by what we could draw from them: each ring sits inside the previous one, and the closer to the centre, the more directly studies can be compared.",
-  h_niveaux: "Four levels, from the broadest to the most precise", h_legende: "One dot = one experiment. Its colour = what its authors conclude",
+  description: "A map of the studies that tested the effect of surprise on memory.",
+  repere: d => `As of ${d}`, h1: "Does surprise help us remember?", sous_titre: "A meta- and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
+  chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
+  chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
+  h_niveaux: "The four levels", h_legende: "One dot per experiment, coloured by the authors' conclusion",
   aide: "Hover over a dot, a task-family name or a level. Click a dot to keep its card open.",
-  puce_titre: "Highlight", puce_tout: "all", puce_resume: "read from the abstract only", puce_stat: "usable published statistic", puce_prereg: "preregistered",
   aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language",
   halo: (a, b) => `${a} records screened, ${b} abstracts read`,
   anneaux: { 1: "Studies retained", 2: "Effect size", 3: "Open data", 4: "Common measure" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} studies`, court: "We read the article and recorded what its authors conclude.",
-         long: [`We searched four publication databases and screened ${fr(D.flux.uniques)} records: ${fr(N1.etudes)} studies address the question.`,
-                `We read the full text of ${fr(N1.texte_entier)} studies and the abstract of ${fr(N1.resume)} others; for ${fr(N1.aucun)}, we found no text.`,
-                `We recorded ${fr(N1.experiences)} experiments in them; ${fr(N1.avec_sens)} test the effect of surprise, and their conclusion gives the dot its colour.`] },
-    2: { chiffre: `${fr(N2.etudes)} studies`, court: "We can put a number on the effect, not just describe it.",
-         long: [`For ${fr(N2.etudes)} studies, we can quantify the effect: from a published statistic (${fr(N2.etudes_stat_publiee)} studies) or from our own calculations on the data (${fr(N3.etudes)}); ${fr(N2.les_deux)} have both.`,
-                `We converted the published statistics of ${fr(N2.experiences)} experiments to a common unit (a correlation): the mean effect is ${signe(N2.effet)} (90% interval: ${signe(N2.bas)} to ${signe(N2.haut)}).`,
-                "This pooling remains fragile: published statistics are not all computed in the same way."] },
-    3: { chiffre: `${fr(N3.etudes)} articles`, court: "The raw data are online: we re-ran the analyses.",
-         long: [`${fr(N3.etudes)} articles have put their data online: ${fr(N3.jeux)} datasets, ${fr(N3.participants)} participants, ${fr(N3.paradigmes)} different tasks.`,
+         long: [`We searched four publication databases and screened ${fr(D.flux.uniques)} records, from which we retained ${fr(N1.etudes)} studies.`,
+                `We read the full text of ${fr(N1.texte_entier)} studies and only the abstract of ${fr(N1.resume)} others. For ${fr(N1.aucun)} studies, we found no text.`,
+                `We recorded ${fr(N1.experiences)} experiments in them, of which ${fr(N1.avec_sens)} test the effect of surprise. The authors' conclusion gives the dot its colour.`] },
+    2: { chiffre: `${fr(N2.etudes)} studies`, court: "We could express the effect as a number.",
+         long: [`For ${fr(N2.etudes)} studies we have an effect size, taken from a published statistic (${fr(N2.etudes_stat_publiee)} studies) or from our own calculations on the data (${fr(N3.etudes)} studies). Both sources exist for ${fr(N2.les_deux)} studies.`,
+                `We converted the published statistics of ${fr(N2.experiences)} experiments to a common unit, a correlation. The mean effect is ${signe(N2.effet)} (90% interval: ${signe(N2.bas)} to ${signe(N2.haut)}).`,
+                "Published statistics are not all computed in the same way, which limits the precision of this mean."] },
+    3: { chiffre: `${fr(N3.etudes)} articles`, court: "The raw data are online and we re-ran the analyses.",
+         long: [`The data of ${fr(N3.etudes)} articles are online. They amount to ${fr(N3.jeux)} datasets, ${fr(N3.participants)} participants and ${fr(N3.paradigmes)} different tasks.`,
                 "We reanalysed each dataset trial by trial with the same statistical model, after reproducing the article's main result.",
-                `Mean effect of surprise: ${signe(N3.non_signee.effet, 3)} (90% interval: ${signe(N3.non_signee.bas, 3)} to ${signe(N3.non_signee.haut, 3)}).`] },
-    4: { chiffre: `${fr(N4.etudes)} articles`, court: "We built a measure of surprise that works for every task.",
-         long: [`In ${fr(N4.jeux)} datasets (${fr(N4.participants)} participants), we had an AI language model (LLM, large language model) observe the task as the participant did, and recorded its surprise on each trial, from 0 to 1.`,
-                "Surprise is thus measured with the same rule in every task, which lets us compare them.",
-                `Even so, the effect depends on the task: from ${signe(TH.pente)} (${tr(TH.nom)}) to ${signe(TB.pente)} (${tr(TB.nom)}), among tasks covered by at least two datasets.`] },
+                `The mean effect of surprise is ${signe(N3.non_signee.effet, 3)} (90% interval: ${signe(N3.non_signee.bas, 3)} to ${signe(N3.non_signee.haut, 3)}).`] },
+    4: { chiffre: `${fr(N4.etudes)} articles`, court: "We applied our common measure of surprise to them.",
+         long: [`In ${fr(N4.jeux)} datasets (${fr(N4.participants)} participants), we presented the task to an AI language model (LLM, large language model) in the order the participant saw it, and recorded its surprise on each trial, from 0 to 1.`,
+                "Surprise is measured in the same way in all these tasks, which makes them comparable.",
+                `With this measure, the effect ranges from ${signe(TH.pente)} (${tr(TH.nom)}) to ${signe(TB.pente)} (${tr(TB.nom)}) depending on the task, among tasks covered by at least two datasets.`] },
   },
   legende: { aide: "surprise helps", nuit: "surprise hurts", aucun: "no established effect", mixte: "mixed or U-shaped result", creux: "effect not tested", hors: "study with no retained experiment" },
   sens: { aide: "surprise helps", nuit: "surprise hurts", aucun: "no established effect", mixte: "mixed result", "U": "U-shaped memory", "U inversé": "inverted-U memory", "non testé": "effect not tested", "en doute": "eligibility in doubt", "non éligible": "no experiment retained" },
@@ -556,90 +540,86 @@ const X = FR ? {
   fam_niveaux: v => `From the rim to the centre, in studies: ${v[0]} with text only, ${v[1]} with an effect size, ${v[2]} with data, ${v[3]} with the common measure.`,
   fam_types: "Task types, in experiments", fam_tache: t => `Task: ${t}.`,
   voir: "Show details", masquer: "Hide details",
-  p1_titre: "The studies we could check do not conclude like the others",
-  p1_a: "To check a conclusion, the calculations must be redone, which requires the study's raw data. Only some teams put them online: on the map, these are the two central rings. They are the only studies whose analyses we could re-run.",
-  p1_b: "Yet these studies conclude far less often that surprise helps: 3 experiments in 10, against a little over 5 in 10 for the others.",
-  p1_retenir: "<b>Why it matters.</b> What we measure by redoing the calculations only holds for the studies that share their data. We cannot extend it to all the others without caution.",
+  p1_titre: "Studies that share their data conclude less often that surprise helps",
+  p1_a: "Re-running a study's analyses requires its raw data, which only some teams put online. These studies occupy the two central rings of the map and are the ones we reanalysed.",
+  p1_b: "In these studies, 3 experiments in 10 conclude that surprise helps. In the others, the figure is a little over 5 in 10.",
+  p1_c: "Our reanalyses cover the studies that share their data. Their results do not necessarily apply to the other studies, whose published conclusions differ.",
   p1_fig: "Share of experiments concluding “surprise helps”", p1_fig_sous: "Among experiments that test this effect.",
   g_ouvertes: "Studies that share their data", g_fermees: "Studies that do not share their data", g_centre: "the two central rings", g_bord: "the two outer rings",
   g_detail: (a, t) => `${a} of ${t} experiments conclude that surprise helps`,
-  p1_note1: "The gap does not come only from the tasks studied: it remains when we compare experiments of the same type.",
-  p1_note2: (a, b) => `Nor does it come from the studies read from their abstract only: keeping only the articles we read in full, we find ${a} against ${b}.`,
-  v1_cle: ["the authors conclude that surprise helps", "another conclusion: it hurts, no effect, mixed result"],
+  p1_note1: "The gap remains when we compare experiments of the same type.",
+  p1_note2: (a, b) => `Keeping only the articles we read in full, we find ${a} versus ${b}.`,
+  v1_cle: ["the authors conclude that surprise helps", "another conclusion (it hurts, no effect or mixed result)"],
   v1_aria: (a, b) => `Share of experiments concluding that surprise helps: ${a} in studies that share their data, ${b} in the others.`,
-  p2_titre: "It all depends on the task", p2_phrase: "One dot = one task whose data we reanalysed. Depending on the task, surprise helps, hurts, or makes no measurable difference.",
+  p2_titre: "The effect of surprise varies from one task to another", p2_phrase: "Each dot is a task whose data we reanalysed, placed according to the effect of surprise on memory.",
   v2_nuit: "← surprise hurts", v2_aide: "surprise helps →", v2_zero: "no effect",
-  v2_chiffres: ["tasks where surprise helps", "tasks where it hurts", "tasks where we cannot tell"],
+  v2_chiffres: ["tasks where surprise helps", "tasks where it hurts", "tasks where the direction of the effect is uncertain"],
   v2_aria: "Effect of surprise on memory in each reanalysed task, along an axis running from “surprise hurts” to “surprise helps”.",
   b_effet: (mot, v, a, b) => `${mot}: ${v} (95% interval: ${a} to ${b}).`, mot_effet: "Effect", mot_pente: "Slope",
   jeux: n => n > 1 ? `${n} datasets` : "1 dataset", jeux_long: (n, p) => `${n > 1 ? n + " datasets" : "1 dataset"}, ${p} participants.`, p_court: " p.",
-  p2_moyenne: (n, e, a, b) => `On average, across the ${n} datasets we reanalysed, surprise barely improves memory: ${e} (90% interval: ${a} to ${b}).`,
-  p2_melange: "This average mixes tasks where surprise clearly helps, others where it hurts, and many where we cannot tell.",
-  p2_c: ["Where it helps most: ", "Where it hurts most: ", "Where we cannot tell: ", "In the articles: "],
-  p2_c3: (a, b) => `${a} of ${b} tasks, whose interval includes zero.`,
-  p2_c4: (s, c, l) => `the gap between the studies that share their data and the others is concentrated in two families, schema congruency (${s}) and knowledge and beliefs (${c}). It reverses for sentences and language (${l}).`,
-  contre: (o, n) => `${o.aide} of ${o.total} against ${n.aide} of ${n.total}`, sur: (a, b) => `${a} of ${b}`,
-  p2_retenir: "<b>Take-away.</b> “Does surprise help us remember?” has no single answer: it depends on the situation.",
-  p2_fig1: "In the data we reanalysed: effect of surprise on memory, task by task",
-  p2_fig1_sous: "One dot = the task's mean effect, on a common scale where 0 means “no effect”. The line = the 95% interval. Right of zero, surprise helps; left of zero, it hurts.",
-  p2_fig2: "In the articles: share of experiments concluding “surprise helps”, by task family", p2_fig2_sous: "Each row compares the studies that share their data with the others.",
-  cle_foret: ["surprise helps", "surprise hurts", "the interval includes zero: we cannot tell"], cle_familles: ["studies that share their data", "studies that do not"],
+  p2_moyenne: (n, e, a, b) => `Across the ${n} datasets we reanalysed, the mean effect of surprise on memory is ${e} (90% interval: ${a} to ${b}).`,
+  p2_melange: (a, b, c) => `This mean combines ${a} tasks where surprise improves memory, ${b} where it impairs it and ${c} where the interval of the effect includes zero, so that its direction is uncertain.`,
+  p2_c: ["Largest positive effects: ", "Largest negative effects: "],
+  p2_c4: (s, c, l) => `In the published conclusions, the gap between the studies that share their data and the others comes mainly from two task families, schema congruency (${s}) and knowledge and beliefs (${c}). For sentences and language it goes the other way (${l}).`,
+  contre: (o, n) => `${o.aide} of ${o.total} versus ${n.aide} of ${n.total}`, sur: (a, b) => `${a} of ${b}`,
+  p2_fig1: "Effect of surprise on memory by task, in the data we reanalysed",
+  p2_fig1_sous: "Each dot gives the mean effect of a task and the line its 95% interval. The scale is the same for all tasks. Zero corresponds to no effect, positive values to better memory for surprising events.",
+  p2_fig2: "Share of published experiments concluding “surprise helps”, by task family", p2_fig2_sous: "Each row compares the studies that share their data with the others.",
+  cle_foret: ["surprise helps", "surprise hurts", "the interval includes zero (direction uncertain)"], cle_familles: ["studies that share their data", "studies that do not"],
   aria_foret1: "Effect of surprise on memory by task, in the reanalysed data.", aria_foret2: "Effect of surprise on memory by task, with the common measure.",
   aria_familles: "Share of experiments concluding that surprise helps, by task family, according to whether the study shares its data.",
   b_fam: (a, b) => [`Studies that share their data: ${a} of experiments conclude that surprise helps.`, `Studies that do not: ${b}.`],
-  p3_titre: "A single instrument to measure surprise",
-  p3_phrase: "We built a common measure: the same AI language model (LLM, large language model) observes every task and rates surprise on a single scale. We can then compare them.",
+  p3_titre: "One measure of surprise for all tasks",
+  p3_phrase: "We built a common measure of surprise. The same AI language model (LLM, large language model) follows each task and rates the surprise of each event from 0 to 1, which makes the tasks comparable.",
   v3_taches: ["film actions", "rewards", "words in sentences", "objects in scenes", "expected or unexpected shocks", "words to learn"], v3_noeud: ["one and the same", "AI language model (LLM)"],
   v3_surprise: "surprise", v3_attendu: "expected", v3_inattendu: "unexpected", v3_memoire: "memory", v3_tard: "tested later",
-  v3_etroit: [["Different tasks", null], ["One and the same AI language model (LLM)", "It observes each task as the participant does."], ["A single scale of surprise", "From 0 (expected) to 1 (unexpected)."], ["Memory", "Tested later, then related to surprise."]],
-  v3_chiffres: ["datasets measured with the same rule", "give an effect in the same direction as the study's own measure", "the effect still changes from one task to another"], a: " to ",
-  v3_aria: "Diagram: different tasks are observed by the same language model, which rates surprise from 0 to 1; this rating is then related to memory.",
-  p3_a: "Each study measures surprise in its own way: a rating given by participants, a calculation on past rewards, a category set by the authors. Two studies may therefore not be talking about the same thing.",
-  p3_b: "We therefore built a common measure, entrusted to a single observer, the same for every task: an open AI language model (LLM, large language model) able to read text and images. It follows the task as the participant does and says, before each event, what it expects to see.",
-  p3_h_preuves: "Why we trust it", p3_h_limites: "Its limits",
-  preuves: [["It agrees with human judgments. ", `In three tests, the model's surprise tracks that of real people: agreement of ${fr(CM.humains.films, 2)} for film actions, ${fr(CM.humains.objets, 2)} for objects in scenes, ${fr(CM.humains.recompense, 2)} for reward expectations.`],
-            ["It recovers the studies' effects. ", `Across ${CM.n} datasets, the effect we compute with the common measure tracks the one computed with the study's own measure (correlation of ${fr(CM.r_effets, 2)}) and goes in the same direction ${CM.meme_signe} times.`],
-            ["It does not hinge on one model. ", `We repeated the measure with a second language model: it gives almost the same results (correlation of ${fr(CM.r_deux_modeles, 2)}).`],
-            ["We wrote its rules in advance. ", "We chose the model on its agreement with human judgments, never on its ability to predict memory."]],
-  limites: [["Partial coverage. ", `${CM.n} of ${D.jeux_total} datasets: those whose task we can describe to the model.`],
-            ["Uneven agreement. ", `Agreement with each study's own measure is good overall (median ${fr(CM.accord_mediane, 2)}, above ${fr(0.6, 1)} for ${CM.accord_sup_06} of ${CM.n} datasets), but weak in some tasks where expectations are learned by trial and error.`],
-            ["A rule, not a model of the mind. ", "Nothing guarantees that a model's surprise is a person's: it is a way of measuring every task with the same instrument."]],
-  p3_montre: ["What this shows. ", `Even measured with the same rule, the effect remains very different from one task to another: from ${signe(TH.pente)} (${tr(TH.nom)}) to ${signe(TB.pente)} (${tr(TB.nom)}). Disagreements between studies therefore do not come only from how surprise is measured.`],
-  p3_fig_schema: "How we take the measure",
-  schema: [["The participant does the task", "Trial after trial, they see a situation, then what happens.", "cue A → 80 points\ncue A → 75 points\ncue A → 20 points"],
-           ["The model reads the same sequence", "We give it what the participant saw, in the same order. Just before each outcome, we read what it expects to see.", "cue A → ?\nit expects about 78"],
-           ["We derive its surprise", "The gap between what it expected and what happens, rescaled between 0 (fully expected) and 1 (fully unexpected).", "20 instead of 78\nsurprise: 0.6"],
+  v3_etroit: [["Different tasks", null], ["One and the same AI language model (LLM)", "It follows each task in the order seen by the participant."], ["One scale of surprise", "From 0 (expected) to 1 (unexpected)."], ["Memory", "Tested later, then related to surprise."]],
+  v3_chiffres: ["datasets measured in the same way", "give an effect in the same direction as with the study's own measure", "range of the effect from one task to another"], a: " to ",
+  v3_aria: "Diagram: different tasks are followed by the same language model, which rates surprise from 0 to 1; this rating is then related to memory.",
+  p3_a: "Studies do not measure surprise in the same way. Depending on the study, it is a rating given by participants, a calculation on past rewards or a category set by the authors, and these measures are not directly comparable.",
+  p3_b: "We built a common measure by using the same AI language model (LLM, large language model) for every task. The model is open and reads text and images. We present the task to it in the order the participant saw it and record, before each event, what it expects to see.",
+  p3_h_preuves: "Checks", p3_h_limites: "Limits", p3_h_resultat: "Result",
+  preuves: [`In three cases, we compared the model's surprise with human judgments. Agreement is ${fr(CM.humains.films, 2)} for film actions, ${fr(CM.humains.objets, 2)} for objects in scenes and ${fr(CM.humains.recompense, 2)} for reward expectations.`,
+            `Across the ${CM.n} datasets, the correlation between the effect computed with the common measure and the effect computed with the study's own measure is ${fr(CM.r_effets, 2)}. The two effects have the same direction in ${CM.meme_signe} datasets.`,
+            `A second language model, used in place of the first, gives similar results (correlation of ${fr(CM.r_deux_modeles, 2)}).`,
+            "The rules of the measure were written before it was computed. We chose the model on its agreement with human judgments, without looking at whether it predicted memory."],
+  limites: [`The measure covers ${CM.n} of the ${D.jeux_total} datasets, those whose task can be described to the model.`,
+            `Its agreement with each study's own measure has a median of ${fr(CM.accord_mediane, 2)} and is at least ${fr(0.6, 1)} in ${CM.accord_sup_06} of ${CM.n} datasets. It is lower in tasks where expectations are learned by trial and error.`,
+            "We do not assume that the model's surprise is that of a person. It serves to measure every task in the same way."],
+  p3_resultat: `With this measure, the effect of surprise ranges from ${signe(TH.pente)} (${tr(TH.nom)}) to ${signe(TB.pente)} (${tr(TB.nom)}) depending on the task. Part of the differences between tasks therefore does not come from how surprise is measured.`,
+  p3_fig_schema: "How the measure is taken",
+  schema: [["The participant does the task", "On each trial, they see a situation, then what happens.", "cue A → 80 points\ncue A → 75 points\ncue A → 20 points"],
+           ["The model receives the same sequence", "We give it what the participant saw, in the same order. Just before each outcome, we read what it expects to see.", "cue A → ?\nit expects about 78"],
+           ["We derive its surprise", "This is the gap between what it expected and what happens, rescaled between 0 (fully expected) and 1 (fully unexpected).", "20 instead of 78\nsurprise: 0.6"],
            ["We relate it to memory", "Later, the participant is tested. We check whether what they saw at surprising moments is better remembered.", "item seen on this trial:\nrecognised or not?"]],
-  p3_schema_note: "The numbers in the diagram are a made-up example. When the expectation comes from general knowledge rather than from the task (a sentence, an object in a scene, an action in a film), we ask the model for a surprise rating from 1 to 7. In all cases, it sees neither the participant's predictions nor their answers on the memory test.",
-  p3_fig_nuage: "It recovers the studies' effects", p3_fig_nuage_sous: "One dot = one dataset. Horizontal axis: the effect computed with the study's own measure; vertical axis: with our common measure.",
+  p3_schema_note: "The numbers in the diagram are made up for the example. When the expectation comes from general knowledge (a sentence, an object in a scene, an action in a film), we ask the model for a surprise rating from 1 to 7. In all cases, it sees neither the participant's predictions nor their answers on the memory test.",
+  p3_fig_nuage: "Effect with the study's measure and with the common measure", p3_fig_nuage_sous: "Each dot is a dataset. The horizontal axis gives the effect computed with the study's own measure, the vertical axis the effect computed with our common measure.",
   nuage_x: "effect with the study's measure", nuage_y: "effect with the common measure",
-  nuage_note: (r, m, n) => `On the diagonal, both measures give the same effect. Correlation: ${r}; same direction in ${m} of ${n} datasets.`,
+  nuage_note: (r, m, n) => `On the diagonal, both measures give the same effect. The correlation is ${r} and the effect has the same direction in ${m} of ${n} datasets.`,
   nuage_bulle: (p, a, b, c) => [`${p} participants.`, `Effect with the study's measure: ${a}. With the common measure: ${b}.`, `Agreement between the two measures: ${c}.`],
   aria_nuage: "Effect computed with each study's own measure against effect computed with the common measure, one dot per dataset.",
-  p3_fig_humains: "It agrees with people's judgments", p3_fig_humains_sous: "Agreement between the model and human judgments, from 0 (none) to 1 (perfect), in three tests.",
+  p3_fig_humains: "Agreement between the model and human judgments", p3_fig_humains_sous: "Agreement from 0 (none) to 1 (perfect), in three cases.",
   humains: ["Film actions: viewers' surprise ratings", "Objects in scenes: ratings given by people", "Rewards: expectations stated by participants"],
-  humains_note: v => `Agreement is lower with the reward expectations stated by participants. The model does, however, closely track the mean of the rewards already received (agreement of ${v}).`,
-  p3_fig_commune: "With our common measure: effect of surprise, task by task", p3_fig_commune_sous: "Change in memory between a fully expected event (0) and a fully unexpected one (1). Line = 95% interval.",
+  humains_note: v => `Agreement is lower with the reward expectations stated by participants. It is ${v} with the mean of the rewards already received.`,
+  p3_fig_commune: "Effect of surprise by task, with our common measure", p3_fig_commune_sous: "Change in memory between a fully expected event (0) and a fully unexpected one (1). The line gives the 95% interval.",
   p3_fig_sources: "Work this measure builds on",
   themes: ["Surprise computed by a language model in narratives", "Model surprisal and readers' expectations", "Model ratings in place of human ratings", "Language models on psychology tasks"],
-  prepub: "preprint", et: "and", modeles: "Models we used: InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
-  notes_titre: "How we built the map, and its limits",
-  notes: [`We searched PubMed, OpenAlex, Web of Science and APA PsycNet: ${fr(D.flux.brutes)} records, ${fr(D.flux.uniques)} after removing duplicates. We read ${fr(D.flux.resumes_lus)} abstracts and retained ${fr(N1.etudes)} studies.`,
+  prepub: "preprint", et: "and", modeles: "We used the models InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
+  notes_titre: "Method and limits",
+  notes: [`We searched PubMed, OpenAlex, Web of Science and APA PsycNet. The search returned ${fr(D.flux.brutes)} records, ${fr(D.flux.uniques)} after removing duplicates. We read ${fr(D.flux.resumes_lus)} abstracts and retained ${fr(N1.etudes)} studies.`,
           "We retain an experiment if surprise varies from trial to trial (or is measured), if memory for the item encountered at that moment is tested afterwards, and if participants have no neurological or psychiatric disorder.",
-          "A dot's colour reflects the authors' conclusion about “unsigned” surprise (surprising or not, whatever the direction). It says nothing about the size of the effect.",
-          "In the data we reanalysed, the effect is the change in the odds of remembering (on a log scale) when surprise increases by one standard deviation. Zero means no effect.",
+          "A dot's colour reflects the authors' conclusion about “unsigned” surprise (surprising or not, whatever the direction). It does not indicate the size of the effect.",
+          "In the data we reanalysed, the effect is the change in the odds of remembering (on a log scale) when surprise increases by one standard deviation. A value of zero corresponds to no effect.",
           "We place a study in the innermost ring it reaches. Its experiments are spread across task families according to their type.",
-          `We could read ${fr(N1.resume)} studies from their abstract only, which tends to tilt their conclusion towards “surprise helps”.`],
+          `For ${fr(N1.resume)} studies, we could read only the abstract. Judging from the studies read in both forms, reading the abstract alone more often leads to recording “surprise helps”.`],
   liste: n => `Show the list of ${n} studies`, colonnes: ["Study", "Title", "Task", "Level reached", "Text read", "Published conclusion"], texte: { entier: "full text", "résumé": "abstract", aucun: "none" },
   pied: "Map built from our project's result tables. Article texts are not reproduced here; each study links to its reference.",
 };
 document.title = X.titre_page;
 document.querySelector('meta[name="description"]').setAttribute("content", X.description);
 document.querySelectorAll("[data-t]").forEach(e => { e.textContent = X[e.dataset.t]; });
-document.querySelectorAll("[data-h]").forEach(e => { e.innerHTML = X[e.dataset.h]; });     // textes écrits ici même, avec une balise <b>
 document.getElementById("repere").textContent = X.repere(new Date(D.date + "T12:00:00").toLocaleDateString(FR ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
 document.getElementById("carte").setAttribute("aria-label", X.aria_carte);
-document.getElementById("puces").setAttribute("aria-label", X.puce_titre);
 const bl = document.getElementById("langue"); bl.setAttribute("aria-label", X.aria_langue);
 bl.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.langue === LANG);
   b.addEventListener("click", () => { if (b.dataset.langue === LANG) return; try { localStorage.setItem("langue", b.dataset.langue); } catch (e) {} location.search = "?lang=" + b.dataset.langue; }); });
@@ -654,7 +634,7 @@ D.etudes.forEach(e => {
 });
 
 // ---------- géométrie : anneaux (aire selon le nombre de points) et secteurs (familles de tâches) ----------
-const W = 1240, CX = W / 2, CY = W / 2, R0 = 62, R = 470, GOUT = 36;
+const W = 1240, CX = W / 2, CY = W / 2, R0 = 62, R = 470, GOUT = 40;
 const P = (r, a) => [CX + r * Math.sin(a * Math.PI / 180), CY - r * Math.cos(a * Math.PI / 180)];
 const fams = D.familles.map(f => ({ ...f, nom: tr(f.nom), n: pts.filter(p => p.fam === f.cle).length }));
 // Partage de la place : l'aire de chaque anneau et l'angle de chaque famille sont ajustés l'un sur l'autre pour que la case
@@ -714,8 +694,8 @@ const gr = el("linearGradient", { id: "mi", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
   const n = D.flux.uniques - D.etudes.length, h0 = R + 58, h1 = W / 2 - 6; let d = "";
   for (let i = 0; i < n; i++) { const u = rnd(), r = h0 + (h1 - h0) * (1 - Math.sqrt(1 - u * 0.985)), [x, y] = P(r, rnd() * 360); d += `M${x.toFixed(1)} ${y.toFixed(1)}h.01`; }
   el("path", { d, fill: "none", stroke: "var(--poussiere)", "stroke-width": 2.1, "stroke-linecap": "round" }, svg);
-  el("path", { id: "arc-halo", d: arc(W / 2 - 22, -30, 30), fill: "none" }, defs);
-  el("path", { d: arc(W / 2 - 18, -19, 19), fill: "none", stroke: "var(--fond)", "stroke-width": 22, opacity: .86 }, svg);
+  el("path", { id: "arc-halo", d: arc(W / 2 - 27, -30, 30), fill: "none" }, defs);
+  el("path", { d: arc(W / 2 - 21, -19, 19), fill: "none", stroke: "var(--fond)", "stroke-width": 30, opacity: .86 }, svg);
   const t = el("text", { class: "etiq-halo", "text-anchor": "middle" }, svg);
   el("textPath", { href: "#arc-halo", startOffset: "50%" }, t).textContent = X.halo(fr(D.flux.uniques), fr(D.flux.resumes_lus));
 })();
@@ -729,20 +709,25 @@ el("circle", { cx: CX, cy: CY, r: R0, fill: "var(--fond)" }, gA);
 
 // noms des anneaux, dans la gouttière du haut
 const NOMS = X.anneaux;
+const TA = 16;                           // taille des noms d'anneaux, en unités de la carte
 [1, 2, 3, 4].forEach(k => {
-  el("path", { id: "arc-n" + k, d: arc(rayon[k][1] - 17, -GOUT / 2 + 1, GOUT / 2 - 1), fill: "none" }, defs);
-  const t = el("text", { class: "etiq-anneau", "text-anchor": "middle" }, svg); el("textPath", { href: "#arc-n" + k, startOffset: "50%" }, t).textContent = NOMS[k];
+  const r = rayon[k][1] - 21, long = (GOUT - 2) * Math.PI / 180 * r, mots = NOMS[k].split(" "), mi = Math.ceil(mots.length / 2);
+  const lignes = NOMS[k].length * TA * 0.58 > long - 10 && mots.length > 1 ? [mots.slice(0, mi).join(" "), mots.slice(mi).join(" ")] : [NOMS[k]];
+  lignes.forEach((txt, i) => {
+    el("path", { id: `arc-n${k}-${i}`, d: arc(r - i * TA * 1.15, -GOUT / 2 + 1, GOUT / 2 - 1), fill: "none" }, defs);
+    const t = el("text", { class: "etiq-anneau", "text-anchor": "middle" }, svg); el("textPath", { href: `#arc-n${k}-${i}`, startOffset: "50%" }, t).textContent = txt;
+  });
 });
 
 // noms des familles autour
 const gF = el("g", {}, svg);
 fams.forEach(f => {
-  const bas = f.am > 90 && f.am < 270, r = bas ? R + 34 : R + 20, id = "arc-f-" + f.cle;
+  const bas = f.am > 90 && f.am < 270, r = bas ? R + 38 : R + 22, id = "arc-f-" + f.cle;
   el("path", { id, d: bas ? arc(r, f.a1, f.a0, 0) : arc(r, f.a0, f.a1), fill: "none" }, defs);
   const t = el("text", { class: "etiq-famille", "text-anchor": "middle", "data-fam": f.cle, tabindex: 0 }, gF), tp = el("textPath", { href: "#" + id, startOffset: "50%" }, t);
-  const etroit = (f.a1 - f.a0) * Math.PI / 180 * r < f.nom.length * 8.4 + 44;
-  tp.textContent = etroit && f.nom.includes(" ") ? f.nom.split(" ")[0] : f.nom;
-  el("tspan", { class: "n", dx: 7 }, tp).textContent = D.par_famille[f.cle].experiences;
+  tp.textContent = f.nom;
+  el("tspan", { class: "n", dx: 9 }, tp).textContent = D.par_famille[f.cle].experiences;
+  if (f.nom.includes(" ") && t.getComputedTextLength() > (f.a1 - f.a0) * Math.PI / 180 * r - 28) tp.firstChild.nodeValue = f.nom.split(" ")[0];   // secteur trop étroit : premier mot seul
   f.etiq = t;
 });
 
@@ -787,11 +772,10 @@ function ficheCategorie(kind, cle) {
 }
 
 // ---------- survols ----------
-let filtre = "tout", focus = null, epingle = null;
-const passe = p => filtre === "tout" || (filtre === "resume" && (p.x ? p.x.texte === "résumé" : p.e.texte !== "entier")) || (filtre === "stat" && p.x && p.x.r !== null) || (filtre === "prereg" && p.x && p.x.prereg);
+let focus = null, epingle = null;
 function peint() {
   pts.forEach(p => {
-    let on = passe(p);
+    let on = true;
     if (focus) on = on && (focus.kind === "niveau" ? p.niv >= focus.cle : focus.kind === "famille" ? p.fam === focus.cle : p.e === focus.cle);
     p.g.classList.toggle("eteint", !on);
     p.g.classList.toggle("survol", !!focus && focus.kind === "etude" && p.e === focus.cle && (focus.j < 0 || p.j === focus.j));
@@ -809,7 +793,6 @@ const ouvre = (kind, cle, node, cote) => { if (epingle) return; vise(kind, cle);
 const ferme = () => { if (epingle) return; fiche.classList.remove("visible"); vise(null); };
 [1, 2, 3, 4].forEach(k => { const b = boutons[k]; ["pointerenter", "focus"].forEach(ev => b.addEventListener(ev, () => ouvre("niveau", k, b, innerWidth > 980 ? "droite" : "dessous"))); ["pointerleave", "blur"].forEach(ev => b.addEventListener(ev, ferme)); });
 fams.forEach(f => { ["pointerenter", "focus"].forEach(ev => f.etiq.addEventListener(ev, () => ouvre("famille", f.cle, f.etiq, "dessous"))); ["pointerleave", "blur"].forEach(ev => f.etiq.addEventListener(ev, ferme)); });
-document.querySelectorAll(".puce").forEach(b => b.addEventListener("click", () => { filtre = b.dataset.filtre; document.querySelectorAll(".puce").forEach(x => x.setAttribute("aria-pressed", x === b)); peint(); }));
 
 // ---------- fiche d'une étude ----------
 const COUL = { aide: "var(--aide)", nuit: "var(--nuit)", aucun: "var(--aucun)" }, LIB = X.sens;
@@ -881,7 +864,6 @@ const TEINTE = { aide: "var(--aide)", nuit: "var(--nuit)", aucun: "var(--creux)"
 const pasRond = e => { const p = Math.pow(10, Math.floor(Math.log10(e))), m = e / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
 const cle = (cible, items) => { const c = h("div", null, "cle", cible); items.forEach(([dessin, texte]) => { const sp = h("span", null, null, c), sv = el("svg", { width: 26, height: 12, viewBox: "0 0 26 12", "aria-hidden": "true" }); dessin(sv); sp.appendChild(sv); sp.appendChild(document.createTextNode(texte)); }); return c; };
 const chiffres = (cible, items) => { const c = h("div", null, "chiffres", cible); items.forEach(([v, t, coul]) => { const d = h("div", null, null, c), b = h("b", null, null, d); if (coul) h("i", null, null, b).style.background = coul; b.appendChild(document.createTextNode(v)); d.appendChild(document.createTextNode(t)); }); };
-const li2 = (parent, gras, texte) => { const l = h("li", null, null, parent); h("b", gras, null, l); l.appendChild(document.createTextNode(texte)); return l; };
 
 // ---------- visuel 1 : toutes les expériences, en deux groupes ; en bleu celles qui concluent que la surprise aide ----------
 (() => {
@@ -932,9 +914,13 @@ const li2 = (parent, gras, texte) => { const l = h("li", null, null, parent); h(
       g.addEventListener("pointermove", ev => bulle(ev, tr(t.nom), [X.b_effet(X.mot_effet, signe(t.effet), signe(t.bas), signe(t.haut)), X.jeux_long(t.jeux, fr(t.participants))])); g.addEventListener("pointerleave", sansBulle); });
     if (large) {                    // quelques tâches nommées, aux deux extrémités (au moins deux jeux de données)
       const sur = T.filter(t => t.jeux >= 2), nomme = (t, dessus, anc) => { const q = poses.find(u => u.t === t), y = dessus ? yc - haut - r - 16 : yb + 50;
-        el("line", { x1: q.x, x2: q.x, y1: dessus ? q.y - r - 3 : q.y + r + 3, y2: dessus ? y + 6 : y - 14, stroke: "var(--encre-3)", "stroke-width": 1 }, sv);
-        el("text", { x: q.x + (anc === "start" ? -r : r), y, "text-anchor": anc, "font-size": 13, fill: "var(--encre-2)" }, sv).textContent = `${tr(t.nom)} (${signe(t.effet)})`; };
-      nomme(sur[sur.length - 1], true, "start"); nomme(sur[sur.length - 3], false, "start"); nomme(sur[0], true, "end"); nomme(sur[2], false, "end");
+        const ln = el("line", { x1: q.x, x2: q.x, y1: dessus ? q.y - r - 3 : q.y + r + 3, y2: dessus ? y + 6 : y - 14, stroke: "var(--encre-3)", "stroke-width": 1 }, sv);
+        const tx = el("text", { x: q.x + (anc === "start" ? -r : r), y, "text-anchor": anc, "font-size": 13, fill: "var(--encre-2)" }, sv); tx.textContent = `${tr(t.nom)} (${signe(t.effet)})`; return { ln, tx, y }; };
+      nomme(sur[sur.length - 1], true, "start"); nomme(sur[0], true, "end");
+      const b1 = nomme(sur[sur.length - 3], false, "start"), b2 = nomme(sur[2], false, "end"), r1 = b1.tx.getBBox(), r2 = b2.tx.getBBox();
+      if (r1.x < r2.x + r2.width + 12 && r2.x < r1.x + r1.width + 12) {      // les deux noms du bas se touchent : le second descend d'une ligne
+        b2.tx.setAttribute("y", b2.y + 19); b2.ln.setAttribute("y2", b2.y + 5); sv.setAttribute("height", H + 19); sv.setAttribute("viewBox", `0 0 ${Wd} ${H + 19}`);
+      }
     }
     const n = v => T.filter(t => t.verdict === v).length;
     chiffres(c, [[String(n("aide")), X.v2_chiffres[0], "var(--aide)"], [String(n("nuit")), X.v2_chiffres[1], "var(--nuit)"], [String(n("aucun")), X.v2_chiffres[2], "var(--creux)"]]);
@@ -1019,11 +1005,12 @@ const ligneTache = (t, v) => ({ nom: tr(t.nom), v, bas: t.bas, haut: t.haut, ver
 document.getElementById("p2-moyenne").textContent = X.p2_moyenne(fr(N3.jeux), signe(N3.non_signee.effet, 3), signe(N3.non_signee.bas, 3), signe(N3.non_signee.haut, 3));
 foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ligneTache(t, t.effet)), { aria: X.aria_foret1, mot: X.mot_effet });
 (() => {
-  const T = D.taches_mega, F = D.par_famille, ul = document.getElementById("p2-constats"), dit = ts => ts.map(t => `${tr(t.nom)} (${signe(t.effet)})`).join(", ") + ".";
-  li2(ul, X.p2_c[0], dit(T.filter(t => t.verdict === "aide" && t.jeux >= 2).slice(0, 4)));
-  li2(ul, X.p2_c[1], dit([...T].reverse().filter(t => t.verdict === "nuit" && t.jeux >= 2).slice(0, 4)));
-  li2(ul, X.p2_c[2], X.p2_c3(T.filter(t => t.verdict === "aucun").length, T.length));
-  li2(ul, X.p2_c[3], X.p2_c4(X.contre(F.schema.ouvertes, F.schema.non_ouvertes), X.contre(F.croyances.ouvertes, F.croyances.non_ouvertes), X.contre(F.langage.ouvertes, F.langage.non_ouvertes)));
+  const T = D.taches_mega, F = D.par_famille, ul = document.getElementById("p2-constats"), nb = v => T.filter(t => t.verdict === v).length;
+  const dit = ts => ts.map(t => `${tr(t.nom)} (${signe(t.effet)})`).join(", ") + ".";
+  document.getElementById("p2-melange").textContent = X.p2_melange(nb("aide"), nb("nuit"), nb("aucun"));
+  h("li", X.p2_c[0] + dit(T.filter(t => t.verdict === "aide" && t.jeux >= 2).slice(0, 4)), null, ul);
+  h("li", X.p2_c[1] + dit([...T].reverse().filter(t => t.verdict === "nuit" && t.jeux >= 2).slice(0, 4)), null, ul);
+  h("li", X.p2_c4(X.contre(F.schema.ouvertes, F.schema.non_ouvertes), X.contre(F.croyances.ouvertes, F.croyances.non_ouvertes), X.contre(F.langage.ouvertes, F.langage.non_ouvertes)), null, ul);
 })();
 (() => {
   const cible = document.getElementById("fig-familles");
@@ -1050,8 +1037,9 @@ foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ligneTache(t
 
 // ---------- détail 3 : la mesure commune (schéma, validité, effets par tâche, sources) ----------
 X.schema.forEach(([t, d, ex]) => { const li = h("li", null, null, document.getElementById("schema")); h("b", t, null, li); h("span", d, null, li); h("code", ex, null, li); });
-X.preuves.forEach(([g, t]) => li2(document.getElementById("p3-preuves"), g, t));
-(() => { const ul = document.getElementById("p3-limites"); X.limites.forEach(([g, t]) => li2(ul, g, t)); const r = h("p", null, "retenir", ul.parentNode); h("b", X.p3_montre[0], null, r); r.appendChild(document.createTextNode(X.p3_montre[1])); })();
+X.preuves.forEach(s => h("li", s, null, document.getElementById("p3-preuves")));
+X.limites.forEach(s => h("li", s, null, document.getElementById("p3-limites")));
+document.getElementById("p3-resultat").textContent = X.p3_resultat;
 (() => {
   const cible = document.getElementById("fig-nuage");
   redessine(() => {
