@@ -161,14 +161,11 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .trois .valeur { font-size: clamp(28px, 3vw, 40px); font-weight: 650; font-stretch: 88%; line-height: 1.1; }
 .trois p { margin: 6px 0 0; color: var(--encre-2); max-width: 44ch; }
-.notes { columns: 2; column-gap: 36px; color: var(--encre-2); font-size: 14px; padding: 0 0 0 18px; margin: 8px 0 22px; }
-.notes li { break-inside: avoid; margin-bottom: 6px; }
 details { border-top: 1px solid var(--filet); padding: 12px 0; }
 summary { cursor: pointer; font-weight: 600; }
 .liste { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
 .liste th { text-align: left; font-weight: 600; color: var(--encre-3); border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; }
 .liste td { border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; vertical-align: top; }
-footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
 @media (max-width: 980px) {
   .grille { grid-template-columns: 1fr; min-height: 0; }
   .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
@@ -184,7 +181,6 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
   .texte { padding: 60px 0 0; }
   #carte { max-height: none; }
   .trois { grid-template-columns: 1fr; gap: 18px; }
-  .notes { columns: 1; }
   .page { padding: 0 16px; }
   .langue { right: 16px; }
 }
@@ -328,16 +324,13 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
     </details>
   </section>
 
-  <section class="suite">
-    <h2 style="margin-top:0" data-t="notes_titre"></h2>
-    <ul class="notes" id="notes"></ul>
+  <section class="suite" style="padding-bottom:44px">
     <details id="volet-liste">
       <summary></summary>
       <table class="liste" id="liste"></table>
     </details>
   </section>
 
-  <footer data-t="pied"></footer>
 </div>
 <div id="fiche" role="tooltip"></div>
 
@@ -490,15 +483,7 @@ const X = FR ? {
   p3_fig_sources: "Travaux sur lesquels cette mesure s'appuie",
   themes: ["Surprise calculée par un modèle de langage dans des récits", "Surprise d'un modèle et attentes des lecteurs", "Notes d'un modèle à la place de notes humaines", "Modèles de langage face à des tâches de psychologie"],
   prepub: "prépublication", et: "et", modeles: "Nous avons utilisé les modèles InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
-  notes_titre: "Méthode et limites",
-  notes: [`Nous avons cherché dans PubMed, OpenAlex, Web of Science et APA PsycNet. La recherche a donné ${fr(D.flux.brutes)} notices, ${fr(D.flux.uniques)} une fois les doublons retirés. Nous avons lu ${fr(D.flux.resumes_lus)} résumés et retenu ${fr(N1.etudes)} études.`,
-          "Nous retenons une expérience si la surprise y varie d'un essai à l'autre (ou y est mesurée), si la mémoire de l'élément rencontré à ce moment est testée ensuite, et si les participants n'ont pas de trouble neurologique ou psychiatrique.",
-          "La couleur d'un point reprend la conclusion des auteurs sur la surprise « non signée » (surprenant ou non, quel que soit le sens). Elle n'indique pas la taille de l'effet.",
-          "Dans les données que nous avons réanalysées, l'effet est la variation des chances de se souvenir (en logarithme) quand la surprise augmente d'un écart-type. Une valeur de zéro correspond à une absence d'effet.",
-          "Nous plaçons une étude dans l'anneau le plus central qu'elle atteint. Ses expériences sont réparties entre les familles de tâches selon leur type.",
-          `Pour ${fr(N1.resume)} études, nous n'avons pu lire que le résumé. D'après les études lues sous les deux formes, la lecture du seul résumé conduit plus souvent à noter « la surprise aide ».`],
   liste: n => `Voir la liste des ${n} études`, colonnes: ["Étude", "Titre", "Tâche", "Niveau atteint", "Texte lu", "Conclusion publiée"], texte: { entier: "entier", "résumé": "résumé", aucun: "aucun" },
-  pied: "Carte construite à partir des tables de résultats de notre projet. Les textes des articles ne sont pas reproduits ici ; chaque étude renvoie à sa référence.",
 } : {
   titre_page: "Surprise and memory: literature review, meta-analysis and mega-analysis",
   description: "A map of the studies that tested the effect of surprise on memory.",
@@ -604,15 +589,7 @@ const X = FR ? {
   p3_fig_sources: "Work this measure builds on",
   themes: ["Surprise computed by a language model in narratives", "Model surprisal and readers' expectations", "Model ratings in place of human ratings", "Language models on psychology tasks"],
   prepub: "preprint", et: "and", modeles: "We used the models InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
-  notes_titre: "Method and limits",
-  notes: [`We searched PubMed, OpenAlex, Web of Science and APA PsycNet. The search returned ${fr(D.flux.brutes)} records, ${fr(D.flux.uniques)} after removing duplicates. We read ${fr(D.flux.resumes_lus)} abstracts and retained ${fr(N1.etudes)} studies.`,
-          "We retain an experiment if surprise varies from trial to trial (or is measured), if memory for the item encountered at that moment is tested afterwards, and if participants have no neurological or psychiatric disorder.",
-          "A dot's colour reflects the authors' conclusion about “unsigned” surprise (surprising or not, whatever the direction). It does not indicate the size of the effect.",
-          "In the data we reanalysed, the effect is the change in the odds of remembering (on a log scale) when surprise increases by one standard deviation. A value of zero corresponds to no effect.",
-          "We place a study in the innermost ring it reaches. Its experiments are spread across task families according to their type.",
-          `For ${fr(N1.resume)} studies, we could read only the abstract. Judging from the studies read in both forms, reading the abstract alone more often leads to recording “surprise helps”.`],
   liste: n => `Show the list of ${n} studies`, colonnes: ["Study", "Title", "Task", "Level reached", "Text read", "Published conclusion"], texte: { entier: "full text", "résumé": "abstract", aucun: "none" },
-  pied: "Map built from our project's result tables. Article texts are not reproduced here; each study links to its reference.",
 };
 document.title = X.titre_page;
 document.querySelector('meta[name="description"]').setAttribute("content", X.description);
@@ -1085,8 +1062,7 @@ foret(document.getElementById("fig-commune"), CM.taches.map(t => ligneTache(t, t
   h("li", X.modeles, null, ul).style.marginTop = "12px";
 })();
 
-// ---------- notes et liste des études ----------
-X.notes.forEach(t => h("li", t, null, document.getElementById("notes")));
+// ---------- liste des études ----------
 const table = document.getElementById("liste"), th = h("tr", null, null, h("thead", null, null, table));
 X.colonnes.forEach(t => h("th", t, null, th));
 const tb = h("tbody", null, null, table), nomFam = Object.fromEntries(D.familles.map(f => [f.cle, tr(f.nom)]));
