@@ -101,11 +101,29 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 #fiche .pied { margin-top: 8px; color: var(--encre-3); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; }
 .pastille { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
 .suite { border-top: 1px solid var(--filet); padding: 30px 0 10px; }
-.partie { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 16px 56px; align-items: start; padding: 54px 0 40px; }
+.bloc { padding: 58px 0 34px; }
+.tete { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 20px 56px; align-items: center; }
+.phrase { font-size: 16px; color: var(--encre-2); margin: 0; max-width: 40ch; }
+.visuel { min-width: 0; }
+.visuel svg { display: block; max-width: 100%; }
+.visuel svg text { font-family: inherit; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 18px 0 0; }
+.chiffres div { font-size: 14px; color: var(--encre-2); max-width: 26ch; line-height: 1.35; }
+.chiffres b { display: block; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; font-stretch: 88%; color: var(--encre); line-height: 1.05; margin-bottom: 3px; }
+.chiffres i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.plus { border-top: 0; padding: 26px 0 0; }
+.plus > summary { list-style: none; display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; padding: 7px 16px 7px 12px; border: 1px solid var(--encre-3); border-radius: 999px; cursor: pointer; user-select: none; }
+.plus > summary::-webkit-details-marker { display: none; }
+.plus > summary::before { content: "+"; font-weight: 400; font-size: 19px; line-height: 14px; width: 12px; text-align: center; }
+.plus[open] > summary::before { content: "−"; }
+.plus > summary:hover { background: var(--a1); }
+.plus .ferme, .plus[open] .ouvre { display: none; }
+.plus[open] .ferme { display: inline; }
+.partie { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 16px 56px; align-items: start; padding: 34px 0 10px; }
 .propos.colle { position: sticky; top: 24px; }
 .propos p { margin: 0 0 12px; color: var(--encre-2); max-width: 46ch; }
 .rang { font-size: 15px; font-weight: 600; color: var(--encre-3) !important; margin: 0 0 6px !important; }
-.titre2 { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.12; font-weight: 650; font-stretch: 88%; color: var(--encre); margin: 0 0 18px; max-width: 20ch; }
+.titre2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; font-weight: 650; font-stretch: 88%; color: var(--encre); margin: 0 0 14px; max-width: 18ch; }
 .retenir { border-left: 2px solid var(--encre); padding-left: 14px; margin-top: 18px !important; }
 .retenir b, .constats b, .preuves b { color: var(--encre); font-weight: 600; }
 .inter { font-size: 15px; font-weight: 600; color: var(--encre); margin: 24px 0 8px; }
@@ -153,7 +171,9 @@ summary { cursor: pointer; font-weight: 600; }
 footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
 @media (max-width: 980px) {
   .grille { grid-template-columns: 1fr; min-height: 0; }
-  .partie { grid-template-columns: 1fr; padding: 34px 0 24px; }
+  .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
+  .tete { grid-template-columns: 1fr; }
+  .bloc { padding: 36px 0 26px; }
   .propos { position: static; }
   .schema { grid-template-columns: 1fr 1fr; }
   .schema li { border-left-width: 1px; padding-left: 16px; margin: -1px 0 0 -1px; }
@@ -208,76 +228,112 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
     </section>
   </div>
 
-  <section class="suite partie" id="partie1">
-    <div class="propos">
-      <p class="rang">1</p>
-      <h2 class="titre2">Les études dont on peut refaire les calculs ne concluent pas comme les autres</h2>
-      <p>Sur la carte, un point bleu est une expérience dont les auteurs concluent que la surprise aide à mémoriser.</p>
-      <p>Pour vérifier une conclusion, il faut les données brutes de l'étude. Seule une partie des équipes les met en ligne : ce sont les deux anneaux du centre.</p>
-      <p>Or ces études concluent bien moins souvent que la surprise aide.</p>
-      <p class="retenir"><b>Pourquoi c'est important.</b> Ce que l'on mesure en refaisant les calculs ne vaut que pour les études qui partagent leurs données. On ne peut pas l'étendre sans précaution à toutes les autres.</p>
+  <section class="suite bloc" id="partie1">
+    <div class="tete">
+      <div class="idee">
+        <p class="rang">1</p>
+        <h2 class="titre2">Les études qu'on peut vérifier ne concluent pas comme les autres</h2>
+        <p class="phrase">Un point = une expérience. En bleu, celles dont les auteurs concluent que la surprise aide à mémoriser.</p>
+      </div>
+      <div class="visuel" id="vis1"></div>
     </div>
-    <div class="figures"><div id="fig-parts"></div></div>
-  </section>
-
-  <section class="suite partie" id="partie2">
-    <div class="propos">
-      <p class="rang">2</p>
-      <h2 class="titre2">L'effet de la surprise dépend de la tâche</h2>
-      <p id="p2-moyenne"></p>
-      <p>Cette moyenne mélange des tâches où la surprise aide nettement, d'autres où elle nuit, et beaucoup où l'on ne peut pas trancher.</p>
-      <ul class="constats" id="p2-constats"></ul>
-      <p class="retenir"><b>À retenir.</b> « La surprise aide-t-elle à mémoriser ? » n'a pas une seule réponse : il faut préciser dans quelle situation.</p>
-    </div>
-    <div class="figures">
-      <h3 class="legende-fig">Dans les données réanalysées : effet de la surprise sur la mémoire, tâche par tâche</h3>
-      <p class="sous-fig">Un point = l'effet moyen de la tâche, sur une échelle commune où 0 veut dire « aucun effet ». Le trait = l'intervalle à 95 %. À droite de zéro, la surprise aide ; à gauche, elle nuit.</p>
-      <div id="fig-taches"></div>
-      <h3 class="legende-fig" style="margin-top:34px">Dans les articles : part des expériences qui concluent « la surprise aide », par famille de tâches</h3>
-      <p class="sous-fig">Chaque ligne compare les études qui partagent leurs données et les autres.</p>
-      <div id="fig-familles"></div>
-    </div>
-  </section>
-
-  <section class="suite partie" id="partie3">
-    <div class="propos">
-      <p class="rang">3</p>
-      <h2 class="titre2">Mesurer la surprise avec la même règle dans toutes les tâches</h2>
-      <p>Chaque étude mesure la surprise à sa façon : une note donnée par des participants, un calcul sur les récompenses passées, une catégorie fixée par les auteurs. Deux études peuvent donc ne pas parler de la même chose.</p>
-      <p>Nous avons confié cette mesure à un seul observateur, le même pour toutes les tâches : un modèle de langue ouvert, capable de lire du texte et des images. Il suit la tâche comme le participant et dit, avant chaque événement, ce qu'il s'attend à voir.</p>
-      <h3 class="inter">Ce qui permet de s'y fier</h3>
-      <ol class="preuves" id="p3-preuves"></ol>
-      <h3 class="inter">Ses limites</h3>
-      <ul class="constats" id="p3-limites"></ul>
-    </div>
-    <div class="figures">
-      <h3 class="legende-fig">Comment la mesure est faite</h3>
-      <ol class="schema" id="schema"></ol>
-      <p class="sous-fig" id="schema-note"></p>
-      <div class="deux-fig">
-        <div>
-          <h3 class="legende-fig">Elle retrouve les effets des études</h3>
-          <p class="sous-fig">Un point = un jeu de données. En abscisse, l'effet calculé avec la mesure de l'étude ; en ordonnée, avec la mesure commune.</p>
-          <div id="fig-nuage"></div>
+    <details class="plus">
+      <summary><span class="ouvre">Voir le détail</span><span class="ferme">Masquer le détail</span></summary>
+      <div class="partie">
+        <div class="propos">
+          <p>Pour vérifier une conclusion, il faut refaire les calculs, donc disposer des données brutes de l'étude. Seule une partie des équipes les met en ligne : sur la carte, ce sont les deux anneaux du centre.</p>
+          <p>Or ces études concluent bien moins souvent que la surprise aide : 3 expériences sur 10, contre un peu plus de 5 sur 10 pour les autres.</p>
+          <p class="retenir"><b>Pourquoi c'est important.</b> Ce que l'on mesure en refaisant les calculs ne vaut que pour les études qui partagent leurs données. On ne peut pas l'étendre sans précaution à toutes les autres.</p>
         </div>
-        <div>
-          <h3 class="legende-fig">Elle s'accorde avec le jugement des gens</h3>
-          <p class="sous-fig">Accord entre le modèle et des jugements humains, de 0 (aucun) à 1 (parfait), dans trois essais.</p>
-          <div id="fig-humains"></div>
+        <div class="figures">
+          <h3 class="legende-fig">Part des expériences qui concluent « la surprise aide »</h3>
+          <p class="sous-fig">Parmi les expériences qui testent cet effet.</p>
+          <div id="fig-parts"></div>
         </div>
       </div>
-      <h3 class="legende-fig" style="margin-top:34px">Avec la mesure commune : effet de la surprise, tâche par tâche</h3>
-      <p class="sous-fig">Variation de la mémoire entre un événement tout à fait attendu (0) et tout à fait inattendu (1). Trait = intervalle à 95 %.</p>
-      <div id="fig-commune"></div>
-      <h3 class="legende-fig" style="margin-top:34px">Travaux sur lesquels cette mesure s'appuie</h3>
-      <ul class="sources" id="sources"></ul>
+    </details>
+  </section>
+
+  <section class="suite bloc" id="partie2">
+    <div class="tete">
+      <div class="idee">
+        <p class="rang">2</p>
+        <h2 class="titre2">Tout dépend de la tâche</h2>
+        <p class="phrase">Un point = une tâche. Selon la tâche, la surprise aide, nuit, ou ne change rien de mesurable.</p>
+      </div>
+      <div class="visuel" id="vis2"></div>
     </div>
+    <details class="plus">
+      <summary><span class="ouvre">Voir le détail</span><span class="ferme">Masquer le détail</span></summary>
+      <div class="partie">
+        <div class="propos">
+          <p id="p2-moyenne"></p>
+          <p>Cette moyenne mélange des tâches où la surprise aide nettement, d'autres où elle nuit, et beaucoup où l'on ne peut pas trancher.</p>
+          <ul class="constats" id="p2-constats"></ul>
+          <p class="retenir"><b>À retenir.</b> « La surprise aide-t-elle à mémoriser ? » n'a pas une seule réponse : il faut préciser dans quelle situation.</p>
+        </div>
+        <div class="figures">
+          <h3 class="legende-fig">Dans les données réanalysées : effet de la surprise sur la mémoire, tâche par tâche</h3>
+          <p class="sous-fig">Un point = l'effet moyen de la tâche, sur une échelle commune où 0 veut dire « aucun effet ». Le trait = l'intervalle à 95 %. À droite de zéro, la surprise aide ; à gauche, elle nuit.</p>
+          <div id="fig-taches"></div>
+          <h3 class="legende-fig" style="margin-top:34px">Dans les articles : part des expériences qui concluent « la surprise aide », par famille de tâches</h3>
+          <p class="sous-fig">Chaque ligne compare les études qui partagent leurs données et les autres.</p>
+          <div id="fig-familles"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="suite bloc" id="partie3">
+    <div class="tete">
+      <div class="idee">
+        <p class="rang">3</p>
+        <h2 class="titre2">Un seul instrument pour mesurer la surprise</h2>
+        <p class="phrase">Un même modèle de langue observe toutes les tâches et note la surprise sur une seule échelle. On peut alors les comparer.</p>
+      </div>
+      <div class="visuel" id="vis3"></div>
+    </div>
+    <details class="plus">
+      <summary><span class="ouvre">Voir le détail</span><span class="ferme">Masquer le détail</span></summary>
+      <div class="partie">
+        <div class="propos">
+          <p>Chaque étude mesure la surprise à sa façon : une note donnée par des participants, un calcul sur les récompenses passées, une catégorie fixée par les auteurs. Deux études peuvent donc ne pas parler de la même chose.</p>
+          <p>Nous avons confié cette mesure à un seul observateur, le même pour toutes les tâches : un modèle de langue ouvert, capable de lire du texte et des images. Il suit la tâche comme le participant et dit, avant chaque événement, ce qu'il s'attend à voir.</p>
+          <h3 class="inter">Ce qui permet de s'y fier</h3>
+          <ol class="preuves" id="p3-preuves"></ol>
+          <h3 class="inter">Ses limites</h3>
+          <ul class="constats" id="p3-limites"></ul>
+        </div>
+        <div class="figures">
+          <h3 class="legende-fig">Comment la mesure est faite</h3>
+          <ol class="schema" id="schema"></ol>
+          <p class="sous-fig" id="schema-note"></p>
+          <div class="deux-fig">
+            <div>
+              <h3 class="legende-fig">Elle retrouve les effets des études</h3>
+              <p class="sous-fig">Un point = un jeu de données. En abscisse, l'effet calculé avec la mesure de l'étude ; en ordonnée, avec la mesure commune.</p>
+              <div id="fig-nuage"></div>
+            </div>
+            <div>
+              <h3 class="legende-fig">Elle s'accorde avec le jugement des gens</h3>
+              <p class="sous-fig">Accord entre le modèle et des jugements humains, de 0 (aucun) à 1 (parfait), dans trois essais.</p>
+              <div id="fig-humains"></div>
+            </div>
+          </div>
+          <h3 class="legende-fig" style="margin-top:34px">Avec la mesure commune : effet de la surprise, tâche par tâche</h3>
+          <p class="sous-fig">Variation de la mémoire entre un événement tout à fait attendu (0) et tout à fait inattendu (1). Trait = intervalle à 95 %.</p>
+          <div id="fig-commune"></div>
+          <h3 class="legende-fig" style="margin-top:34px">Travaux sur lesquels cette mesure s'appuie</h3>
+          <ul class="sources" id="sources"></ul>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="suite">
     <h2 style="margin-top:0">Comment la carte est faite, et ses limites</h2>
     <ul class="notes" id="notes"></ul>
-    <details>
+    <details id="volet-liste">
       <summary>Voir la liste des études</summary>
       <table class="liste" id="liste"></table>
     </details>
@@ -561,6 +617,102 @@ const TEINTE = { aide: "var(--aide)", nuit: "var(--nuit)", aucun: "var(--creux)"
 const pasRond = e => { const p = Math.pow(10, Math.floor(Math.log10(e))), m = e / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
 const cle = (cible, items) => { const c = h("div", null, "cle", cible); items.forEach(([dessin, texte]) => { const sp = h("span", null, null, c), sv = el("svg", { width: 26, height: 12, viewBox: "0 0 26 12", "aria-hidden": "true" }); dessin(sv); sp.appendChild(sv); sp.appendChild(document.createTextNode(texte)); }); };
 
+const jeuxMot = n => n > 1 ? `${n} jeux` : "1 jeu";
+
+// ---------- les trois visuels toujours affichés ----------
+const chiffres = (cible, items) => { const c = h("div", null, "chiffres", cible); items.forEach(([v, t, coul]) => { const d = h("div", null, null, c), b = h("b", null, null, d); if (coul) h("i", null, null, b).style.background = coul; b.appendChild(document.createTextNode(v)); d.appendChild(document.createTextNode(t)); }); };
+
+// visuel 1 : toutes les expériences, en deux groupes ; en bleu celles qui concluent que la surprise aide
+(() => {
+  const c = document.getElementById("vis1"), G = [["Études qui partagent leurs données", N1.ouvertes], ["Études qui ne les partagent pas", N1.non_ouvertes]];
+  redessine(() => {
+    c.textContent = "";
+    const Wd = Math.max(280, c.clientWidth), large = Wd >= 620, tete = (sv, x, y, nom, o) => {
+      el("text", { x, y: y + 40, "font-size": 46, "font-weight": 650, fill: "var(--encre)", style: "font-stretch: 88%" }, sv).textContent = `${fr(100 * o.aide / o.total)} %`;
+      el("text", { x, y: y + 64, "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = nom;
+      el("text", { x, y: y + 83, "font-size": 13, fill: "var(--encre-3)" }, sv).textContent = `${fr(o.aide)} expériences sur ${fr(o.total)} concluent que la surprise aide`; };
+    const aria = `Part des expériences qui concluent que la surprise aide : ${fr(po)} % dans les études qui partagent leurs données, ${fr(pn)} % dans les autres.`;
+    if (large) {
+      const rangs = 9, cols = G.map(g => Math.ceil(g[1].total / rangs)), trou = 5, pas = Math.min(19, Wd / (cols[0] + cols[1] + trou)), r = pas * 0.37, hT = 100, H = hT + rangs * pas + 4;
+      const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": aria }, c); let x = 0;
+      G.forEach(([nom, o], k) => { tete(sv, x, 0, nom, o);
+        for (let i = 0; i < o.total; i++) el("circle", { cx: x + r + Math.floor(i / rangs) * pas, cy: hT + r + (i % rangs) * pas, r, fill: i < o.aide ? "var(--aide)" : "var(--poussiere)" }, sv);
+        x += Math.max((cols[k] + trou) * pas, 330); });
+    } else {
+      const pas = 12.5, cols = Math.floor(Wd / pas), r = pas * 0.37, hT = 100, hauteurs = G.map(g => hT + Math.ceil(g[1].total / cols) * pas + 26), H = hauteurs[0] + hauteurs[1];
+      const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": aria }, c); let y = 0;
+      G.forEach(([nom, o], k) => { tete(sv, 0, y, nom, o);
+        for (let i = 0; i < o.total; i++) el("circle", { cx: r + (i % cols) * pas, cy: y + hT + r + Math.floor(i / cols) * pas, r, fill: i < o.aide ? "var(--aide)" : "var(--poussiere)" }, sv);
+        y += hauteurs[k]; });
+    }
+    cle(c, [[sv => el("circle", { cx: 13, cy: 6, r: 5, fill: "var(--aide)" }, sv), "les auteurs concluent que la surprise aide"], [sv => el("circle", { cx: 13, cy: 6, r: 5, fill: "var(--poussiere)" }, sv), "autre conclusion : elle nuit, aucun effet, résultat mixte"]]);
+    c.lastChild.style.margin = "14px 0 0";
+  });
+})();
+
+// visuel 2 : les tâches réanalysées le long d'un seul axe
+(() => {
+  const c = document.getElementById("vis2"), T = D.taches_mega;
+  redessine(() => {
+    c.textContent = "";
+    const Wd = Math.max(280, c.clientWidth), large = Wd >= 620, r = large ? 9 : 6.5, d = 2 * r + 3, mg = large ? 12 : 4;
+    const lo = Math.min(...T.map(t => t.effet)), hi = Math.max(...T.map(t => t.effet)), X = v => mg + r + (v - lo) / (hi - lo) * (Wd - 2 * mg - 2 * r);
+    const poses = [];                        // essaim : chaque point prend la place libre la plus proche de l'axe
+    [...T].sort((a, b) => a.effet - b.effet).forEach(t => { const x = X(t.effet); let dy = 0;
+      for (let k = 0; k < 14; k++) { dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * d * 0.9; if (!poses.some(q => Math.hypot(q.x - x, q.dy - dy) < d)) break; }
+      poses.push({ x, dy, t }); });
+    const haut = Math.max(...poses.map(q => -q.dy)), basE = Math.max(...poses.map(q => q.dy)), yc = (large ? 62 : 46) + haut + r, yb = yc + basE + r, H = yb + (large ? 62 : 34);
+    poses.forEach(q => { q.y = yc + q.dy; });
+    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": "Effet de la surprise sur la mémoire dans chaque tâche réanalysée, le long d'un axe allant de « la surprise nuit » à « la surprise aide »." }, c);
+    el("line", { x1: X(0), x2: X(0), y1: yc - haut - r - 6, y2: yb + 8, stroke: "var(--encre-3)", "stroke-width": 1 }, sv);
+    el("text", { x: X(0), y: yb + 26, "text-anchor": "middle", "font-size": 12.5, fill: "var(--encre-3)" }, sv).textContent = "aucun effet";
+    el("text", { x: mg, y: 16, "font-size": 13.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "← la surprise nuit";
+    el("text", { x: Wd - mg, y: 16, "text-anchor": "end", "font-size": 13.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "la surprise aide →";
+    poses.forEach(({ x, y, t }) => { const g = el("g", {}, sv); el("circle", { cx: x, cy: y, r, fill: TEINTE[t.verdict], stroke: "var(--fond)", "stroke-width": 1.5 }, g); el("circle", { cx: x, cy: y, r: r + 4, fill: "transparent" }, g);
+      g.addEventListener("pointermove", ev => bulle(ev, t.nom, [`Effet : ${signe(t.effet)} (intervalle à 95 % : ${signe(t.bas)} à ${signe(t.haut)}).`, `${jeuxMot(t.jeux)} de données, ${fr(t.participants)} participants.`])); g.addEventListener("pointerleave", sansBulle); });
+    if (large) {                    // quelques tâches nommées, aux deux extrémités (au moins deux jeux de données)
+      const sur = T.filter(t => t.jeux >= 2), nomme = (t, dessus, ancre) => { const q = poses.find(u => u.t === t), y = dessus ? yc - haut - r - 16 : yb + 50;
+        el("line", { x1: q.x, x2: q.x, y1: dessus ? q.y - r - 3 : q.y + r + 3, y2: dessus ? y + 6 : y - 14, stroke: "var(--encre-3)", "stroke-width": 1 }, sv);
+        el("text", { x: q.x + (ancre === "start" ? -r : r), y, "text-anchor": ancre, "font-size": 13, fill: "var(--encre-2)" }, sv).textContent = `${t.nom} (${signe(t.effet)})`; };
+      nomme(sur[sur.length - 1], true, "start"); nomme(sur[sur.length - 3], false, "start"); nomme(sur[0], true, "end"); nomme(sur[2], false, "end");
+    }
+    const n = v => T.filter(t => t.verdict === v).length;
+    chiffres(c, [[String(n("aide")), "tâches où la surprise aide", "var(--aide)"], [String(n("nuit")), "tâches où elle nuit", "var(--nuit)"], [String(n("aucun")), "tâches où l'on ne peut pas trancher", "var(--creux)"]]);
+  });
+})();
+
+// visuel 3 : des tâches différentes, un seul observateur, une seule échelle
+(() => {
+  const c = document.getElementById("vis3"), TACHES = ["actions de films", "récompenses", "mots dans des phrases", "objets dans des scènes", "chocs attendus ou non", "mots à apprendre"];
+  redessine(() => {
+    c.textContent = "";
+    const Wd = Math.max(280, c.clientWidth), T2 = CM.taches.filter(t => t.jeux >= 2);
+    if (Wd >= 680) {
+      const H = 250, ym = H / 2, xl = 178, xn = Wd * 0.40, wn = 168, xs0 = xn + wn + 54, xs1 = Math.max(xs0 + 120, Wd - 190), xm = xs1 + 44;
+      const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": "Schéma : des tâches différentes sont observées par un même modèle de langue, qui note la surprise de 0 à 1 ; cette note est ensuite reliée à la mémoire." }, c);
+      TACHES.forEach((t, i) => { const y = 24 + i * (H - 48) / (TACHES.length - 1);
+        el("text", { x: xl - 12, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, sv).textContent = t;
+        el("path", { d: `M${xl} ${y}C${(xl + xn) / 2} ${y} ${(xl + xn) / 2} ${ym} ${xn} ${ym}`, fill: "none", stroke: "var(--encre-3)", "stroke-width": 1.2 }, sv); el("circle", { cx: xl, cy: y, r: 3, fill: "var(--encre-3)" }, sv); });
+      el("rect", { x: xn, y: ym - 34, width: wn, height: 68, rx: 4, fill: "var(--carte)", stroke: "var(--encre)", "stroke-width": 1.5 }, sv);
+      el("text", { x: xn + wn / 2, y: ym - 4, "text-anchor": "middle", "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "un même";
+      el("text", { x: xn + wn / 2, y: ym + 15, "text-anchor": "middle", "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "modèle de langue";
+      const fleche = (x0, x1) => { el("line", { x1: x0, x2: x1 - 7, y1: ym, y2: ym, stroke: "var(--encre)", "stroke-width": 1.5 }, sv); el("path", { d: `M${x1} ${ym}l-9 -5v10z`, fill: "var(--encre)" }, sv); };
+      fleche(xn + wn + 6, xs0 - 8);
+      el("line", { x1: xs0, x2: xs1, y1: ym, y2: ym, stroke: "var(--encre)", "stroke-width": 5, "stroke-linecap": "round" }, sv);
+      el("text", { x: (xs0 + xs1) / 2, y: ym - 20, "text-anchor": "middle", "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "surprise";
+      [[xs0, "0", "attendu", "start"], [xs1, "1", "inattendu", "end"]].forEach(([x, v, t, a]) => { el("text", { x, y: ym + 26, "text-anchor": a, "font-size": 14, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = v; el("text", { x, y: ym + 44, "text-anchor": a, "font-size": 12.5, fill: "var(--encre-3)" }, sv).textContent = t; });
+      fleche(xs1 + 10, xm - 6);
+      el("text", { x: xm + 4, y: ym - 3, "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = "mémoire";
+      el("text", { x: xm + 4, y: ym + 15, "font-size": 12.5, fill: "var(--encre-3)" }, sv).textContent = "testée plus tard";
+    } else {
+      const ol = h("ol", null, "schema", c); ol.style.gridTemplateColumns = "1fr";
+      [["Des tâches différentes", TACHES.join(", ") + "."], ["Un même modèle de langue", "Il observe chaque tâche comme le participant."], ["Une seule échelle de surprise", "De 0 (attendu) à 1 (inattendu)."], ["La mémoire", "Testée plus tard, puis reliée à la surprise."]].forEach(([t, d]) => { const li = h("li", null, null, ol); h("b", t, null, li); h("span", d, null, li); });
+    }
+    chiffres(c, [[String(CM.n), "jeux de données mesurés avec la même règle"], [`${CM.meme_signe} sur ${CM.n}`, "donnent un effet de même sens que la mesure de l'étude"], [`${signe(T2[0].pente)} à ${signe(T2[T2.length - 1].pente)}`, "l'effet change encore d'une tâche à l'autre"]]);
+  });
+})();
+document.querySelectorAll("details.plus").forEach(d => d.addEventListener("toggle", () => dispatchEvent(new Event("resize"))));
+
 // 1. deux barres : études qui partagent leurs données, et les autres
 (() => {
   const c = document.getElementById("fig-parts");
@@ -569,7 +721,9 @@ const cle = (cible, items) => { const c = h("div", null, "cle", cible); items.fo
     const piste = h("div", null, "piste", b); h("div", null, "plein", piste).style.width = pc + "%";
     const r = h("div", null, "rangee-val", b); h("span", `${fr(pc)} %`, "val", r); h("span", `${fr(o.aide)} expériences sur ${fr(o.total)} concluent que la surprise aide`, "detail", r);
   });
-  h("p", "L'écart ne vient pas seulement des tâches étudiées : il reste présent quand on compare des expériences du même type, et quand on ne garde que les articles lus en entier.", "sous-fig", c);
+  const E = N1.texte_entier_seul;
+  h("p", "L'écart ne vient pas seulement des tâches étudiées : il reste présent quand on compare des expériences du même type.", "sous-fig", c);
+  h("p", `Il ne vient pas non plus des études lues sur leur seul résumé : en ne gardant que les articles lus en entier, on trouve ${part(E.ouvertes)} contre ${part(E.non_ouvertes)}.`, "sous-fig", c);
 })();
 
 // graphique en lignes : un point et son intervalle par tâche
@@ -601,8 +755,6 @@ function foret(cible, lignes, o) {
     });
   });
 }
-const jeuxMot = n => n > 1 ? `${n} jeux` : "1 jeu";
-
 // 2. par tâche, dans les données réanalysées et dans les articles
 document.getElementById("p2-moyenne").textContent = `En moyenne, dans les ${fr(N3.jeux)} jeux de données réanalysés, la surprise améliore à peine la mémoire : ${signe(N3.non_signee.effet, 3)} (intervalle à 90 % : ${signe(N3.non_signee.bas, 3)} à ${signe(N3.non_signee.haut, 3)}).`;
 foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ({ nom: t.nom, v: t.effet, bas: t.bas, haut: t.haut, verdict: t.verdict, sous: `${jeuxMot(t.jeux)} · ${fr(t.participants)} p.`, detail: `${jeuxMot(t.jeux)} de données, ${fr(t.participants)} participants.` })),
@@ -724,7 +876,7 @@ const tb = h("tbody", null, null, table), nomFam = Object.fromEntries(D.familles
   if (e.doi) { const a = h("a", nom, null, td); a.href = "https://doi.org/" + e.doi; a.target = "_blank"; a.rel = "noopener"; } else td.textContent = nom;
   h("td", e.titre, null, tr); h("td", nomFam[e.famille], null, tr); h("td", NOMS[e.niveau], null, tr); h("td", e.texte === "aucun" ? "aucun" : e.texte, null, tr); h("td", LIB[e.sens] || e.sens, null, tr);
 });
-document.querySelector("details summary").textContent = `Voir la liste des ${fr(D.etudes.length)} études`;
+document.querySelector("#volet-liste summary").textContent = `Voir la liste des ${fr(D.etudes.length)} études`;
 
 // le texte d'une partie reste en vue pendant qu'on fait défiler ses figures, s'il tient dans la fenêtre
 const colle = () => document.querySelectorAll(".propos").forEach(p => p.classList.toggle("colle", innerWidth > 980 && p.offsetHeight < innerHeight - 60));
