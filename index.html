@@ -45,7 +45,6 @@ a { color: inherit; text-underline-offset: 2px; }
 .langue button:focus-visible { outline: 2px solid var(--aide); outline-offset: -2px; }
 .grille { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 12px 36px; align-items: start; min-height: 100vh; }
 .texte { padding: 36px 0 28px; }
-.repere { color: var(--encre-3); font-size: 13px; margin: 0 0 22px; }
 h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; font-weight: 650; font-stretch: 88%; letter-spacing: -.01em; margin: 0 0 16px; }
 .sous-titre { font-size: 18px; font-weight: 500; color: var(--encre-2); margin: -8px 0 14px; text-wrap: balance; }
 .auteurs { margin: 0 0 12px; font-weight: 600; }
@@ -182,13 +181,12 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
   .deux-fig { grid-template-columns: 1fr; }
   .sources { columns: 1; }
   .figure { position: static; }
-  .texte { padding: 28px 0 0; }
+  .texte { padding: 60px 0 0; }
   #carte { max-height: none; }
   .trois { grid-template-columns: 1fr; gap: 18px; }
   .notes { columns: 1; }
   .page { padding: 0 16px; }
   .langue { right: 16px; }
-  .repere { padding-right: 104px; }
 }
 @media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche { transition: none; } }
 </style>
@@ -201,7 +199,6 @@ footer { color: var(--encre-3); font-size: 13px; padding: 14px 0 40px; }
   </div>
   <div class="grille">
     <section class="texte">
-      <p class="repere" id="repere"></p>
       <h1 data-t="h1"></h1>
       <p class="sous-titre" data-t="sous_titre"></p>
       <p class="auteurs" data-t="auteurs"></p>
@@ -391,7 +388,7 @@ const part = o => o.total ? (FR ? `${fr(o.aide)} sur ${fr(o.total)} (${pc(100 * 
 const X = FR ? {
   titre_page: "Surprise et mémoire : revue de la littérature, méta-analyse et méga-analyse",
   description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire.",
-  repere: d => `État au ${d}`, h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
+  h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
   h_niveaux: "Les quatre niveaux", h_legende: "Un point par expérience, coloré selon la conclusion des auteurs",
@@ -505,7 +502,7 @@ const X = FR ? {
 } : {
   titre_page: "Surprise and memory: literature review, meta-analysis and mega-analysis",
   description: "A map of the studies that tested the effect of surprise on memory.",
-  repere: d => `As of ${d}`, h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
+  h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
   h_niveaux: "The four levels", h_legende: "One dot per experiment, coloured by the authors' conclusion",
@@ -621,7 +618,6 @@ document.title = X.titre_page;
 document.querySelector('meta[name="description"]').setAttribute("content", X.description);
 document.querySelectorAll("[data-t]").forEach(e => { e.textContent = X[e.dataset.t]; });
 (e => { const mots = e.textContent.split(" "); e.textContent = ""; mots.forEach((m, i) => { h("span", m, null, e).style.whiteSpace = "nowrap"; if (i < mots.length - 1) e.appendChild(document.createTextNode(" ")); }); })(document.querySelector(".sous-titre"));   // pas de coupure au trait d'union
-document.getElementById("repere").textContent = X.repere(new Date(D.date + "T12:00:00").toLocaleDateString(FR ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
 document.getElementById("carte").setAttribute("aria-label", X.aria_carte);
 const bl = document.getElementById("langue"); bl.setAttribute("aria-label", X.aria_langue);
 bl.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.langue === LANG);
