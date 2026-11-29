@@ -389,9 +389,9 @@ const tr = s => (!FR && EN_DONNEES[s]) || s;
 // ---------- tous les textes de la page, dans les deux langues ----------
 const part = o => o.total ? (FR ? `${fr(o.aide)} sur ${fr(o.total)} (${pc(100 * o.aide / o.total)})` : `${fr(o.aide)} of ${fr(o.total)} (${pc(100 * o.aide / o.total)})`) : (FR ? "aucune" : "none");
 const X = FR ? {
-  titre_page: "Surprise et mémoire : méta et méga-analyse",
+  titre_page: "Surprise et mémoire : revue de la littérature, méta-analyse et méga-analyse",
   description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire.",
-  repere: d => `État au ${d}`, h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Méta et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
+  repere: d => `État au ${d}`, h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
   h_niveaux: "Les quatre niveaux", h_legende: "Un point par expérience, coloré selon la conclusion des auteurs",
@@ -503,9 +503,9 @@ const X = FR ? {
   liste: n => `Voir la liste des ${n} études`, colonnes: ["Étude", "Titre", "Tâche", "Niveau atteint", "Texte lu", "Conclusion publiée"], texte: { entier: "entier", "résumé": "résumé", aucun: "aucun" },
   pied: "Carte construite à partir des tables de résultats de notre projet. Les textes des articles ne sont pas reproduits ici ; chaque étude renvoie à sa référence.",
 } : {
-  titre_page: "Surprise and memory: a meta- and mega-analysis",
+  titre_page: "Surprise and memory: literature review, meta-analysis and mega-analysis",
   description: "A map of the studies that tested the effect of surprise on memory.",
-  repere: d => `As of ${d}`, h1: "Does surprise help us remember?", sous_titre: "A meta- and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
+  repere: d => `As of ${d}`, h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
   h_niveaux: "The four levels", h_legende: "One dot per experiment, coloured by the authors' conclusion",
