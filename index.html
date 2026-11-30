@@ -44,6 +44,8 @@ a { color: inherit; text-underline-offset: 2px; }
 .bascule { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 13px; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); cursor: pointer; white-space: nowrap; }
 .bascule:hover { color: var(--encre); border-color: var(--encre); }
 .bascule:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.unite { position: absolute; left: 2px; bottom: 12px; margin: 0; font-size: 13px; color: var(--encre-3); }
+.unite.dessous { position: static; margin: 2px 0 0; }
 .figure.serre { padding-top: 50px; }
 .figure.serre #carte { max-height: calc(100vh - 58px); }
 .langue button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 12px; background: none; border: 0; color: var(--encre-2); cursor: pointer; }
@@ -217,6 +219,7 @@ summary { cursor: pointer; font-weight: 600; }
   .trois { grid-template-columns: 1fr; gap: 18px; }
   .page { padding: 0 16px; }
   .reglages { right: 16px; }
+  .unite { position: static; margin: 4px 0 0; }
   #volet { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 78vh; border-radius: 12px 12px 0 0; border-width: 1px 0 0; padding: 22px 18px 20px; transform: translateY(14px); }
 }
 @media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche, #volet { transition: none; } }
@@ -256,6 +259,7 @@ summary { cursor: pointer; font-weight: 600; }
 
     <section class="figure">
       <svg id="carte" viewBox="62 126 1116 1052" role="img"></svg>
+      <p class="unite" data-t="unite"></p>
     </section>
   </div>
 
@@ -422,7 +426,7 @@ const X = FR ? {
   h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
-  aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue", normes: ["Nous suivons les recommandations PRISMA 2020 pour les revues systématiques, admises par la revue ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Mode clair", dark: "Mode sombre" },
+  aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue", unite: "Un point = une expérience", normes: ["Nous suivons les recommandations PRISMA 2020 pour les revues systématiques, admises par la revue ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Mode clair", dark: "Mode sombre" },
   anneaux: { 1: "Études retenues", 2: "Taille d'effet", 3: "Données ouvertes", 4: "Mesure commune" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} études`, court: "Nous avons lu l'article et relevé ce que concluent ses auteurs.",
@@ -560,7 +564,7 @@ const X = FR ? {
   h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
-  aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language", normes: ["We follow the PRISMA 2020 guidelines for systematic reviews, accepted by the journal ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Light mode", dark: "Dark mode" },
+  aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language", unite: "One dot = one experiment", normes: ["We follow the PRISMA 2020 guidelines for systematic reviews, accepted by the journal ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Light mode", dark: "Dark mode" },
   anneaux: { 1: "Studies retained", 2: "Effect size", 3: "Open data", 4: "Common measure" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} studies`, court: "We read the article and recorded what its authors conclude.",
@@ -1232,12 +1236,14 @@ redessine(colle); addEventListener("load", colle); if (document.fonts && documen
 
 // ---------- les boutons du haut ne doivent pas toucher la carte : si la fenêtre est étroite, la carte descend sous eux ----------
 function degage() {
-  const fig = document.querySelector(".figure"); fig.classList.remove("serre");
+  const fig = document.querySelector(".figure"), u = document.querySelector(".unite"); fig.classList.remove("serre"); u.classList.remove("dessous");
   if (innerWidth <= 980) return;
-  const z = zones[1].getBoundingClientRect(), r = document.querySelector(".reglages").getBoundingClientRect(), cx = z.left + z.width / 2, cy = z.top + z.height / 2;
-  const px = Math.max(r.left, Math.min(cx, r.right)), py = Math.max(r.top, Math.min(cy, r.bottom));       // point des boutons le plus proche du centre du disque
+  const disque = () => { const z = zones[1].getBoundingClientRect(); return { x: z.left + z.width / 2, y: z.top + z.height / 2, r: z.width / 2 }; };
+  const ecart = (b, c) => Math.hypot(Math.max(b.left, Math.min(c.x, b.right)) - c.x, Math.max(b.top, Math.min(c.y, b.bottom)) - c.y);      // du centre du disque au point le plus proche d'une boîte
   const touche = (a, b, m) => a.left < b.right + m && b.left < a.right + m && a.top < b.bottom + m && b.top < a.bottom + m;
-  if (Math.hypot(px - cx, py - cy) < z.width / 2 + 10 || fams.some(f => touche(r, f.etiq.getBoundingClientRect(), 6))) fig.classList.add("serre");   // sur le disque, ou sur un nom de famille
+  const r = document.querySelector(".reglages").getBoundingClientRect();
+  if (ecart(r, disque()) < disque().r + 10 || fams.some(f => touche(r, f.etiq.getBoundingClientRect(), 6))) fig.classList.add("serre");   // boutons sur le disque ou sur un nom de famille
+  if (ecart(u.getBoundingClientRect(), disque()) < disque().r * 552 / R + 14) u.classList.add("dessous");                                    // mention trop près des noms : elle passe sous la carte
 }
 degage(); addEventListener("resize", degage); if (document.fonts && document.fonts.ready) document.fonts.ready.then(degage);
 })();
