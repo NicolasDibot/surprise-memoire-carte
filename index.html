@@ -39,7 +39,13 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--fond); color: var(--encre); font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; }
 a { color: inherit; text-underline-offset: 2px; }
 .page { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 28px; }
-.langue { position: absolute; top: 14px; right: 28px; z-index: 3; display: flex; border: 1px solid var(--encre-3); border-radius: 999px; overflow: hidden; }
+.reglages { position: absolute; top: 14px; right: 28px; z-index: 3; display: flex; gap: 8px; }
+.langue { display: flex; border: 1px solid var(--encre-3); border-radius: 999px; overflow: hidden; }
+.bascule { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 13px; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); cursor: pointer; white-space: nowrap; }
+.bascule:hover { color: var(--encre); border-color: var(--encre); }
+.bascule:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.figure.serre { padding-top: 50px; }
+.figure.serre #carte { max-height: calc(100vh - 58px); }
 .langue button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 12px; background: none; border: 0; color: var(--encre-2); cursor: pointer; }
 .langue button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
 .langue button:focus-visible { outline: 2px solid var(--aide); outline-offset: -2px; }
@@ -78,7 +84,9 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .zone.eteinte { opacity: .45; }
 .pt .cible { fill: transparent; cursor: pointer; }
 .pt.survol .marque { stroke: var(--encre); stroke-width: 1.6; }
-.etiq-famille { cursor: default; }
+.etiq-famille { cursor: pointer; outline: none; }
+.etiq-famille:hover .nom, .etiq-famille:focus-visible .nom, .etiq-famille.ouverte .nom { fill: var(--encre); }
+.etiq-famille:focus-visible .nom { text-decoration: underline; }
 .etiq-famille .nom { font-size: 24px; font-weight: 550; }
 .etiq-famille .n { font-size: 19px; fill: var(--encre-3); }
 .etiq-anneau { font-size: 24px; font-weight: 550; fill: var(--encre-2); pointer-events: none; }
@@ -98,6 +106,34 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 #fiche td:last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #fiche tr.ici td { font-weight: 600; }
 #fiche .gris { color: var(--encre-3); }
+#volet { position: fixed; z-index: 6; left: 12px; top: 14px; width: min(456px, calc(100vw - 24px)); max-height: calc(100vh - 28px); overflow: auto; overscroll-behavior: contain; background: var(--carte); color: var(--encre); border: 1px solid var(--filet); border-radius: 8px; box-shadow: var(--ombre); padding: 24px 26px 22px; opacity: 0; transform: translateX(-10px); pointer-events: none; transition: opacity .16s, transform .16s; }
+#volet.ouvert { opacity: 1; transform: none; pointer-events: auto; }
+#volet h3 { font-size: 25px; line-height: 1.12; font-weight: 650; font-stretch: 88%; margin: 0 40px 5px 0; }
+#volet .compte { color: var(--encre-3); font-size: 13px; margin: 0 0 14px; }
+#volet .quoi { color: var(--encre-2); margin: 0 0 18px; }
+#volet .fermer { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; padding: 0; border: 1px solid var(--filet); border-radius: 999px; background: none; color: var(--encre-2); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+#volet .fermer:hover { border-color: var(--encre-3); color: var(--encre); }
+#volet .fermer:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+#volet .etapes3 { list-style: none; margin: 0 0 22px; padding: 0; counter-reset: etape; border: 1px solid var(--filet); border-radius: 4px; }
+#volet .etapes3 > li { counter-increment: etape; position: relative; padding: 12px 14px 13px 40px; border-top: 1px solid var(--filet); }
+#volet .etapes3 > li:first-child { border-top: 0; }
+#volet .etapes3 > li::before { content: counter(etape); position: absolute; left: 15px; top: 13px; font-size: 13px; font-weight: 600; color: var(--encre-3); }
+#volet .etapes3 b { display: block; font-weight: 600; line-height: 1.25; margin-bottom: 3px; }
+#volet .etapes3 span { display: block; font-size: 13.5px; color: var(--encre-2); line-height: 1.42; }
+#volet .cas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+#volet .cas div { background: var(--a1); border-radius: 0 0 3px 3px; border-top: 2px solid var(--creux); padding: 7px 10px 9px; font-size: 13.5px; line-height: 1.38; }
+#volet .cas div.inattendu { border-top-color: var(--encre); }
+#volet .cas small { display: block; font-size: 11.5px; font-weight: 600; color: var(--encre-3); margin-bottom: 2px; }
+#volet .note { font-size: 12px; color: var(--encre-3); margin: 7px 0 0; }
+#volet h4 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 0 0 9px; }
+#volet .types { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; font-size: 13.5px; color: var(--encre-2); }
+#volet .types li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: end; }
+#volet .types .piste { grid-column: 1 / 3; height: 5px; background: var(--a2); border-radius: 3px; overflow: hidden; }
+#volet .types .plein { display: block; height: 100%; background: var(--encre-3); border-radius: 3px; }
+#volet .types .n { font-weight: 600; color: var(--encre); font-variant-numeric: tabular-nums; }
+#volet .essaim { display: block; width: 100%; height: auto; margin: 0 0 10px; }
+#volet .cle { margin: 0; gap: 5px 16px; font-size: 12.5px; }
+#volet .cle b { font-weight: 600; color: var(--encre); font-variant-numeric: tabular-nums; }
 #fiche .pied { margin-top: 8px; color: var(--encre-3); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; }
 .pastille { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
 .suite { border-top: 1px solid var(--filet); padding: 30px 0 10px; }
@@ -180,16 +216,21 @@ summary { cursor: pointer; font-weight: 600; }
   #carte { max-height: none; }
   .trois { grid-template-columns: 1fr; gap: 18px; }
   .page { padding: 0 16px; }
-  .langue { right: 16px; }
+  .reglages { right: 16px; }
+  #volet { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 78vh; border-radius: 12px 12px 0 0; border-width: 1px 0 0; padding: 22px 18px 20px; transform: translateY(14px); }
 }
-@media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche, #volet { transition: none; } }
 </style>
+<script>try { var th = localStorage.getItem("theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}</script>
 </head>
 <body>
 <div class="page">
-  <div class="langue" role="group" id="langue">
-    <button type="button" data-langue="fr" lang="fr">FR</button>
-    <button type="button" data-langue="en" lang="en">EN</button>
+  <div class="reglages">
+    <button type="button" class="bascule" id="theme"></button>
+    <div class="langue" role="group" id="langue">
+      <button type="button" data-langue="fr" lang="fr">FR</button>
+      <button type="button" data-langue="en" lang="en">EN</button>
+    </div>
   </div>
   <div class="grille">
     <section class="texte">
@@ -205,6 +246,7 @@ summary { cursor: pointer; font-weight: 600; }
       </div>
       <p class="chapeau" data-t="chapeau1"></p>
       <p class="chapeau" data-t="chapeau2"></p>
+      <p class="chapeau" id="normes"></p>
 
       <ol class="niveaux" id="niveaux"></ol>
 
@@ -328,6 +370,7 @@ summary { cursor: pointer; font-weight: 600; }
 
 </div>
 <div id="fiche" role="tooltip"></div>
+<aside id="volet" role="dialog" aria-labelledby="volet-titre" aria-hidden="true"></aside>
 
 <script src="donnees.js"></script>
 <script>
@@ -379,7 +422,7 @@ const X = FR ? {
   h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Martin Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessous. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
-  aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue",
+  aria_carte: "Carte en anneaux des expériences sur la surprise et la mémoire. Le détail figure dans la liste des études en bas de page.", aria_langue: "Langue", normes: ["Nous suivons les recommandations PRISMA 2020 pour les revues systématiques, admises par la revue ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Mode clair", dark: "Mode sombre" },
   anneaux: { 1: "Études retenues", 2: "Taille d'effet", 3: "Données ouvertes", 4: "Mesure commune" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} études`, court: "Nous avons lu l'article et relevé ce que concluent ses auteurs.",
@@ -409,6 +452,41 @@ const X = FR ? {
   fam_n: (a, b) => `${a} expériences dans ${b} études.`, fam_aide: ["« La surprise aide » : ", " des expériences à données ouvertes, ", " des autres."],
   fam_niveaux: v => `Du bord vers le centre, en études : ${v[0]} avec le texte seul, ${v[1]} avec une taille d'effet, ${v[2]} avec des données, ${v[3]} avec la mesure commune.`,
   fam_types: "Types de tâches, en expériences", fam_tache: t => `Tâche : ${t}.`, fam_exp: n => `${n} expériences`,
+  fd_etapes: ["D'où vient l'attente", "Ce qui arrive", "Ce qui est testé ensuite"], fd_note: "Exemple inventé pour illustrer.", fd_concl: "Ce que concluent les auteurs, expérience par expérience", fermer: "Fermer",
+  fam_detail: {
+    schema: { quoi: "Le participant voit des objets, des informations ou des comportements qui correspondent ou non à ce que chacun sait d'une situation courante, par exemple une cuisine, un bureau ou un métier. Cet ensemble de connaissances s'appelle un schéma.",
+              attente: "Des connaissances générales du participant. Rien n'est appris pendant l'expérience.",
+              attendu: "Une bouilloire dans une cuisine.", inattendu: "Une bouilloire dans une salle de bains.",
+              test: "Reconnaître ou rappeler les objets vus, et parfois l'endroit où ils se trouvaient." },
+    croyances: { quoi: "Le participant répond à une question de connaissances, ou juge si une affirmation est vraie, en indiquant souvent à quel point il est sûr de lui. La bonne réponse lui est ensuite montrée.",
+              attente: "De la réponse que le participant vient de donner et de la confiance qu'il lui accorde.",
+              attendu: "« Quelle est la capitale de l'Australie ? » Il répond Canberra, et c'est Canberra.", inattendu: "Il répond Sydney, sûr de lui. La bonne réponse est Canberra.",
+              test: "La même question est reposée plus tard, pour voir si la bonne réponse a été retenue." },
+    langage: { quoi: "Le participant lit ou écoute des phrases dont le début rend le dernier mot plus ou moins prévisible. Dans une partie des études, la phrase introduit un mot nouveau à apprendre.",
+              attente: "Du début de la phrase et de la connaissance de la langue.",
+              attendu: "« Elle a mis du sucre dans son café. »", inattendu: "« Elle a mis du sucre dans son sac. »",
+              test: "Reconnaître les mots lus ou entendus, ou retrouver le sens du mot nouveau." },
+    recits: { quoi: "Le participant regarde un film, lit une histoire ou une bande dessinée, ou suit une conversation. À certains moments, la suite n'est pas celle que le début laissait prévoir, ou elle diffère d'une première version déjà vue.",
+              attente: "Du déroulement de l'histoire, ou d'une première version vue auparavant.",
+              attendu: "Au restaurant, le serveur apporte l'addition.", inattendu: "Au restaurant, le serveur se met à chanter.",
+              test: "Raconter ce qui s'est passé, ou reconnaître les scènes et leurs détails." },
+    recompense: { quoi: "Le participant gagne des points ou de l'argent. Selon l'étude, il estime à l'avance le montant qu'il va recevoir, ou il apprend par ses choix quelle option rapporte le plus. Une image différente accompagne chaque essai.",
+              attente: "Des gains reçus aux essais précédents.",
+              attendu: "Après 80 puis 75 points, l'essai rapporte 78 points.", inattendu: "Après 80 puis 75 points, l'essai rapporte 20 points.",
+              test: "Reconnaître les images qui accompagnaient chaque essai." },
+    associations: { quoi: "Le participant apprend d'abord une régularité pendant l'expérience, par exemple deux images qui se suivent toujours, ou un indice qui annonce un type d'image. Cette régularité est ensuite rompue à certains essais.",
+              attente: "De ce qui a été appris dans l'expérience elle-même, par répétition.",
+              attendu: "Une plage est suivie d'un instrument de musique, comme aux essais précédents.", inattendu: "Cette fois, la plage est suivie d'un fruit.",
+              test: "Reconnaître les images présentées, selon que la régularité était respectée ou rompue." },
+    mots: { quoi: "Le participant apprend des paires de mots, par exemple un mot et sa traduction dans une langue qu'il ne connaît pas. Il choisit la traduction parmi une, deux ou quatre propositions, puis voit la bonne réponse et apprend s'il a gagné des points.",
+              attente: "Du nombre de propositions. Avec une seule, il s'attend à réussir ; avec quatre, à se tromper.",
+              attendu: "Une seule proposition, et la réponse est juste.", inattendu: "Quatre propositions, et la réponse choisie est juste.",
+              test: "Retrouver la bonne traduction de chaque mot." },
+    autres: { quoi: "Cette famille réunit les tâches qui n'entrent dans aucune autre. On y trouve des paires de mots sans rapport au milieu de paires liées, des phrases bizarres, des mélodies dont la suite respecte ou non les règles musicales, des offres inattendues dans un jeu d'argent, des chocs électriques annoncés ou non, et des réponses plus ou moins intéressantes que prévu.",
+              attente: "Selon la tâche, des éléments précédents de la liste, des règles de la musique, des usages sociaux ou d'un signal appris.",
+              attendu: "Dans une liste de paires liées, la paire « table, chaise ».", inattendu: "Dans la même liste, la paire « table, nuage ».",
+              test: "Le plus souvent, rappeler librement ou reconnaître les éléments présentés." },
+  },
   voir: "Voir le détail", masquer: "Masquer le détail",
   p1_titre: "Les études qui partagent leurs données concluent moins souvent que la surprise aide",
   p1_a: "Pour refaire les analyses d'une étude, il faut ses données brutes, que seule une partie des équipes met en ligne. Ces études occupent les deux anneaux du centre de la carte et ce sont celles que nous avons réanalysées.",
@@ -482,7 +560,7 @@ const X = FR ? {
   h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Martin Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described below. The central rings hold the studies for which we have the most material.",
-  aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language",
+  aria_carte: "Ring map of experiments on surprise and memory. Details are in the list of studies at the bottom of the page.", aria_langue: "Language", normes: ["We follow the PRISMA 2020 guidelines for systematic reviews, accepted by the journal ", "Psychological Bulletin", " (APA)."], theme_vers: { light: "Light mode", dark: "Dark mode" },
   anneaux: { 1: "Studies retained", 2: "Effect size", 3: "Open data", 4: "Common measure" },
   niveaux: {
     1: { chiffre: `${fr(N1.etudes)} studies`, court: "We read the article and recorded what its authors conclude.",
@@ -512,6 +590,41 @@ const X = FR ? {
   fam_n: (a, b) => `${a} experiments in ${b} studies.`, fam_aide: ["“Surprise helps”: ", " of open-data experiments, ", " of the others."],
   fam_niveaux: v => `From the rim to the centre, in studies: ${v[0]} with text only, ${v[1]} with an effect size, ${v[2]} with data, ${v[3]} with the common measure.`,
   fam_types: "Task types, in experiments", fam_tache: t => `Task: ${t}.`, fam_exp: n => `${n} experiments`,
+  fd_etapes: ["Where the expectation comes from", "What happens", "What is tested afterwards"], fd_note: "Made-up example, for illustration.", fd_concl: "What the authors conclude, experiment by experiment", fermer: "Close",
+  fam_detail: {
+    schema: { quoi: "The participant sees objects, information or behaviours that fit or do not fit what everyone knows about a familiar situation, such as a kitchen, an office or an occupation. This body of knowledge is called a schema.",
+              attente: "From the participant's general knowledge. Nothing is learned during the experiment.",
+              attendu: "A kettle in a kitchen.", inattendu: "A kettle in a bathroom.",
+              test: "Recognising or recalling the objects seen, and sometimes where they were." },
+    croyances: { quoi: "The participant answers a knowledge question, or judges whether a statement is true, often stating how sure they are. The correct answer is then shown.",
+              attente: "From the answer the participant has just given and their confidence in it.",
+              attendu: "“What is the capital of Australia?” They answer Canberra, and it is Canberra.", inattendu: "They answer Sydney, with confidence. The correct answer is Canberra.",
+              test: "The same question is asked again later, to see whether the correct answer was retained." },
+    langage: { quoi: "The participant reads or hears sentences whose beginning makes the last word more or less predictable. In some of the studies, the sentence introduces a new word to learn.",
+              attente: "From the beginning of the sentence and knowledge of the language.",
+              attendu: "“She put sugar in her coffee.”", inattendu: "“She put sugar in her bag.”",
+              test: "Recognising the words read or heard, or retrieving the meaning of the new word." },
+    recits: { quoi: "The participant watches a film, reads a story or a comic strip, or follows a conversation. At some points, what comes next is not what the beginning suggested, or it differs from a first version seen earlier.",
+              attente: "From the course of the story, or from a first version seen earlier.",
+              attendu: "At the restaurant, the waiter brings the bill.", inattendu: "At the restaurant, the waiter starts singing.",
+              test: "Retelling what happened, or recognising the scenes and their details." },
+    recompense: { quoi: "The participant wins points or money. Depending on the study, they estimate in advance the amount they will receive, or learn through their choices which option pays most. A different picture accompanies each trial.",
+              attente: "From the amounts received on previous trials.",
+              attendu: "After 80 then 75 points, the trial pays 78 points.", inattendu: "After 80 then 75 points, the trial pays 20 points.",
+              test: "Recognising the pictures that accompanied each trial." },
+    associations: { quoi: "The participant first learns a regularity during the experiment, for example two pictures that always follow each other, or a cue that announces a type of picture. The regularity is then broken on some trials.",
+              attente: "From what was learned in the experiment itself, through repetition.",
+              attendu: "A beach is followed by a musical instrument, as on previous trials.", inattendu: "This time, the beach is followed by a fruit.",
+              test: "Recognising the pictures shown, depending on whether the regularity held or was broken." },
+    mots: { quoi: "The participant learns word pairs, for example a word and its translation in a language they do not know. They pick the translation among one, two or four options, then see the correct answer and learn whether they won points.",
+              attente: "From the number of options. With one, they expect to succeed; with four, to be wrong.",
+              attendu: "A single option, and the answer is correct.", inattendu: "Four options, and the chosen answer is correct.",
+              test: "Retrieving the correct translation of each word." },
+    autres: { quoi: "This family gathers the tasks that fit none of the others. It includes unrelated word pairs among related ones, bizarre sentences, melodies whose continuation follows musical rules or not, unexpected offers in a money game, announced or unannounced electric shocks, and answers that are more or less interesting than expected.",
+              attente: "Depending on the task, from the preceding items of the list, the rules of music, social conventions or a learned signal.",
+              attendu: "In a list of related pairs, the pair “table, chair”.", inattendu: "In the same list, the pair “table, cloud”.",
+              test: "Most often, freely recalling or recognising the items presented." },
+  },
   voir: "Show details", masquer: "Hide details",
   p1_titre: "Studies that share their data conclude less often that surprise helps",
   p1_a: "Re-running a study's analyses requires its raw data, which only some teams put online. These studies occupy the two central rings of the map and are the ones we reanalysed.",
@@ -583,11 +696,18 @@ const X = FR ? {
 document.title = X.titre_page;
 document.querySelector('meta[name="description"]').setAttribute("content", X.description);
 document.querySelectorAll("[data-t]").forEach(e => { e.textContent = X[e.dataset.t]; });
+(e => { e.appendChild(document.createTextNode(X.normes[0])); h("i", X.normes[1], null, e); e.appendChild(document.createTextNode(X.normes[2])); })(document.getElementById("normes"));
 (e => { const mots = e.textContent.split(" "); e.textContent = ""; mots.forEach((m, i) => { h("span", m, null, e).style.whiteSpace = "nowrap"; if (i < mots.length - 1) e.appendChild(document.createTextNode(" ")); }); })(document.querySelector(".sous-titre"));   // pas de coupure au trait d'union
 document.getElementById("carte").setAttribute("aria-label", X.aria_carte);
 const bl = document.getElementById("langue"); bl.setAttribute("aria-label", X.aria_langue);
 bl.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.langue === LANG);
   b.addEventListener("click", () => { if (b.dataset.langue === LANG) return; try { localStorage.setItem("langue", b.dataset.langue); } catch (e) {} location.search = "?lang=" + b.dataset.langue; }); });
+// apparence : par défaut celle du système ; le choix fait ici est gardé pour les visites suivantes. Le bouton porte le nom du mode vers lequel il bascule.
+const bt = document.getElementById("theme"), sombre = matchMedia("(prefers-color-scheme: dark)");
+const themeActuel = () => document.documentElement.dataset.theme || (sombre.matches ? "dark" : "light");
+const marqueTheme = () => { bt.textContent = X.theme_vers[themeActuel() === "dark" ? "light" : "dark"]; };
+bt.addEventListener("click", () => { const v = themeActuel() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = v; try { localStorage.setItem("theme", v); } catch (e) {} marqueTheme(); });
+marqueTheme(); sombre.addEventListener("change", marqueTheme);
 
 // ---------- les points : une expérience éligible, ou une marque par étude sans expérience éligible ----------
 const ORDRE = ["aide", "mixte", "U", "U inversé", "aucun", "nuit", "non testé", "en doute", "non éligible"];
@@ -676,7 +796,7 @@ const surArc = (id, r, txt, cls) => { el("path", { id, d: arc(r, -GOUT / 2 + 1, 
 const gF = el("g", {}, svg), TFN = 19;      // taille du nombre, en unités de la carte
 fams.forEach(f => {
   const bas = f.am > 90 && f.am < 270, rn = bas ? R + 33 : R + 41, rc = bas ? rn + TFN * 1.3 : rn - TFN * 1.3;
-  const g = el("g", { class: "etiq-famille", "data-fam": f.cle, tabindex: 0 }, gF);
+  const g = el("g", { class: "etiq-famille", "data-fam": f.cle, tabindex: 0, role: "button", "aria-expanded": "false" }, gF);
   const pose = (suffixe, r, txt, cls) => { const id = `arc-f-${f.cle}-${suffixe}`; el("path", { id, d: bas ? arc(r, f.a1, f.a0, 0) : arc(r, f.a0, f.a1), fill: "none" }, defs);
     const t = el("text", { class: cls, "text-anchor": "middle" }, g); el("textPath", { href: "#" + id, startOffset: "50%" }, t).textContent = txt; return t; };
   const t = pose("nom", rn, f.nom, "nom");
@@ -726,15 +846,15 @@ function ficheCategorie(kind, cle) {
 }
 
 // ---------- survols ----------
-let focus = null, epingle = null;
+let focus = null, epingle = null, familleOuverte = null;
 function peint() {
+  const f = focus || (familleOuverte ? { kind: "famille", cle: familleOuverte, j: -1 } : null);     // sans survol, la famille dont l'encart est ouvert reste en avant
   pts.forEach(p => {
-    let on = true;
-    if (focus) on = on && (focus.kind === "niveau" ? p.niv >= focus.cle : focus.kind === "famille" ? p.fam === focus.cle : p.e === focus.cle);
+    const on = !f || (f.kind === "niveau" ? p.niv >= f.cle : f.kind === "famille" ? p.fam === f.cle : p.e === f.cle);
     p.g.classList.toggle("eteint", !on);
-    p.g.classList.toggle("survol", !!focus && focus.kind === "etude" && p.e === focus.cle && (focus.j < 0 || p.j === focus.j));
+    p.g.classList.toggle("survol", !!f && f.kind === "etude" && p.e === f.cle && (f.j < 0 || p.j === f.j));
   });
-  [1, 2, 3, 4].forEach(k => { zones[k].classList.toggle("eteinte", !!focus && focus.kind === "niveau" && k < focus.cle); boutons[k].classList.toggle("actif", !!focus && focus.kind === "niveau" && focus.cle === k); });
+  [1, 2, 3, 4].forEach(k => { zones[k].classList.toggle("eteinte", !!f && f.kind === "niveau" && k < f.cle); boutons[k].classList.toggle("actif", !!f && f.kind === "niveau" && f.cle === k); });
 }
 const vise = (kind, cle, j = -1) => { focus = kind ? { kind, cle, j } : null; peint(); };
 function ancre(node, cote) {            // pose la fiche à côté d'un élément (niveau de la liste, nom de famille)
@@ -808,6 +928,62 @@ gP.addEventListener("click", ev => {
 const libere = () => { if (!epingle) return; epingle = null; fiche.classList.remove("visible", "epinglee"); vise(null); };
 document.addEventListener("click", ev => { if (!fiche.contains(ev.target)) libere(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") libere(); });
+
+// ---------- encart d'une famille de tâches, au clic sur son nom ----------
+const volet = document.getElementById("volet");
+const marqueCarte = (g, parent) => {                    // même marque que sur la carte
+  const s = el("svg", { width: 14, height: 14, viewBox: "-7 -7 14 14", "aria-hidden": "true" }, parent);
+  if (g === "creux") el("circle", { r: 4.8, fill: "none", stroke: "var(--creux)", "stroke-width": 1.5 }, s); else el("circle", { r: 5.6, fill: g === "mixte" ? "url(#mi)" : `var(--${g})` }, s);
+  return s;
+};
+function placeVolet() {                                 // sur grand écran, l'encart recouvre la colonne de texte et laisse la carte visible
+  if (innerWidth <= 980) { volet.style.left = volet.style.width = ""; return; }
+  const r = document.querySelector(".texte").getBoundingClientRect();
+  volet.style.left = Math.max(10, r.left - 18) + "px"; volet.style.width = (r.width + 36) + "px";
+}
+function ouvreVolet(cle) {
+  const F = D.par_famille[cle], T = X.fam_detail[cle], lot = pts.filter(p => p.x && p.fam === cle).sort((u, v) => ORDRE.indexOf(u.sens) - ORDRE.indexOf(v.sens));
+  volet.textContent = "";
+  const croix = h("button", "×", "fermer", volet); croix.type = "button"; croix.setAttribute("aria-label", X.fermer); croix.addEventListener("click", () => fermeVolet(true));
+  h("h3", tr(F.nom), null, volet).id = "volet-titre";
+  h("p", X.fam_n(fr(F.experiences), fr(F.etudes)), "compte", volet);
+  h("p", T.quoi, "quoi", volet);
+  const ol = h("ol", null, "etapes3", volet);
+  let li = h("li", null, null, ol); h("b", X.fd_etapes[0], null, li); h("span", T.attente, null, li);
+  li = h("li", null, null, ol); h("b", X.fd_etapes[1], null, li);
+  const cas = h("div", null, "cas", li);
+  [["attendu", X.v3_attendu, T.attendu], ["inattendu", X.v3_inattendu, T.inattendu]].forEach(([c, nom, txt]) => { const d = h("div", null, c, cas); h("small", nom, null, d); d.appendChild(document.createTextNode(txt)); });
+  h("p", X.fd_note, "note", li);
+  li = h("li", null, null, ol); h("b", X.fd_etapes[2], null, li); h("span", T.test, null, li);
+  const types = new Map(); F.sous_types.forEach(s => types.set(s.nom, (types.get(s.nom) || 0) + s.experiences));
+  if (types.size > 1) {
+    h("h4", X.fam_types, null, volet); const ul = h("ul", null, "types", volet), max = Math.max(...types.values());
+    [...types].sort((u, v) => v[1] - u[1]).forEach(([nom, n]) => { const l = h("li", null, null, ul); h("span", tr(nom), null, l); h("span", fr(n), "n", l); h("span", null, "plein", h("span", null, "piste", l)).style.width = (100 * n / max) + "%"; });
+  }
+  h("h4", X.fd_concl, null, volet);
+  const COLS = 30, PAS = 12, sv = el("svg", { class: "essaim", viewBox: `0 0 ${COLS * PAS} ${Math.ceil(lot.length / COLS) * PAS}`, role: "img", "aria-label": X.fd_concl }, volet);
+  lot.forEach((p, i) => { const g = GROUPE(p.sens), cx = PAS / 2 + (i % COLS) * PAS, cy = PAS / 2 + Math.floor(i / COLS) * PAS;
+    if (g === "creux") el("circle", { cx, cy, r: 3.9, fill: "none", stroke: "var(--creux)", "stroke-width": 1.4 }, sv); else el("circle", { cx, cy, r: 4.7, fill: g === "mixte" ? "url(#mi)" : `var(--${g})` }, sv); });
+  const legV = h("div", null, "cle", volet);
+  ["aide", "nuit", "aucun", "mixte", "creux"].forEach(g => { const n = lot.filter(p => GROUPE(p.sens) === g).length; if (!n) return; const s = h("span", null, null, legV); marqueCarte(g, s); s.appendChild(document.createTextNode(X.legende[g] + " ")); h("b", fr(n), null, s); });
+  familleOuverte = cle; fiche.classList.remove("visible"); peint(); placeVolet();
+  fams.forEach(f => { f.etiq.classList.toggle("ouverte", f.cle === cle); f.etiq.setAttribute("aria-expanded", f.cle === cle); });
+  volet.scrollTop = 0; volet.classList.add("ouvert"); volet.setAttribute("aria-hidden", "false");
+}
+function fermeVolet(rendFocus) {
+  if (!familleOuverte) return;
+  const f = fams.find(x => x.cle === familleOuverte); familleOuverte = null;
+  volet.classList.remove("ouvert"); volet.setAttribute("aria-hidden", "true");
+  fams.forEach(x => { x.etiq.classList.remove("ouverte"); x.etiq.setAttribute("aria-expanded", "false"); });
+  peint(); if (rendFocus && f) f.etiq.focus();
+}
+fams.forEach(f => {
+  f.etiq.addEventListener("click", ev => { ev.stopPropagation(); if (familleOuverte === f.cle) fermeVolet(); else ouvreVolet(f.cle); });
+  f.etiq.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); if (familleOuverte === f.cle) fermeVolet(); else { ouvreVolet(f.cle); volet.querySelector(".fermer").focus(); } } });
+});
+document.addEventListener("click", ev => { if (familleOuverte && !volet.contains(ev.target) && !svg.contains(ev.target)) fermeVolet(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") fermeVolet(true); });
+addEventListener("resize", () => { if (familleOuverte) placeVolet(); });
 
 // ---------- outils des parties sous la carte ----------
 const po = 100 * N1.ouvertes.aide / N1.ouvertes.total, pn = 100 * N1.non_ouvertes.aide / N1.non_ouvertes.total;
@@ -1053,6 +1229,17 @@ document.querySelector("#volet-liste summary").textContent = X.liste(fr(D.etudes
 // le texte d'une partie reste en vue pendant qu'on fait défiler ses figures, s'il tient dans la fenêtre
 const colle = () => document.querySelectorAll(".propos").forEach(p => p.classList.toggle("colle", innerWidth > 980 && p.offsetHeight < innerHeight - 60));
 redessine(colle); addEventListener("load", colle); if (document.fonts && document.fonts.ready) document.fonts.ready.then(colle);
+
+// ---------- les boutons du haut ne doivent pas toucher la carte : si la fenêtre est étroite, la carte descend sous eux ----------
+function degage() {
+  const fig = document.querySelector(".figure"); fig.classList.remove("serre");
+  if (innerWidth <= 980) return;
+  const z = zones[1].getBoundingClientRect(), r = document.querySelector(".reglages").getBoundingClientRect(), cx = z.left + z.width / 2, cy = z.top + z.height / 2;
+  const px = Math.max(r.left, Math.min(cx, r.right)), py = Math.max(r.top, Math.min(cy, r.bottom));       // point des boutons le plus proche du centre du disque
+  const touche = (a, b, m) => a.left < b.right + m && b.left < a.right + m && a.top < b.bottom + m && b.top < a.bottom + m;
+  if (Math.hypot(px - cx, py - cy) < z.width / 2 + 10 || fams.some(f => touche(r, f.etiq.getBoundingClientRect(), 6))) fig.classList.add("serre");   // sur le disque, ou sur un nom de famille
+}
+degage(); addEventListener("resize", degage); if (document.fonts && document.fonts.ready) document.fonts.ready.then(degage);
 })();
 </script>
 </body>
