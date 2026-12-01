@@ -10,4 +10,4 @@ brutes sont en ligne et ont été réanalysées, études couvertes par une mesur
 
 Les textes des articles ne sont pas reproduits ; chaque étude renvoie à sa référence par son DOI.
 
-Nicolas Martin Dibot et Marine Lunven (TRACeR, ENS-PSL, Inserm, UPEC, AP-HP).
+Nicolas Dibot et Marine Lunven (TRACeR, ENS-PSL, Inserm, UPEC, AP-HP).
