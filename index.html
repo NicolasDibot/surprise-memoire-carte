@@ -193,6 +193,9 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .sources .theme { font-weight: 600; color: var(--encre); margin-top: 4px; }
 .sources i { font-style: italic; }
 .ligne-survol { cursor: default; }
+.ref-foret, .ref-foret a { fill: var(--encre-2); }
+.ref-foret a { cursor: pointer; outline: none; }
+.ref-foret a:hover, .ref-foret a:focus-visible { fill: var(--encre); text-decoration: underline; }
 .ligne-survol:hover .fond-ligne { fill: var(--a1); }
 .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .trois .valeur { font-size: clamp(28px, 3vw, 40px); font-weight: 650; font-stretch: 88%; line-height: 1.1; }
@@ -1123,9 +1126,16 @@ function foret(cible, lignes, o) {
     const trait = coul => sv => { el("line", { x1: 2, x2: 24, y1: 6, y2: 6, stroke: coul, "stroke-width": 2, "stroke-linecap": "round" }, sv); el("circle", { cx: 13, cy: 6, r: 4.5, fill: coul }, sv); };
     cle(cible, [[trait("var(--aide)"), X.cle_foret[0]], [trait("var(--nuit)"), X.cle_foret[1]], [trait("var(--creux)"), X.cle_foret[2]]]);
     const Wd = Math.max(300, cible.clientWidth), etroit = Wd < 640, gauche = etroit ? Math.min(170, Wd * 0.45) : Math.min(330, Wd * 0.4), droite = etroit ? 4 : 206, hL = 26, haut = 8, bas = 34;
-    const x0 = gauche + 14, x1 = Wd - droite - 14, H = haut + lignes.length * hL + bas;
+    const x0 = gauche + 14, x1 = Wd - droite - 14, avecRefs = lignes.some(l => l.refs && l.refs.length);
+    const sv = el("svg", { width: Wd, height: 10, role: avecRefs ? "group" : "img", "aria-label": o.aria }, cible);
+    // références des études sous le nom de la tâche, sur autant de lignes qu'il en faut pour tenir dans la colonne de gauche
+    const tR = etroit ? 11 : 12, hR = tR + 3.5, dispo = gauche - 2, jauge = el("text", { class: "ref-foret", "font-size": tR, visibility: "hidden" }, sv), large = txt => { jauge.textContent = txt; return jauge.getComputedTextLength(); };
+    const coupe = refs => { const L = [[]]; refs.forEach(r => { const c = L[L.length - 1]; if (c.length && large([...c, r].map(z => z.txt).join(", ") + ",") > dispo) L.push([r]); else c.push(r); }); return L; };
+    const blocs = lignes.map(l => { const R = l.refs && l.refs.length ? coupe(l.refs) : []; return { R, h: R.length ? hL + R.length * hR + 4 : hL }; });
+    let cumul = haut; blocs.forEach(b => { b.y = cumul; cumul += b.h; });
+    const H = cumul + bas; sv.setAttribute("height", H); sv.setAttribute("viewBox", `0 0 ${Wd} ${H}`);
     const min = Math.min(0, ...lignes.map(l => l.bas)), max = Math.max(0, ...lignes.map(l => l.haut)), mg = (max - min) * 0.03, Xp = v => x0 + (v - (min - mg)) / (max - min + 2 * mg) * (x1 - x0);
-    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": o.aria }, cible), pas = pasRond((max - min) / (etroit ? 3 : 6));
+    const pas = pasRond((max - min) / (etroit ? 3 : 6));
     for (let t = Math.ceil(min / pas) * pas; t <= max + 1e-9; t += pas) {
       const v = Math.abs(t) < 1e-9 ? 0 : t;
       el("line", { x1: Xp(v), x2: Xp(v), y1: haut, y2: H - bas + 4, stroke: v === 0 ? "var(--encre-3)" : "var(--filet)", "stroke-width": 1 }, sv);
@@ -1133,9 +1143,18 @@ function foret(cible, lignes, o) {
     }
     const maxc = Math.floor(gauche / 6.6);
     lignes.forEach((l, i) => {
-      const y = haut + i * hL + hL / 2, g = el("g", { class: "ligne-survol" }, sv), coul = TEINTE[l.verdict];
-      el("rect", { class: "fond-ligne", x: 0, y: y - hL / 2, width: Wd, height: hL, fill: "transparent" }, g);
-      el("text", { x: gauche, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, g).textContent = l.nom.length > maxc ? l.nom.slice(0, maxc - 1) + "…" : l.nom;
+      const b = blocs[i], y = b.y + hL / 2, g = el("g", { class: "ligne-survol" }, sv), coul = TEINTE[l.verdict];
+      el("rect", { class: "fond-ligne", x: 0, y: b.y, width: Wd, height: b.h, fill: "transparent" }, g);
+      const tn = el("text", { x: gauche, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, g); let nomC = l.nom.length > maxc ? l.nom.slice(0, maxc - 1) + "…" : l.nom; tn.textContent = nomC;
+      while (tn.getComputedTextLength() > gauche - 2 && nomC.length > 6) { nomC = nomC.slice(0, -2).trimEnd() + "…"; tn.textContent = nomC; }
+      b.R.forEach((refs, k) => {
+        const t = el("text", { class: "ref-foret", x: gauche, y: y + 5 + (k + 1) * hR, "text-anchor": "end", "font-size": tR }, g);
+        if (refs.length === 1 && large(refs[0].txt) > dispo) { t.setAttribute("textLength", dispo); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+        refs.forEach((r, m) => {
+          el("tspan", {}, r.doi ? el("a", { href: "https://doi.org/" + r.doi, target: "_blank", rel: "noopener" }, t) : t).textContent = r.txt;
+          if (m < refs.length - 1) t.appendChild(document.createTextNode(", ")); else if (k < b.R.length - 1) t.appendChild(document.createTextNode(","));
+        });
+      });
       el("line", { x1: Xp(l.bas), x2: Xp(l.haut), y1: y, y2: y, stroke: coul, "stroke-width": 2, "stroke-linecap": "round" }, g);
       el("circle", { cx: Xp(l.v), cy: y, r: 5.5, fill: coul, stroke: "var(--fond)", "stroke-width": 2 }, g);
       if (!etroit) { const t = el("text", { x: Wd - droite + 2, y: y + 4.5, "font-size": 12.5, fill: "var(--encre-2)", style: "font-variant-numeric: tabular-nums" }, g); t.textContent = signe(l.v); el("tspan", { fill: "var(--encre-3)", dx: 8 }, t).textContent = l.sous; }
@@ -1148,7 +1167,13 @@ const ligneTache = (t, v) => ({ nom: tr(t.nom), v, bas: t.bas, haut: t.haut, ver
 
 // ---------- détail 2 : par tâche, dans les données réanalysées et dans les articles ----------
 document.getElementById("p2-moyenne").textContent = X.p2_moyenne(fr(N3.jeux), signe(N3.non_signee.effet, 3), signe(N3.non_signee.bas, 3), signe(N3.non_signee.haut, 3));
-foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ligneTache(t, t.effet)), { aria: X.aria_foret1, mot: X.mot_effet });
+// études dont viennent les jeux de données d'une tâche, par auteur puis année ; a, b… quand deux articles porteraient le même nom
+const refsTache = nom => {
+  const R = D.etudes.filter(e => (e.jeux || []).some(j => j.paradigme === nom)).sort((u, v) => u.auteur.localeCompare(v.auteur, LANG) || u.annee - v.annee || u.titre.localeCompare(v.titre, LANG)).map(e => ({ txt: nomEtude(e), doi: e.doi }));
+  R.forEach((r, k) => { const memes = R.filter(z => z.txt === r.txt); if (memes.length > 1) r.lettre = "abcdefgh"[memes.indexOf(r)]; });
+  return R.map(r => ({ txt: r.lettre ? r.txt.replace(/\)$/, r.lettre + ")") : r.txt, doi: r.doi }));
+};
+foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ({ ...ligneTache(t, t.effet), refs: refsTache(t.nom) })), { aria: X.aria_foret1, mot: X.mot_effet });
 (() => {
   const T = D.taches_mega, F = D.par_famille, ul = document.getElementById("p2-constats"), nb = v => T.filter(t => t.verdict === v).length;
   const dit = ts => ts.map(t => `${tr(t.nom)} (${signe(t.effet)})`).join(", ") + ".";
