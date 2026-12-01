@@ -199,11 +199,22 @@ h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8p
 .trois p { margin: 6px 0 0; color: var(--encre-2); max-width: 44ch; }
 details { border-top: 1px solid var(--filet); padding: 12px 0; }
 summary { cursor: pointer; font-weight: 600; }
+.defile { overflow-x: auto; }
 .liste { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-.liste th { text-align: left; font-weight: 600; color: var(--encre-3); border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; }
+.liste th { text-align: left; font-weight: 600; color: var(--encre-3); border-bottom: 1px solid var(--filet); padding: 0 10px 0 0; vertical-align: bottom; }
+.liste th button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.liste th button:hover, .liste th[aria-sort] button { color: var(--encre); }
+.liste th button:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.tri { display: inline-grid; gap: 2px; flex: none; }
+.tri::before, .tri::after { content: ""; border: 3.5px solid transparent; opacity: .35; }
+.tri::before { border-top: 0; border-bottom: 4.5px solid currentColor; }
+.tri::after { border-bottom: 0; border-top: 4.5px solid currentColor; }
+.liste th[aria-sort="ascending"] .tri::before, .liste th[aria-sort="descending"] .tri::after { opacity: 1; }
+.liste th[aria-sort="ascending"] .tri::after, .liste th[aria-sort="descending"] .tri::before { opacity: .2; }
 .liste td { border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; vertical-align: top; }
 @media (max-width: 980px) {
   .grille { grid-template-columns: 1fr; min-height: 0; }
+  .liste th button { white-space: normal; }
   .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
   .tete { grid-template-columns: 1fr; }
   .bloc { padding: 36px 0 26px; }
@@ -368,7 +379,7 @@ summary { cursor: pointer; font-weight: 600; }
   <section class="suite" style="padding-bottom:44px">
     <details id="volet-liste">
       <summary></summary>
-      <table class="liste" id="liste"></table>
+      <div class="defile"><table class="liste" id="liste"></table></div>
     </details>
   </section>
 
@@ -1220,14 +1231,29 @@ foret(document.getElementById("fig-commune"), CM.taches.map(t => ligneTache(t, t
 })();
 
 // ---------- liste des études ----------
+// un clic sur un en-tête classe la liste selon cette colonne, un second clic inverse l'ordre ; la première colonne se classe par année
 const table = document.getElementById("liste"), th = h("tr", null, null, h("thead", null, null, table));
-X.colonnes.forEach(t => h("th", t, null, th));
 const tb = h("tbody", null, null, table), nomFam = Object.fromEntries(D.familles.map(f => [f.cle, tr(f.nom)]));
-[...D.etudes].sort((u, v) => v.niveau - u.niveau || (u.auteur || "zz").localeCompare(v.auteur || "zz", LANG) || String(u.annee).localeCompare(String(v.annee))).forEach(e => {
+const alpha = (a, b) => a.localeCompare(b, LANG, { sensitivity: "base" });
+const lignes = [...D.etudes].sort((u, v) => alpha(u.auteur || "zz", v.auteur || "zz") || u.annee - v.annee).map(e => {
   const tr_ = h("tr", null, null, tb), td = h("td", null, null, tr_), nom = (e.auteur || X.auteur_inconnu) + (e.n_auteurs > 2 ? X.etal : "") + (e.annee ? ` (${e.annee})` : "");
   if (e.doi) { const a_ = h("a", nom, null, td); a_.href = "https://doi.org/" + e.doi; a_.target = "_blank"; a_.rel = "noopener"; } else td.textContent = nom;
   h("td", e.titre, null, tr_); h("td", nomFam[e.famille], null, tr_); h("td", NOMS[e.niveau], null, tr_); h("td", X.texte[e.texte], null, tr_); h("td", LIB[e.sens] || e.sens, null, tr_);
+  return { e, tr_ };
 });
+// une clé par colonne ; true quand le premier clic commence par la plus grande valeur (année la plus récente, niveau le plus élevé)
+const RANG_TEXTE = { entier: 0, "résumé": 1, aucun: 2 };
+const CLES = [[e => +e.annee, true], [e => e.titre, false], [e => nomFam[e.famille], false], [e => e.niveau, true], [e => RANG_TEXTE[e.texte], false], [e => ORDRE.indexOf(e.sens), false]];
+const entetes = X.colonnes.map((t, i) => { const c = h("th", null, null, th), b = h("button", t, null, c); b.type = "button"; h("span", null, "tri", b).setAttribute("aria-hidden", "true"); b.addEventListener("click", () => classe(i)); return c; });
+let tri = { col: -1, desc: false };
+function classe(col) {
+  tri = { col, desc: tri.col === col ? !tri.desc : CLES[col][1] };
+  const cle = CLES[col][0], s = tri.desc ? -1 : 1;
+  // les lignes de même valeur restent dans l'ordre des auteurs
+  [...lignes].sort((u, v) => { const a = cle(u.e), b = cle(v.e); return s * (typeof a === "number" ? a - b : alpha(a, b)); }).forEach(l => tb.appendChild(l.tr_));
+  entetes.forEach((c, i) => { if (i === col) c.setAttribute("aria-sort", tri.desc ? "descending" : "ascending"); else c.removeAttribute("aria-sort"); });
+}
+classe(3);
 document.querySelector("#volet-liste summary").textContent = X.liste(fr(D.etudes.length));
 
 // le texte d'une partie reste en vue pendant qu'on fait défiler ses figures, s'il tient dans la fenêtre
