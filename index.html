@@ -1168,8 +1168,9 @@ const ligneTache = (t, v) => ({ nom: tr(t.nom), v, bas: t.bas, haut: t.haut, ver
 // ---------- détail 2 : par tâche, dans les données réanalysées et dans les articles ----------
 document.getElementById("p2-moyenne").textContent = X.p2_moyenne(fr(N3.jeux), signe(N3.non_signee.effet, 3), signe(N3.non_signee.bas, 3), signe(N3.non_signee.haut, 3));
 // études dont viennent les jeux de données d'une tâche, par auteur puis année ; a, b… quand deux articles porteraient le même nom
-const refsTache = nom => {
-  const R = D.etudes.filter(e => (e.jeux || []).some(j => j.paradigme === nom)).sort((u, v) => u.auteur.localeCompare(v.auteur, LANG) || u.annee - v.annee || u.titre.localeCompare(v.titre, LANG)).map(e => ({ txt: nomEtude(e), doi: e.doi }));
+// codes : ne garder que les études dont un jeu de données figure dans cet ensemble
+const refsTache = (nom, codes) => {
+  const R = D.etudes.filter(e => (e.jeux || []).some(j => j.paradigme === nom && (!codes || codes.has(j.code)))).sort((u, v) => u.auteur.localeCompare(v.auteur, LANG) || u.annee - v.annee || u.titre.localeCompare(v.titre, LANG)).map(e => ({ txt: nomEtude(e), doi: e.doi }));
   R.forEach((r, k) => { const memes = R.filter(z => z.txt === r.txt); if (memes.length > 1) r.lettre = "abcdefgh"[memes.indexOf(r)]; });
   return R.map(r => ({ txt: r.lettre ? r.txt.replace(/\)$/, r.lettre + ")") : r.txt, doi: r.doi }));
 };
@@ -1238,7 +1239,8 @@ document.getElementById("p3-resultat").textContent = X.p3_resultat;
   });
   h("p", X.humains_note(fr(CM.humains.moyenne_des_recompenses, 2)), "sous-fig", c);
 })();
-foret(document.getElementById("fig-commune"), CM.taches.map(t => ligneTache(t, t.pente)), { aria: X.aria_foret2, mot: X.mot_pente });
+const codesCM = new Set(CM.jeux.map(j => j.code));
+foret(document.getElementById("fig-commune"), CM.taches.map(t => ({ ...ligneTache(t, t.pente), refs: refsTache(t.nom, codesCM) })), { aria: X.aria_foret2, mot: X.mot_pente });
 (() => {
   const ul = document.getElementById("sources");
   [[["Kumar et al. (2023)", "Bayesian surprise predicts human event segmentation in story listening", "Cognitive Science", "10.1111/cogs.13343"],
