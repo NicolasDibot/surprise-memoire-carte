@@ -227,40 +227,56 @@ summary { cursor: pointer; font-weight: 600; }
 .pistes li.axe .bornes { display: flex; justify-content: space-between; gap: 10px; }
 .petit-titre { font-size: 13.5px; font-weight: 600; color: var(--encre-2); margin: 0 0 6px; }
 .figures p.texte-fig { color: var(--encre-2); max-width: 68ch; margin: 0 0 12px; }
-.plans { margin-top: 30px; }
-.plans-reglages { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 0 0 18px; }
-.plans-reglages label, .plans-reglages .groupe { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--encre-3); }
-.plans-reglages select { font: inherit; font-size: 14px; font-weight: 400; padding: 5px 10px; border: 1px solid var(--encre-3); border-radius: 6px; background: var(--fond); color: var(--encre); min-width: 150px; }
-.plans-reglages select:focus-visible, .segments button:focus-visible, .bascule-plans:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.maquette { margin-top: 26px; }
+.idee.large .titre2 { max-width: 24ch; }
+.idee.large .phrase { max-width: 64ch; }
+.mq-reglages { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 0 0 20px; font-size: 14.5px; color: var(--encre-2); }
+.mq-reglages select { font: inherit; font-weight: 600; padding: 5px 9px; border: 1px solid var(--encre-3); border-radius: 6px; background: var(--fond); color: var(--encre); max-width: 100%; }
+.mq-reglages label { display: inline-flex; align-items: center; gap: 8px; }
+.mq-reglages .droite { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.mq-legende .cle { margin: 0 0 4px; }
+.mq-reglages select:focus-visible, .segments button:focus-visible, .mq-outils button:focus-visible, .mq-etapes button:focus-visible, .mq-panneau button:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
 .segments { display: inline-flex; border: 1px solid var(--encre-3); border-radius: 999px; overflow: hidden; }
 .segments button { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 13px; background: none; border: 0; color: var(--encre-2); cursor: pointer; white-space: nowrap; }
 .segments button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
-.bascule-plans { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 14px; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); cursor: pointer; }
-.bascule-plans[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
-.plans-zone { overflow-x: auto; }
-.plans-zone svg { display: block; }
-.plans-zone.volume { overflow: hidden; }
-.plans-zone svg text { font-family: inherit; }
-.plans-zone .case { cursor: pointer; }
-.plans-zone .case:hover .fond-case, .plans-zone .bulle:hover circle { stroke: var(--encre); stroke-width: 1.5; }
-.plans-zone.volume svg { cursor: grab; touch-action: pan-y; user-select: none; }
-.plans-zone.volume svg.prise { cursor: grabbing; }
-.plans-bas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px 40px; margin-top: 26px; align-items: start; }
-.plans-bas h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
-.plans-bas ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--encre-2); }
-.plans-bas li { margin-bottom: 7px; }
-.plans-bas li button { font: inherit; text-align: left; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.plans-bas li button:hover b, .plans-bas li button:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
-.plans-bas li b { font-weight: 600; color: var(--encre); }
-.plans-bas .vide { color: var(--encre-3); }
-.plans-bas .pastilles { display: inline-flex; gap: 2px; margin-right: 7px; vertical-align: -1px; }
-.plans-bas .pastilles .pastille { margin-right: 0; }
+.mq-scene { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); grid-template-areas: "etapes plateau" "panneau plateau"; grid-template-rows: auto 1fr; gap: 0 40px; align-items: start; }
+.mq-etapes { grid-area: etapes; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.mq-etapes li { border-bottom: 1px solid var(--filet); }
+.mq-etapes button { display: grid; grid-template-columns: 24px 1fr auto; gap: 0 8px; align-items: baseline; width: 100%; padding: 10px 2px 10px 0; background: none; border: 0; font: inherit; color: var(--encre-2); text-align: left; cursor: pointer; }
+.mq-etapes .num { font-size: 13px; font-weight: 600; color: var(--encre-3); }
+.mq-etapes b { font-weight: 600; color: var(--encre-2); }
+.mq-etapes .val { white-space: nowrap; font-size: 17px; font-weight: 650; font-stretch: 88%; font-variant-numeric: tabular-nums; color: var(--encre-3); }
+.mq-etapes button[aria-pressed="true"] b, .mq-etapes button[aria-pressed="true"] .val { color: var(--encre); }
+.mq-etapes button[aria-pressed="true"] b, .mq-etapes button:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mq-panneau { grid-area: panneau; padding-top: 18px; min-height: 190px; }
+.mq-panneau p { margin: 0 0 10px; color: var(--encre-2); max-width: 44ch; }
+.mq-panneau h3 { font-size: 16px; font-weight: 650; margin: 0 0 8px; }
+.mq-panneau ul { list-style: none; margin: 0 0 12px; padding: 0; font-size: 13.5px; color: var(--encre-2); }
+.mq-panneau li { margin-bottom: 6px; }
+.mq-panneau li button, .mq-panneau .retour { font: inherit; text-align: left; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mq-panneau li button:hover b, .mq-panneau li button:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+.mq-panneau li b { font-weight: 600; color: var(--encre); }
+.mq-panneau .retour { font-size: 13.5px; font-weight: 600; color: var(--encre-2); text-decoration: underline; text-underline-offset: 3px; }
+.mq-panneau .pastilles { display: inline-flex; gap: 2px; margin-right: 7px; vertical-align: -1px; }
+.mq-panneau .pastilles .pastille { margin-right: 0; }
+.mq-plateau { grid-area: plateau; position: relative; min-width: 0; }
+.mq-plateau canvas { display: block; width: 100%; cursor: grab; touch-action: pan-y; }
+.mq-plateau canvas.prise { cursor: grabbing; }
+.mq-plateau canvas:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
+.mq-noms { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.mq-noms span { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: max-content; max-width: 150px; text-wrap: balance; font-size: 12.5px; line-height: 1.22; color: var(--encre-2); }
+.mq-noms span.fort { color: var(--encre); font-weight: 600; }
+.mq-noms.court span { font-size: 11.5px; max-width: none; white-space: nowrap; }
+.mq-outils { position: absolute; right: 0; top: 0; display: flex; gap: 6px; align-items: center; }
+.mq-outils > button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); font: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+.mq-outils > button:hover { color: var(--encre); border-color: var(--encre); }
 @media (max-width: 980px) {
   .pistes li { grid-template-columns: minmax(0, 1fr) 50px; }
   .pistes .nom { grid-column: 1 / 3; }
   .pistes li.axe .vide { display: none; }
-  .plans-bas { grid-template-columns: 1fr; }
-  .plans-reglages select { min-width: 0; }
+  .mq-scene { grid-template-columns: 1fr; grid-template-areas: "etapes" "plateau" "panneau"; }
+  .mq-plateau { margin-top: 14px; }
+  .mq-reglages .droite { margin-left: 0; }
   .grille { grid-template-columns: 1fr; min-height: 0; }
   .liste th button { white-space: normal; }
   .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
@@ -476,15 +492,12 @@ summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section class="suite bloc" id="partie5">
-    <div class="tete">
-      <div class="idee">
-        <p class="rang">5</p>
-        <h2 class="titre2" data-t="p5_titre"></h2>
-        <p class="phrase" data-t="p5_phrase"></p>
-      </div>
-      <div class="visuel" id="vis5"></div>
+    <div class="idee large">
+      <p class="rang">5</p>
+      <h2 class="titre2" data-t="p5_titre"></h2>
+      <p class="phrase" data-t="p5_phrase"></p>
     </div>
-    <div class="plans" id="plans"></div>
+    <div id="plans" class="maquette"></div>
   </section>
 
   <section class="suite" style="padding-bottom:44px">
@@ -721,26 +734,35 @@ const X = FR ? {
   p4_liste: (m, f, d) => [`La façon de mesurer la surprise change peu les résultats. Avec notre mesure commune, l'effet garde le même sens qu'avec la mesure de chaque étude dans ${m.meme_signe} types de tâches sur ${m.types}.`,
                           `Les effets négatifs ne s'expliquent pas par une surprise trop forte. Les événements les plus surprenants sont mieux retenus que les moins surprenants dans ${f.positifs} jeux de données sur ${f.jeux}.`,
                           `Dans les ${d.jeux} jeux de données où nous avons pu le vérifier, les participants croient plus souvent reconnaître ce qui était attendu. Les tâches où le test peut être réussi en devinant ne donnent pas un effet différent des autres.`],
-  p5_titre: "Les expériences qui manquent",
-  p5_phrase: "Chaque case croise deux caractéristiques d'une expérience. Chaque point est une expérience publiée, colorée selon la conclusion de ses auteurs. Une case vide est un croisement qui n'a jamais été testé.",
-  v5_chiffres: ["croisements jamais testés", "croisements étudiés par une seule équipe", "croisements étudiés par au moins deux équipes"], v5_sur: (a, b) => `${a} sur ${b}`,
-  pl_lignes: "En lignes", pl_colonnes: "En colonnes", pl_couches: "En couches", pl_aucune: "aucune", pl_vue: "Vue", pl_grille: "Grille", pl_volume: "Volume", pl_couleur: "Couleur",
-  pl_conclusion: "conclusion des auteurs", pl_reanalyse: "notre réanalyse", pl_manque: "Marquer les croisements à tester",
-  pl_dims: { fam: "Famille de tâches", test: "Test de mémoire", delai: "Délai avant le test", role: "Élément testé", periode: "Période de publication", ouvert: "Données partagées", prereg: "Plan d'analyse annoncé à l'avance" },
-  pl_test: { reco: "reconnaissance ancien ou nouveau", choix: "reconnaissance à choix forcé", indice: "rappel indicé", libre: "rappel libre", assoc: "association ou source", autre: "autre test ou non précisé" },
-  pl_delai: { meme: "même séance", plus: "un jour ou plus", deux: "les deux délais", nd: "délai non précisé" },
-  pl_role: { cible: "l'événement attendu ou inattendu", present: "un élément présent au même moment" },
-  pl_ouvert: { oui: "données partagées", non: "données non partagées" }, pl_prereg: { oui: "plan annoncé", non: "plan non annoncé" },
+  p5_titre: "Ce qui a été testé et ce qui ne l'a jamais été",
+  p5_phrase: "Cette maquette range les expériences publiées selon deux de leurs caractéristiques. Chaque tour est un croisement de ces deux caractéristiques, et chaque tranche de la tour est une expérience. Un emplacement vide est un croisement que personne n'a testé.",
+  mq_croiser: "Croiser", mq_avec: "avec", mq_garder: "Garder", mq_toutes: "toutes les expériences",
+  mq_dims: { fam: "le type de tâche", test: "la façon de tester la mémoire", delai: "le moment du test", role: "ce dont on teste le souvenir", periode: "la période de publication", ouvert: "le partage des données", prereg: "l'annonce du plan d'analyse" },
+  mq_test: { reco: "reconnaître ce qu'on a déjà vu", choix: "choisir parmi plusieurs réponses", indice: "retrouver à partir d'un indice", libre: "tout rappeler sans aide", assoc: "retrouver ce qui allait ensemble", autre: "autre test" },
+  mq_delai: { meme: "le jour même", plus: "un jour ou plus après", deux: "aux deux moments", nd: "moment non précisé" },
+  mq_role: { cible: "l'événement surprenant lui-même", present: "ce qui l'accompagnait" },
+  mq_ouvert: { oui: "données partagées", non: "données non partagées" }, mq_prereg: { oui: "plan annoncé à l'avance", non: "plan non annoncé" },
+  mq_dims_nom: { fam: "Type de tâche", test: "Test de mémoire", delai: "Moment du test", role: "Souvenir testé", periode: "Période de publication", ouvert: "Données", prereg: "Plan d'analyse" },
+  mq_fam_court: { schema: "Schéma", croyances: "Croyances", langage: "Langage", recits: "Récits", recompense: "Récompense", associations: "Associations", mots: "Mots", autres: "Autres" },
+  mq_test_court: { reco: "reconnaître", choix: "choisir", indice: "avec un indice", libre: "sans aide", assoc: "associer", autre: "autre test" },
+  mq_delai_court: { meme: "le jour même", plus: "un jour après", deux: "les deux", nd: "non précisé" }, mq_role_court: { cible: "l'événement", present: "ce qui l'accompagnait" },
+  mq_ouvert_court: { oui: "partagées", non: "non partagées" }, mq_prereg_court: { oui: "annoncé", non: "non annoncé" },
+  mq_vue: "Vue", mq_couleur_titre: "Couleur", mq_sur: (a, b) => `${a} sur ${b}`, mq_cle_vide: "croisement jamais testé", mq_ens3: "Cliquez sur une case pour voir ses études.",
+  mq_ens_plat: (a, b) => `Chaque case croise ${a} et ${b}. Chaque carré est une expérience publiée. Sa couleur donne la conclusion de ses auteurs.`,
+  mq_relief: "Relief", mq_dessus: "Vue du dessus", mq_gauche: "Tourner vers la gauche", mq_droite: "Tourner vers la droite", mq_couleur: ["Conclusion des auteurs", "Nos réanalyses"],
+  mq_etapes: { ens: "Vue d'ensemble", plus: "Les croisements les plus étudiés", vides: "Les croisements jamais testés", seules: "Les croisements d'une seule équipe", opposees: "Les conclusions opposées" },
+  mq_ens: (a, b) => `Chaque tour croise ${a} et ${b}. Sa hauteur donne le nombre d'expériences publiées, à raison d'une tranche par expérience. La couleur d'une tranche donne la conclusion de ses auteurs.`,
+  mq_ens2: "Faites glisser la maquette pour la faire tourner. Cliquez sur une tour pour voir ses études.",
+  mq_plus: (k, t, n) => `${k} croisements sur ${t} réunissent la moitié des ${n} expériences.`,
+  mq_vides: (v, t) => `${v} croisements sur ${t} n'ont aucune expérience.`, mq_vides2: "Les premiers de la liste croisent deux caractéristiques souvent étudiées séparément.",
+  mq_seules: u => `${u} croisements ne contiennent que les expériences d'une seule équipe.`,
+  mq_opposees: (o, d) => `Dans ${o} des ${d} croisements étudiés par au moins deux équipes, des expériences concluent que la surprise aide et d'autres qu'elle nuit.`,
+  mq_aucun: "Aucun croisement dans ce cas.", mq_ailleurs: (a, b) => `${a} et ${b} expériences séparément`, mq_aide_nuit: (a, b) => `${a} « aide », ${b} « nuit »`,
   pl_n: (n, un, des) => `${n} ${n > 1 ? des : un}`, pl_mots: { exp: ["expérience", "expériences"], etu: ["étude", "études"], eq: ["équipe", "équipes"] },
   pl_concl: c => `La surprise aide : ${c.aide}. Elle nuit : ${c.nuit}. Aucun effet établi : ${c.aucun}. Résultat mixte : ${c.mixte}.`,
   pl_rean: (k, v) => `Données réanalysées pour ${k}, effet moyen ${v}.`, pl_rean0: "Aucune de ces études ne partage ses données.",
-  pl_vide: "Aucune expérience publiée.", pl_glisser: "Faites glisser la figure pour la faire pivoter. La surface d'une bulle donne le nombre d'expériences.",
-  pl_h_vides: "Croisements jamais testés", pl_h_seules: "Croisements étudiés par une seule équipe", pl_h_detail: "Études du croisement choisi", pl_choisir: "Cliquez sur une case pour voir ses études.",
-  pl_vide_item: (na, nb) => `${na} et ${nb} expériences chacun de leur côté`, pl_aucun_vide: "Tous les croisements ont au moins une expérience.", pl_aucune_seule: "Aucun croisement n'est tenu par une seule équipe.",
-  pl_cle: ["croisement jamais testé", "croisement étudié par une seule équipe"], pl_sans: "étude sans données partagées", pl_et: " et ", pl_autres: n => `et ${n} autres études`,
-  pl_test_court: { reco: "ancien ou nouveau", choix: "choix forcé", indice: "rappel indicé", libre: "rappel libre", assoc: "association", autre: "autre test" }, pl_role_court: { cible: "l'événement", present: "élément présent" },
-  pl_grad: { conclusion: "de « la surprise nuit » à « la surprise aide »", reanalyse: "de l'effet négatif à l'effet positif" },
-  pl_echelle: ["effet négatif", "effet positif"], aria_plans: "Carte des expériences publiées selon deux ou trois caractéristiques de leur plan. Les études de chaque croisement s'affichent au clic.",
+  pl_vide: "Aucune expérience publiée.", pl_autres: n => `et ${n} autres études`, mq_retour: "Revenir à la visite", mq_sans: "étude sans données partagées", mq_grad: "de l'effet négatif à l'effet positif",
+  aria_maquette: "Maquette en relief des expériences publiées. Chaque tour correspond à un croisement de deux caractéristiques et sa hauteur au nombre d'expériences. Les listes à côté de la maquette donnent les mêmes informations en texte.",
   p3_fig_sources: "Travaux sur lesquels cette mesure s'appuie",
   themes: ["Surprise calculée par un modèle de langage dans des récits", "Surprise d'un modèle et attentes des lecteurs", "Notes d'un modèle à la place de notes humaines", "Modèles de langage face à des tâches de psychologie"],
   prepub: "prépublication", et: "et", modeles: "Nous avons utilisé les modèles InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
@@ -923,26 +945,35 @@ const X = FR ? {
   p4_liste: (m, f, d) => [`How surprise is measured changes the results little. With our common measure, the effect keeps the same direction as with each study's own measure in ${m.meme_signe} of ${m.types} task types.`,
                           `The negative effects are not explained by surprise being too strong. The most surprising events are better remembered than the least surprising ones in ${f.positifs} of ${f.jeux} datasets.`,
                           `In the ${d.jeux} datasets where we could check, participants more often wrongly recognise what was expected. Tasks in which the test can be passed by guessing do not give a different effect from the others.`],
-  p5_titre: "The missing experiments",
-  p5_phrase: "Each cell crosses two characteristics of an experiment. Each dot is a published experiment, coloured by its authors' conclusion. An empty cell is a combination that has never been tested.",
-  v5_chiffres: ["combinations never tested", "combinations studied by a single team", "combinations studied by at least two teams"], v5_sur: (a, b) => `${a} of ${b}`,
-  pl_lignes: "Rows", pl_colonnes: "Columns", pl_couches: "Layers", pl_aucune: "none", pl_vue: "View", pl_grille: "Grid", pl_volume: "Volume", pl_couleur: "Colour",
-  pl_conclusion: "authors' conclusion", pl_reanalyse: "our reanalysis", pl_manque: "Mark the combinations to test",
-  pl_dims: { fam: "Task family", test: "Memory test", delai: "Delay before the test", role: "Item tested", periode: "Publication period", ouvert: "Shared data", prereg: "Analysis plan announced in advance" },
-  pl_test: { reco: "old/new recognition", choix: "forced-choice recognition", indice: "cued recall", libre: "free recall", assoc: "association or source", autre: "other test or not stated" },
-  pl_delai: { meme: "same session", plus: "a day or more", deux: "both delays", nd: "delay not stated" },
-  pl_role: { cible: "the expected or unexpected event", present: "an item present at the same time" },
-  pl_ouvert: { oui: "shared data", non: "data not shared" }, pl_prereg: { oui: "plan announced", non: "plan not announced" },
+  p5_titre: "What has been tested and what never has",
+  p5_phrase: "This model arranges the published experiments by two of their characteristics. Each tower is a combination of these two characteristics, and each slice of the tower is one experiment. An empty plot is a combination nobody has tested.",
+  mq_croiser: "Cross", mq_avec: "with", mq_garder: "Keep", mq_toutes: "all experiments",
+  mq_dims: { fam: "the type of task", test: "how memory is tested", delai: "when memory is tested", role: "what memory is tested for", periode: "the publication period", ouvert: "data sharing", prereg: "announcement of the analysis plan" },
+  mq_test: { reco: "recognising what was seen", choix: "choosing among several answers", indice: "retrieving from a cue", libre: "recalling everything unaided", assoc: "retrieving what went together", autre: "other test" },
+  mq_delai: { meme: "the same day", plus: "a day or more later", deux: "at both times", nd: "time not stated" },
+  mq_role: { cible: "the surprising event itself", present: "what came with it" },
+  mq_ouvert: { oui: "shared data", non: "data not shared" }, mq_prereg: { oui: "plan announced in advance", non: "plan not announced" },
+  mq_dims_nom: { fam: "Type of task", test: "Memory test", delai: "Time of the test", role: "Memory tested", periode: "Publication period", ouvert: "Data", prereg: "Analysis plan" },
+  mq_fam_court: { schema: "Schema", croyances: "Beliefs", langage: "Language", recits: "Stories", recompense: "Reward", associations: "Associations", mots: "Words", autres: "Other" },
+  mq_test_court: { reco: "recognise", choix: "choose", indice: "from a cue", libre: "unaided", assoc: "pair up", autre: "other test" },
+  mq_delai_court: { meme: "same day", plus: "a day later", deux: "both", nd: "not stated" }, mq_role_court: { cible: "the event", present: "what came with it" },
+  mq_ouvert_court: { oui: "shared", non: "not shared" }, mq_prereg_court: { oui: "announced", non: "not announced" },
+  mq_vue: "View", mq_couleur_titre: "Colour", mq_sur: (a, b) => `${a} of ${b}`, mq_cle_vide: "combination never tested", mq_ens3: "Click a cell to see its studies.",
+  mq_ens_plat: (a, b) => `Each cell crosses ${a} and ${b}. Each square is one published experiment. Its colour gives its authors' conclusion.`,
+  mq_relief: "Relief", mq_dessus: "View from above", mq_gauche: "Turn left", mq_droite: "Turn right", mq_couleur: ["Authors' conclusion", "Our reanalyses"],
+  mq_etapes: { ens: "Overview", plus: "The most studied combinations", vides: "Combinations never tested", seules: "Combinations from a single team", opposees: "Opposite conclusions" },
+  mq_ens: (a, b) => `Each tower crosses ${a} and ${b}. Its height gives the number of published experiments, one slice per experiment. The colour of a slice gives its authors' conclusion.`,
+  mq_ens2: "Drag the model to turn it. Click a tower to see its studies.",
+  mq_plus: (k, t, n) => `${k} of ${t} combinations hold half of the ${n} experiments.`,
+  mq_vides: (v, t) => `${v} of ${t} combinations have no experiment.`, mq_vides2: "The first in the list cross two characteristics that are each often studied on their own.",
+  mq_seules: u => `${u} combinations contain experiments from a single team only.`,
+  mq_opposees: (o, d) => `In ${o} of the ${d} combinations studied by at least two teams, some experiments conclude that surprise helps and others that it hurts.`,
+  mq_aucun: "No combination in this case.", mq_ailleurs: (a, b) => `${a} and ${b} experiments separately`, mq_aide_nuit: (a, b) => `${a} “helps”, ${b} “hurts”`,
   pl_n: (n, un, des) => `${n} ${n > 1 ? des : un}`, pl_mots: { exp: ["experiment", "experiments"], etu: ["study", "studies"], eq: ["team", "teams"] },
   pl_concl: c => `Surprise helps: ${c.aide}. It hurts: ${c.nuit}. No established effect: ${c.aucun}. Mixed result: ${c.mixte}.`,
   pl_rean: (k, v) => `Data reanalysed for ${k}, mean effect ${v}.`, pl_rean0: "None of these studies shares its data.",
-  pl_vide: "No published experiment.", pl_glisser: "Drag the figure to rotate it. The area of a bubble gives the number of experiments.",
-  pl_h_vides: "Combinations never tested", pl_h_seules: "Combinations studied by a single team", pl_h_detail: "Studies in the selected combination", pl_choisir: "Click a cell to see its studies.",
-  pl_vide_item: (na, nb) => `${na} and ${nb} experiments each on their own`, pl_aucun_vide: "Every combination has at least one experiment.", pl_aucune_seule: "No combination is held by a single team.",
-  pl_cle: ["combination never tested", "combination studied by a single team"], pl_sans: "study without shared data", pl_et: " and ", pl_autres: n => `and ${n} more studies`,
-  pl_test_court: { reco: "old/new", choix: "forced choice", indice: "cued recall", libre: "free recall", assoc: "association", autre: "other test" }, pl_role_court: { cible: "the event", present: "item present" },
-  pl_grad: { conclusion: "from “surprise hurts” to “surprise helps”", reanalyse: "from negative to positive effect" },
-  pl_echelle: ["negative effect", "positive effect"], aria_plans: "Map of published experiments by two or three characteristics of their design. Click a cell to list its studies.",
+  pl_vide: "No published experiment.", pl_autres: n => `and ${n} more studies`, mq_retour: "Back to the tour", mq_sans: "study without shared data", mq_grad: "from negative to positive effect",
+  aria_maquette: "Relief model of the published experiments. Each tower is a combination of two characteristics and its height the number of experiments. The lists beside the model give the same information as text.",
   p3_fig_sources: "Work this measure builds on",
   themes: ["Surprise computed by a language model in narratives", "Model surprisal and readers' expectations", "Model ratings in place of human ratings", "Language models on psychology tasks"],
   prepub: "preprint", et: "and", modeles: "We used the models InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
@@ -1660,180 +1691,257 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   X.p4_liste(S.deux_mesures, S.forte, S.devinable).forEach(t => h("p", t, "texte-fig", document.getElementById("p4-liste")));
 })();
 
-// ---------- partie 5 : la carte des plans d'expérience, en grille à dimensions choisies ou en volume à faire pivoter ----------
+// ---------- partie 5 : la maquette des expériences, une tour par croisement de deux caractéristiques, une tranche par expérience ----------
 (() => {
-  const racine = document.getElementById("plans"), vis = document.getElementById("vis5"), PL = S.plans, nomF = Object.fromEntries(D.familles.map(f => [f.cle, tr(f.nom)]));
-  const EX = [];                                           // une ligne par expérience publiée qui teste l'effet
+  const racine = document.getElementById("plans"), PL = S.plans, nomF = Object.fromEntries(D.familles.map(f => [f.cle, tr(f.nom)]));
+  const RANG = { aide: 0, mixte: 1, aucun: 2, nuit: 3 }, LARG = 0.385, EX = [];                 // une ligne par expérience publiée qui teste l'effet
   D.etudes.forEach(e => { const pl = PL[e.id]; if (!pl) return;
     const an = +e.annee, b = (e.jeux || []).map(j => j.beta), effet = b.length ? b.reduce((u, v) => u + v, 0) / b.length : null;
     e.experiences.forEach((x, j) => { if (!TESTE(x.sens) || !pl.x[j]) return;
-      EX.push({ e, x, fam: x.fam, test: pl.x[j][0], delai: pl.x[j][1], role: pl.x[j][2], periode: an < 2015 ? 0 : an < 2020 ? 1 : an < 2023 ? 2 : 3, ouvert: e.ouvert ? "oui" : "non", prereg: x.prereg ? "oui" : "non", eq: pl.q, effet }); }); });
+      EX.push({ e, x, an, g: GROUPE(x.sens), fam: x.fam, test: pl.x[j][0], delai: pl.x[j][1], role: pl.x[j][2], periode: String(an < 2015 ? 0 : an < 2020 ? 1 : an < 2023 ? 2 : 3), ouvert: e.ouvert ? "oui" : "non", prereg: x.prereg ? "oui" : "non",
+        eq: pl.q, effet, alea: ((EX.length * 7919) % 97) / 97, p: null, c: null, op: 0, opc: 1, t0: 0, d0: 0 }); }); });
   const DIM = {
-    fam: { niveaux: D.familles.map(f => f.cle), lib: k => nomF[k], court: k => nomF[k].split(" ")[0] },
-    test: { niveaux: ["reco", "choix", "indice", "libre", "assoc", "autre"], lib: k => X.pl_test[k], court: k => X.pl_test_court[k] },
-    delai: { niveaux: ["meme", "plus", "deux", "nd"], lib: k => X.pl_delai[k] }, role: { niveaux: ["cible", "present"], lib: k => X.pl_role[k], court: k => X.pl_role_court[k] },
-    periode: { niveaux: [0, 1, 2, 3], lib: k => X.periodes[k] }, ouvert: { niveaux: ["oui", "non"], lib: k => X.pl_ouvert[k] }, prereg: { niveaux: ["oui", "non"], lib: k => X.pl_prereg[k] } };
-  const CLES = Object.keys(DIM), etat = { lig: "fam", col: "test", cou: "", vue: "grille", couleur: "conclusion", manque: false, sel: null, yaw: -0.62, pitch: 0.42 };
-  const libre = () => CLES.find(k => k !== etat.lig && k !== etat.col && k !== etat.cou && k !== "fam") || CLES.find(k => k !== etat.lig && k !== etat.col);
+    fam: { niveaux: D.familles.map(f => f.cle), lib: k => nomF[k], court: k => X.mq_fam_court[k] },
+    test: { niveaux: ["reco", "choix", "indice", "libre", "assoc", "autre"], lib: k => X.mq_test[k], court: k => X.mq_test_court[k] },
+    delai: { niveaux: ["meme", "plus", "deux", "nd"], lib: k => X.mq_delai[k], court: k => X.mq_delai_court[k] },
+    role: { niveaux: ["cible", "present"], lib: k => X.mq_role[k], court: k => X.mq_role_court[k] },
+    periode: { niveaux: ["0", "1", "2", "3"], lib: k => X.periodes[+k], court: k => X.periodes_court[+k] },
+    ouvert: { niveaux: ["oui", "non"], lib: k => X.mq_ouvert[k], court: k => X.mq_ouvert_court[k] },
+    prereg: { niveaux: ["oui", "non"], lib: k => X.mq_prereg[k], court: k => X.mq_prereg_court[k] } };
+  const CLES = Object.keys(DIM), ETAPES = ["ens", "plus", "vides", "seules", "opposees"], calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const etat = { lig: "fam", col: "test", filtre: "", vue: "relief", couleur: "conclusion", etape: "ens", sel: null, survol: null };
+  const cam = { yaw: -1.25, pitch: 0.62, tv: 0, sc: 0, oy: 0 }, vise = { yaw: -1.25, pitch: 0.62, tv: 0 }, relief = { yaw: -0.62, pitch: 0.62 };
   const nb = (n, mot) => X.pl_n(fr(n), X.pl_mots[mot][0], X.pl_mots[mot][1]);
-  const resume = L => { const c = { aide: 0, nuit: 0, aucun: 0, mixte: 0 }, et = new Set(), eq = new Set(), ef = new Map();
-    L.forEach(o => { c[GROUPE(o.x.sens)]++; et.add(o.e.id); eq.add(o.eq); if (o.effet !== null) ef.set(o.e.id, o.effet); });
-    const v = [...ef.values()];
-    return { L, n: L.length, c, etudes: et.size, equipes: eq.size, donnees: v.length, effet: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null, balance: L.length ? (c.aide - c.nuit) / L.length : 0 }; };
-  const croise = dims => { const M = new Map(); EX.forEach(o => { const k = dims.map(d => o[d]).join("|"); if (!M.has(k)) M.set(k, []); M.get(k).push(o); }); return k => resume(M.get(k) || []); };
-  const melange = (v, max) => { const t = Math.max(-1, Math.min(1, v / max)); return `color-mix(in oklab, var(--${t >= 0 ? "aide" : "nuit"}) ${Math.round(100 * Math.abs(t))}%, var(--aucun))`; };
-  const teinte = o => etat.couleur === "conclusion" ? (GROUPE(o.x.sens) === "mixte" ? "url(#mi)" : `var(--${GROUPE(o.x.sens)})`) : o.effet === null ? null : melange(o.effet, 0.3);
-  const point = (g, x, y, r, o) => { const c = teinte(o); if (c) el("circle", { cx: x, cy: y, r, fill: c }, g); else el("circle", { cx: x, cy: y, r: r - 0.7, fill: "none", stroke: "var(--creux)", "stroke-width": 1.2 }, g); };
-  const titreCase = cle_ => { const v = cle_.split("|"), d = [etat.lig, etat.col].concat(etat.cou ? [etat.cou] : []); return v.map((k, i) => DIM[d[i]].lib(d[i] === "periode" ? +k : k)).join(" · "); };
-  const lignesCase = z => !z.n ? [X.pl_vide] : [`${nb(z.n, "exp")}, ${nb(z.etudes, "etu")}, ${nb(z.equipes, "eq")}.`, X.pl_concl(z.c), z.donnees ? X.pl_rean(nb(z.donnees, "etu"), signe(z.effet)) : X.pl_rean0];
-  const deuxLignes = (sv, txt, x, y, larg, anc, taille) => {            // un libellé sur une ligne, ou deux s'il ne tient pas
-    const t = el("text", { x, y: y + taille * 0.35, "text-anchor": anc, "font-size": taille, fill: "var(--encre-2)" }, sv); t.textContent = txt;
-    if (t.getComputedTextLength() <= larg) return t;
-    if (!txt.includes(" ")) { tient(t, txt, larg); return t; }
-    const mots = txt.split(" "); let coupe = 1, ecart = 1e9;
-    for (let i = 1; i < mots.length; i++) { const d = Math.abs(mots.slice(0, i).join(" ").length - mots.slice(i).join(" ").length); if (d < ecart) { ecart = d; coupe = i; } }
-    t.textContent = ""; [mots.slice(0, coupe).join(" "), mots.slice(coupe).join(" ")].forEach((m, i) => { const ts = el("tspan", { x, dy: i ? taille * 1.2 : -taille * 0.6 }, t); tient(ts, m, larg); });
-    return t; };
 
-  // ----- réglages -----
-  const reglages = h("div", null, "plans-reglages", racine), legende = h("div", null, null, racine), zone = h("div", null, "plans-zone", racine), aide_ = h("p", null, "sous-fig", racine), bas = h("div", null, "plans-bas", racine);
-  aide_.style.margin = "10px 0 0";
-  const selects = {};
-  [["lig", X.pl_lignes], ["col", X.pl_colonnes], ["cou", X.pl_couches]].forEach(([cle_, titre]) => {
-    const lab = h("label", titre, null, reglages), sel = h("select", null, null, lab);
-    if (cle_ === "cou") h("option", X.pl_aucune, null, sel).value = "";
-    CLES.forEach(k => { h("option", X.pl_dims[k], null, sel).value = k; });
-    sel.addEventListener("change", () => { const v = sel.value, avant = etat[cle_];
-      ["lig", "col", "cou"].forEach(a => { if (a !== cle_ && v && etat[a] === v) etat[a] = avant; });      // la dimension déjà placée ailleurs prend la place libérée
-      etat[cle_] = v; if (!etat.lig) etat.lig = libre(); if (!etat.col) etat.col = libre();
-      if (etat.vue === "volume" && !etat.cou) etat.cou = libre();
-      etat.sel = null; dessine(); });
-    selects[cle_] = sel; });
-  const segments = (titre, cle_, options) => { const g = h("div", titre, "groupe", reglages), s_ = h("div", null, "segments", g); s_.setAttribute("role", "group"); s_.setAttribute("aria-label", titre);
-    const bs = options.map(([v, t]) => { const b = h("button", t, null, s_); b.type = "button"; b.addEventListener("click", () => { etat[cle_] = v; if (etat.vue === "volume" && !etat.cou) etat.cou = libre(); if (cle_ === "vue") etat.sel = null; dessine(); }); return [v, b]; });
+  // ----- structure de la figure -----
+  const reglages = h("div", null, "mq-reglages", racine), legende = h("div", null, "mq-legende", racine), scene = h("div", null, "mq-scene", racine);
+  const etapes = h("ol", null, "mq-etapes", scene), plateau = h("div", null, "mq-plateau", scene), panneau = h("div", null, "mq-panneau", scene);
+  const toile = h("canvas", null, null, plateau), noms = h("div", null, "mq-noms", plateau), outils = h("div", null, "mq-outils", plateau), ctx = toile.getContext("2d");
+  toile.setAttribute("role", "img"); toile.setAttribute("aria-label", X.aria_maquette); toile.tabIndex = 0; noms.setAttribute("aria-hidden", "true"); panneau.setAttribute("aria-live", "polite");
+  const choix = (texte, parent) => { const l = h("label", texte, null, parent || reglages), s_ = h("select", null, null, l); return s_; };
+  const sL = choix(X.mq_croiser), sC = choix(X.mq_avec), sF = choix(X.mq_garder), droite = h("div", null, "droite", reglages);
+  [sL, sC].forEach(s_ => CLES.forEach(k => { h("option", X.mq_dims[k], null, s_).value = k; }));
+  const pose = (qui, v) => { const autre = qui === "lig" ? "col" : "lig"; if (etat[autre] === v) etat[autre] = etat[qui]; etat[qui] = v;
+    if (etat.filtre && [etat.lig, etat.col].includes(etat.filtre.split("=")[0])) etat.filtre = ""; etat.sel = null; calcule(true); };
+  sL.addEventListener("change", () => pose("lig", sL.value)); sC.addEventListener("change", () => pose("col", sC.value));
+  sF.addEventListener("change", () => { etat.filtre = sF.value; etat.sel = null; calcule(true); });
+  const segments = (titre, cle_, options, suite) => { const s_ = h("div", null, "segments", droite); s_.setAttribute("role", "group"); s_.setAttribute("aria-label", titre);
+    const bs = options.map(([v, t]) => { const b = h("button", t, null, s_); b.type = "button"; b.addEventListener("click", () => { if (etat[cle_] === v) return; etat[cle_] = v; suite(); }); return [v, b]; });
     return () => bs.forEach(([v, b]) => b.setAttribute("aria-pressed", etat[cle_] === v)); };
-  const majVue = segments(X.pl_vue, "vue", [["grille", X.pl_grille], ["volume", X.pl_volume]]), majCouleur = segments(X.pl_couleur, "couleur", [["conclusion", X.pl_conclusion], ["reanalyse", X.pl_reanalyse]]);
-  const bm = h("button", X.pl_manque, "bascule-plans", reglages); bm.type = "button"; bm.addEventListener("click", () => { etat.manque = !etat.manque; dessine(); });
+  const majVue = segments(X.mq_vue, "vue", [["relief", X.mq_relief], ["dessus", X.mq_dessus]], () => { regard(); cibles(); maj(); });
+  const majCouleur = segments(X.mq_couleur_titre, "couleur", [["conclusion", X.mq_couleur[0]], ["reanalyse", X.mq_couleur[1]]], () => { cibles(); maj(); });
+  [["↺", X.mq_gauche, 1], ["↻", X.mq_droite, -1]].forEach(([signe_, titre, sens]) => { const b = h("button", signe_, null, outils); b.type = "button"; b.title = titre; b.setAttribute("aria-label", titre);
+    b.addEventListener("click", () => { vise.yaw += sens * Math.PI / 2; relief.yaw = vise.yaw; relance(); }); });
+  const boutonsEtape = ETAPES.map((k, i) => { const li = h("li", null, null, etapes), b = h("button", null, null, li); b.type = "button"; h("span", String(i + 1), "num", b); h("b", X.mq_etapes[k], null, b); const v = h("span", null, "val", b);
+    b.addEventListener("click", () => { etat.etape = k; etat.sel = null; regard(); maj(); }); return [k, b, v]; });
 
-  // ----- grille : une case par croisement, un point par expérience -----
-  function grille(cell) {
-    zone.classList.remove("volume"); zone.textContent = "";
-    const Ld = DIM[etat.lig], Cd = DIM[etat.col], Kd = etat.cou ? DIM[etat.cou] : null, couches = Kd ? Kd.niveaux : [null];
-    const W = Math.max(320, zone.clientWidth), etroit = W < 720, gauche = etroit ? 112 : Math.min(240, W * 0.24), nc = Cd.niveaux.length, wc = Math.max(etroit ? 58 : 74, Math.floor((W - gauche - 2) / nc));
-    const hEnt = 48, pas = etroit ? 7 : 10, r = pas * 0.38, parL = Math.max(3, Math.floor((wc - 12) / pas)), rang = []; let y = hEnt;
-    couches.forEach(k => { if (Kd) { rang.push({ titre: Kd.lib(k), y }); y += 28; }
-      Ld.niveaux.forEach(l => { const cs = Cd.niveaux.map(c => cell([l, c].concat(Kd ? [k] : []).join("|"))), m = Math.max(...cs.map(z => z.n)), hc = Math.max(36, Math.ceil(m / parL) * pas + 14); rang.push({ l, k, cs, y, h: hc }); y += hc + 2; });
-      if (Kd) y += 12; });
-    const Wt = gauche + nc * wc, H = y + 4, nmax = Math.max(1, ...rang.filter(q => q.cs).flatMap(q => q.cs.map(z => z.n)));
-    const sv = el("svg", { width: Wt, height: H, viewBox: `0 0 ${Wt} ${H}`, role: "group", "aria-label": X.aria_plans }, zone);
-    Cd.niveaux.forEach((c, i) => deuxLignes(sv, Cd.lib(c), gauche + i * wc + wc / 2, hEnt - 24, wc - 8, "middle", 12.5));
-    rang.forEach(q => {
-      if (q.titre !== undefined) { el("text", { x: 0, y: q.y + 18, "font-size": 14, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = q.titre; return; }
-      deuxLignes(sv, Ld.lib(q.l), gauche - 10, q.y + q.h / 2, gauche - 14, "end", 13);
-      q.cs.forEach((z, i) => { const x0 = gauche + i * wc, cle_ = [q.l, Cd.niveaux[i]].concat(Kd ? [q.k] : []).join("|"), g = el("g", { class: "case", tabindex: 0, role: "button", "aria-label": titreCase(cle_) + ". " + lignesCase(z)[0] }, sv);
-        el("rect", { class: "fond-case", x: x0 + 1, y: q.y, width: wc - 2, height: q.h, rx: 3, fill: "var(--encre)", "fill-opacity": z.n ? 0.04 + 0.11 * Math.sqrt(z.n / nmax) : 0, stroke: etat.sel === cle_ ? "var(--encre)" : "none", "stroke-width": 1.5 }, g);
-        if (!z.n) el("rect", { x: x0 + 3.5, y: q.y + 2.5, width: wc - 7, height: q.h - 5, rx: 3, fill: "transparent", stroke: "var(--encre-3)", "stroke-width": 1, "stroke-dasharray": etat.manque ? "4 3" : "1 5", opacity: etat.manque ? 1 : 0.6 }, g);
-        const ordre = [...z.L].sort((u, v) => ORDRE.indexOf(u.x.sens) - ORDRE.indexOf(v.x.sens)), cols = Math.min(parL, ordre.length), lignes = Math.ceil(ordre.length / parL);
-        const ox = x0 + (wc - (cols - 1) * pas) / 2, oy = q.y + (q.h - (lignes - 1) * pas) / 2;
-        ordre.forEach((o, n) => point(g, ox + (n % parL) * pas, oy + Math.floor(n / parL) * pas, r, o));
-        if (etat.manque && z.equipes === 1) el("path", { d: `M${x0 + wc - 13} ${q.y}h12v12z`, fill: "var(--encre)" }, g);
-        g.addEventListener("pointermove", ev => bulle(ev, titreCase(cle_), lignesCase(z))); g.addEventListener("pointerleave", sansBulle);
-        const choisit = () => { etat.sel = etat.sel === cle_ ? null : cle_; sansBulle(); dessine(); };
-        g.addEventListener("click", choisit); g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); choisit(); } });
-      });
-    });
+  // ----- couleurs lues dans le thème de la page -----
+  const sonde = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), C = {};
+  const rvb = nom => { sonde.clearRect(0, 0, 1, 1); sonde.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(nom).trim(); sonde.fillRect(0, 0, 1, 1); const d = sonde.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; };
+  const mel = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], css = (c, a) => a === undefined ? `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  const couleurs = () => { ["fond", "encre", "encre-2", "encre-3", "filet", "aide", "nuit", "aucun"].forEach(k => { C[k] = rvb("--" + k); });
+    C.nuitTheme = C.fond[0] + C.fond[1] + C.fond[2] < 380; C.plaque = mel(C.fond, C.encre, C.nuitTheme ? 0.10 : 0.075); C.sol = mel(C.fond, C.encre, C.nuitTheme ? 0.035 : 0.015); C.vitre = mel(C.fond, C.encre, 0.08); C.police = getComputedStyle(document.body).fontFamily; };
+  const base = o => etat.couleur === "conclusion" ? (o.g === "mixte" ? null : C[o.g]) : o.effet === null ? null : mel(C.aucun, o.effet >= 0 ? C.aide : C.nuit, Math.min(1, Math.abs(o.effet) / 0.3));
+
+  // ----- calcul des croisements -----
+  let G = null, W = 0, H = 0, dpr = 1, etroit = false, spans = { l: [], c: [] };
+  const titreCase = z => `${G.Ld.lib(z.l)} · ${G.Cd.lib(z.c)}`;
+  const lignesCase = z => !z.n ? [X.pl_vide, `${G.Ld.lib(z.l)} : ${nb(G.totL[z.i], "exp")}`, `${G.Cd.lib(z.c)} : ${nb(G.totC[z.j], "exp")}`]
+    : [`${nb(z.n, "exp")}, ${nb(z.etudes, "etu")}, ${nb(z.equipes, "eq")}.`, X.pl_concl(z.k), z.donnees ? X.pl_rean(nb(z.donnees, "etu"), signe(z.effet)) : X.pl_rean0];
+  function calcule(vol) {
+    const Ld = DIM[etat.lig], Cd = DIM[etat.col], nl = Ld.niveaux.length, nc = Cd.niveaux.length, [fd, fv] = etat.filtre ? etat.filtre.split("=") : [], cases = [], par = new Map();
+    Ld.niveaux.forEach((l, i) => Cd.niveaux.forEach((c, j) => { const z = { cle: l + "|" + c, i, j, l, c, x: j - (nc - 1) / 2, y: i - (nl - 1) / 2, L: [], tout: 0, acc: 1, accc: 1, plein: 0, pleinc: 0, haut: 0 }; cases.push(z); par.set(z.cle, z); }));
+    EX.forEach(o => { const z = par.get(o[etat.lig] + "|" + o[etat.col]); o.z = z; z.tout++; o.garde = !fd || o[fd] === fv; if (o.garde) z.L.push(o); });
+    const totL = Array(nl).fill(0), totC = Array(nc).fill(0);
+    cases.forEach(z => { z.L.sort((u, v) => RANG[u.g] - RANG[v.g] || u.an - v.an); const k = { aide: 0, nuit: 0, aucun: 0, mixte: 0 }, et = new Set(), eq = new Set(), ef = new Map();
+      z.L.forEach(o => { k[o.g]++; et.add(o.e.id); eq.add(o.eq); if (o.effet !== null) ef.set(o.e.id, o.effet); });
+      const v = [...ef.values()]; Object.assign(z, { n: z.L.length, k, etudes: et.size, equipes: eq.size, donnees: v.length, effet: v.length ? v.reduce((a, b) => a + b, 0) / v.length : null }); totL[z.i] += z.n; totC[z.j] += z.n; });
+    const N = cases.reduce((a, z) => a + z.n, 0), nmax = Math.max(1, ...cases.map(z => z.tout)), zmax = Math.max(2.4, Math.min(5.2, 0.52 * Math.hypot(nl, nc))), tri = [...cases].filter(z => z.n).sort((u, v) => v.n - u.n);
+    let cumul = 0; const plus = []; for (const z of tri) { if (cumul >= N / 2) break; plus.push(z); cumul += z.n; }
+    const deux = cases.filter(z => z.equipes >= 2);
+    G = { Ld, Cd, nl, nc, cases, par, totL, totC, N, nmax, zmax, hs: Math.min(0.2, zmax / nmax), parRang: Math.ceil(Math.sqrt(nmax)), deux, listes: { ens: cases, plus,
+      vides: cases.filter(z => !z.n).sort((u, v) => Math.min(totL[v.i], totC[v.j]) - Math.min(totL[u.i], totC[u.j]) || totL[v.i] + totC[v.j] - totL[u.i] - totC[u.j]),
+      seules: cases.filter(z => z.equipes === 1).sort((u, v) => v.n - u.n),
+      opposees: deux.filter(z => z.k.aide && z.k.nuit).sort((u, v) => Math.min(v.k.aide, v.k.nuit) - Math.min(u.k.aide, u.k.nuit) || v.n - u.n) } };
+    etat.survol = null; etiquettes(); cibles(vol); maj();
+  }
+  // où va chaque expérience : dans sa tour (relief) ou à plat dans sa case (vue du dessus)
+  function cibles(vol) {
+    const g = G, plat = etat.vue === "dessus", pas = 0.86 / g.parRang, t = performance.now();
+    const ordre = etat.couleur === "conclusion" ? (u, v) => RANG[u.g] - RANG[v.g] || u.an - v.an : (u, v) => (u.effet === null) - (v.effet === null) || v.effet - u.effet || u.an - v.an;
+    g.cases.forEach(z => [...z.L].sort(ordre).forEach((o, k) => { o.rang = k; }));
+    EX.forEach(o => { const z = o.z;
+      o.c = !o.garde ? { x: z.x, y: z.y, z: 0, a: 0.04, h: g.hs } : plat ? { x: z.x - 0.43 + (o.rang % g.parRang + 0.5) * pas, y: z.y - 0.43 + (Math.floor(o.rang / g.parRang) + 0.5) * pas, z: 0, a: pas * 0.4, h: 0.03 } : { x: z.x, y: z.y, z: o.rang * g.hs, a: LARG, h: g.hs };
+      o.opc = o.garde ? 1 : 0;
+      if (!o.p) { o.p = Object.assign({}, o.c); o.op = calme ? o.opc : 0; if (!calme) { o.p.z += 2.2; o.t0 = Infinity; } }
+      else if (vol) { const d = Math.hypot(o.c.x - o.p.x, o.c.y - o.p.y); o.d0 = d > 0.6 ? d : 0; } });
+    relance();
+  }
+  let levee = false;
+  const leve = () => { const t = performance.now(); levee = true; vise.yaw = relief.yaw; EX.forEach(o => { if (o.t0 === Infinity) o.t0 = t + 120 + 16 * (o.rang || 0) + 26 * (o.z.i + o.z.j); }); relance(); };   // les tours se montent tranche par tranche à l'arrivée à l'écran
+  function regard() { if (etat.vue === "dessus") { vise.tv = 1; vise.pitch = Math.PI / 2; vise.yaw = Math.round(cam.yaw / (2 * Math.PI)) * 2 * Math.PI; }
+    else { vise.tv = 0; vise.yaw = relief.yaw; vise.pitch = (etat.etape === "vides" || etat.etape === "seules") && !etat.sel ? 0.86 : relief.pitch; } relance(); }
+
+  // ----- libellés des lignes et des colonnes, posés par-dessus le dessin -----
+  function etiquettes() { noms.textContent = ""; noms.classList.toggle("court", etroit); const f = d => k => etroit && d.court ? d.court(k) : d.lib(k);
+    spans = { l: G.Ld.niveaux.map(k => h("span", f(G.Ld)(k), null, noms)), c: G.Cd.niveaux.map(k => h("span", f(G.Cd)(k), null, noms)) }; }
+
+  // ----- projection -----
+  let cy_ = 1, sy_ = 0, sp = 1, cp = 0, ox = 0;
+  const proj = (x, y, z) => { const yr = x * sy_ + y * cy_; return [ox + cam.sc * (x * cy_ - y * sy_), cam.oy + cam.sc * (yr * sp - z * cp), yr]; };
+  function cadrage() { const g = G, t = cam.tv, R = Math.hypot(g.nl, g.nc) / 2 + 0.2, ex = 2 * R + (g.nc + 0.4 - 2 * R) * t, ey = 2 * R + (g.nl + 0.4 - 2 * R) * t, m = etroit ? 46 : 150;
+    const mg = m + ((etroit ? 88 : 164) - m) * t, md = m + (8 - m) * t, mt = 30, mb = (etroit ? 66 : 104) + (etroit ? 8 : 30) * t, haut = ey * sp + g.zmax * cp;
+    const sc = Math.max(4, Math.min((W - mg - md) / ex, (H - mt - mb) / haut));
+    return { sc, ox: mg + (W - mg - md) / 2, oy: s_ => mt + s_ * (ey / 2 * sp + g.zmax * cp) + Math.max(0, H - mt - mb - s_ * haut) / 2 }; }
+
+  // ----- dessin -----
+  const quad = (a, b, c, d, fond, trait, larg) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath();
+    if (fond) { ctx.fillStyle = fond; ctx.fill(); } if (trait) { ctx.strokeStyle = trait; ctx.lineWidth = larg || 0.7; ctx.stroke(); } };
+  function boite(x, y, ax, ay, z0, z1, teinte, joint) {                              // un pavé : le dessus et les deux côtés tournés vers l'œil
+    const fx = sy_ > 0 ? 1 : -1, fy = cy_ > 0 ? 1 : -1, nx = fx * cy_, ny = -fy * sy_, blanc = [255, 255, 255], noir = [0, 0, 0];
+    const dessus = teinte.vitre ? teinte.c : mel(teinte.c, blanc, C.nuitTheme ? 0.07 : 0.14), cote = n => teinte.vitre ? teinte.c : mel(teinte.c, noir, 0.06 + 0.10 * (1 + n)), tr_ = teinte.vitre ? css(C["encre-3"], 0.55 * teinte.e + 0.15) : joint;
+    const f = (c, a) => teinte.vitre ? css(c, 0.5) : css(c);
+    if (cp > 0.02) {
+      const X1 = x + fx * ax, c1 = cote(nx); quad(proj(X1, y - ay, z0), proj(X1, y + ay, z0), proj(X1, y + ay, z1), proj(X1, y - ay, z1), f(c1), tr_ || css(c1), tr_ ? 0.7 : 0.5);
+      const Y1 = y + fy * ay, c2 = cote(ny); quad(proj(x - ax, Y1, z0), proj(x + ax, Y1, z0), proj(x + ax, Y1, z1), proj(x - ax, Y1, z1), f(c2), tr_ || css(c2), tr_ ? 0.7 : 0.5); }
+    quad(proj(x - ax, y - ay, z1), proj(x + ax, y - ay, z1), proj(x + ax, y + ay, z1), proj(x - ax, y + ay, z1), f(dessus), tr_ || css(dessus), tr_ ? 0.7 : 0.5);
+  }
+  const enveloppe = pts => { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]), vec = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), bas = [], haut = [];
+    for (const q of p) { while (bas.length >= 2 && vec(bas[bas.length - 2], bas[bas.length - 1], q) <= 0) bas.pop(); bas.push(q); }
+    for (const q of p.reverse()) { while (haut.length >= 2 && vec(haut[haut.length - 2], haut[haut.length - 1], q) <= 0) haut.pop(); haut.push(q); }
+    return bas.slice(0, -1).concat(haut.slice(0, -1)); };
+  const carre = (z, a, fond, trait, larg, tirets) => { ctx.setLineDash(tirets || []); quad(proj(z.x - a, z.y - a, 0), proj(z.x + a, z.y - a, 0), proj(z.x + a, z.y + a, 0), proj(z.x - a, z.y + a, 0), fond, trait, larg); ctx.setLineDash([]); };
+  function cadre(z, coul, larg) {                                                    // le contour d'une tour ou d'un emplacement
+    if (!z.n || cam.tv > 0.5) { carre(z, cam.tv > 0.5 ? 0.46 : LARG + 0.012, null, coul, larg); return; }
+    const a = LARG + 0.012, z1 = z.n * G.hs, fx = sy_ > 0 ? 1 : -1, fy = cy_ > 0 ? 1 : -1, X1 = z.x + fx * a, Y1 = z.y + fy * a;
+    quad(proj(z.x - a, z.y - a, z1), proj(z.x + a, z.y - a, z1), proj(z.x + a, z.y + a, z1), proj(z.x - a, z.y + a, z1), null, coul, larg);
+    quad(proj(X1, z.y - a, 0), proj(X1, z.y + a, 0), proj(X1, z.y + a, z1), proj(X1, z.y - a, z1), null, coul, larg);
+    quad(proj(z.x - a, Y1, 0), proj(z.x + a, Y1, 0), proj(z.x + a, Y1, z1), proj(z.x - a, Y1, z1), null, coul, larg);
+  }
+  function dessin() {
+    const g = G; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = "round";
+    boite(0, 0, g.nc / 2 + 0.14, g.nl / 2 + 0.14, -0.16, 0, { c: C.plaque, e: 1 }, null);                                         // le socle
+    g.cases.forEach(z => carre(z, 0.46, css(C.sol)));
+    if (cam.tv < 0.97) { const lx = 0.46, ly = 0.2, wx = cy_ * lx + sy_ * ly, wy = -sy_ * lx + cy_ * ly, bx = g.nc / 2 + 0.14, by = g.nl / 2 + 0.14;   // ombres portées sur le socle, lumière venue de la gauche
+      ctx.save(); ctx.beginPath(); [[-bx, -by], [bx, -by], [bx, by], [-bx, by]].forEach(([u, v], i) => { const q = proj(u, v, 0); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.clip();
+      g.cases.forEach(z => { if (z.haut < 0.02) return; const pts = []; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v]) => { pts.push(proj(z.x + u * LARG, z.y + v * LARG, 0), proj(z.x + u * LARG + wx * z.haut, z.y + v * LARG + wy * z.haut, 0)); });
+        const e = enveloppe(pts); ctx.beginPath(); e.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fillStyle = css(C.nuitTheme ? [0, 0, 0] : C.encre, (C.nuitTheme ? 0.3 : 0.085) * (1 - cam.tv) * (0.25 + 0.75 * z.acc)); ctx.fill(); }); ctx.restore(); }
+    g.cases.forEach(z => { if (z.n) return; if (z.plein > 0.01) carre(z, LARG, css(C.encre, 0.9 * z.plein)); carre(z, LARG, null, css(C["encre-3"]), 1, [3, 3]); });
+    const epais = g.hs * cp * cam.sc, joint = epais >= 2.6 || cam.tv > 0.6 ? css(C.fond, 0.7) : null;
+    const ordre = EX.filter(o => o.op > 0.02 && o.p).sort((u, v) => (u.p.x * sy_ + u.p.y * cy_ - v.p.x * sy_ - v.p.y * cy_) * 1000 + u.p.z - v.p.z);
+    for (const o of ordre) { const p = o.p, e = o.z.acc, b = base(o), u = o.d0 ? 1 - Math.min(1, Math.hypot(o.c.x - p.x, o.c.y - p.y) / o.d0) : 1, zz = p.z + (o.d0 ? 4 * Math.min(1.7, 0.4 * o.d0) * u * (1 - u) : 0);
+      ctx.globalAlpha = Math.min(1, o.op);
+      const t = c => ({ c: mel(c, C.fond, 0.8 * (1 - e)), e });
+      if (etat.couleur === "conclusion" && o.g === "mixte") { const d = sy_ > 0 ? 1 : -1;       // résultat mixte : une moitié de chaque couleur
+        boite(p.x - d * p.a / 2, p.y, p.a / 2, p.a, zz, zz + p.h, t(d > 0 ? C.aide : C.nuit), joint); boite(p.x + d * p.a / 2, p.y, p.a / 2, p.a, zz, zz + p.h, t(d > 0 ? C.nuit : C.aide), joint); }
+      else if (!b) boite(p.x, p.y, p.a, p.a, zz, zz + p.h, { c: C.vitre, vitre: true, e }, joint);    // étude sans données partagées : tranche vide
+      else boite(p.x, p.y, p.a, p.a, zz, zz + p.h, t(b), joint); }
+    ctx.globalAlpha = 1;
+    const sel = etat.sel && g.par.get(etat.sel), sur = etat.survol && g.par.get(etat.survol);
+    if (sur && sur !== sel) cadre(sur, css(C["encre-2"]), 1.1);
+    if (sel) cadre(sel, css(C.encre), 1.6);
+    if (cam.tv < 0.5) { const marque = new Set(sel ? [sel] : etat.etape === "ens" || etat.etape === "vides" ? [] : g.listes[etat.etape]); if (sur) marque.add(sur);
+      ctx.font = `600 ${etroit ? 11 : 12.5}px ${C.police}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+      marque.forEach(z => { if (!z.n) return; const q = proj(z.x, z.y, z.n * g.hs); ctx.strokeStyle = css(C.fond, 0.9); ctx.lineWidth = 3.5; ctx.strokeText(fr(z.n), q[0], q[1] - 7); ctx.fillStyle = css(C.encre); ctx.fillText(fr(z.n), q[0], q[1] - 7); }); }
+    poseNoms(sel, sur);
+  }
+  function poseNoms(sel, sur) { const g = G, fx = sy_ > 0 ? 1 : -1, fy = cy_ > 0 ? 1 : -1;
+    const place = (sp_, pt, vx, vy, fort) => { const n = Math.hypot(vx, vy) || 1; let ang = Math.atan2(vy, vx) * 180 / Math.PI; const dr = vx / n > 0.08; if (!dr) ang = ang > 0 ? ang - 180 : ang + 180;
+      ang = Math.max(-50, Math.min(50, ang)); const r = ang * Math.PI / 180, dx = (dr ? 1 : -1) * Math.cos(r) * 7, dy = (dr ? 1 : -1) * Math.sin(r) * 7;
+      sp_.style.textAlign = dr ? "left" : "right"; sp_.style.transform = `translate(${(pt[0] + dx).toFixed(1)}px,${(pt[1] + dy).toFixed(1)}px) rotate(${ang.toFixed(1)}deg) translate(${dr ? "0" : "-100%"},-50%)`; sp_.classList.toggle("fort", fort); };
+    spans.l.forEach((s_, i) => place(s_, proj(fx * (g.nc / 2 + 0.2), i - (g.nl - 1) / 2, 0), fx * cy_, fx * sy_ * sp, !!((sel && sel.i === i) || (sur && sur.i === i))));
+    spans.c.forEach((s_, j) => place(s_, proj(j - (g.nc - 1) / 2, fy * (g.nl / 2 + 0.2), 0), -fy * sy_, fy * cy_ * sp, !!((sel && sel.j === j) || (sur && sur.j === j)))); }
+
+  // ----- animation : chaque valeur rejoint sa cible en douceur -----
+  let enCours = false, dernier = 0;
+  const relance = () => { if (!enCours && G && W) { enCours = true; dernier = 0; requestAnimationFrame(image); } };
+  function image(t) {
+    const dt = dernier ? Math.min(100, t - dernier) : 16; dernier = t; let bouge = false;
+    const k = tau => calme ? 1 : 1 - Math.exp(-dt / tau), va = (o, cle_, but, f, eps) => { const d = but - o[cle_]; if (Math.abs(d) < eps) o[cle_] = but; else { o[cle_] += d * f; bouge = true; } };
+    va(cam, "yaw", vise.yaw, k(190), 1e-3); va(cam, "pitch", vise.pitch, k(190), 1e-3); va(cam, "tv", vise.tv, k(190), 1e-3);
+    cy_ = Math.cos(cam.yaw); sy_ = Math.sin(cam.yaw); sp = Math.sin(cam.pitch); cp = Math.cos(cam.pitch);
+    const v = cadrage(); if (!cam.sc) { cam.sc = v.sc; cam.oy = v.oy(v.sc); } else { va(cam, "sc", v.sc, k(190), 0.02); va(cam, "oy", v.oy(cam.sc), k(190), 0.05); } ox = v.ox;
+    G.cases.forEach(z => { va(z, "acc", z.accc, k(130), 0.01); va(z, "plein", z.pleinc, k(130), 0.01); if (levee) va(z, "haut", vise.tv ? 0 : z.n * G.hs, k(260), 0.01); });
+    for (const o of EX) { if (!o.p) continue; if (t < o.t0) { if (o.t0 !== Infinity) bouge = true; continue; }
+      const f = k(95 + 130 * o.alea), p = o.p, c = o.c; va(p, "x", c.x, f, 1e-3); va(p, "y", c.y, f, 1e-3); va(p, "z", c.z, f, 1e-3); va(p, "a", c.a, f, 1e-3); va(p, "h", c.h, f, 1e-4); va(o, "op", o.opc, k(120), 0.01);
+      if (o.d0 && p.x === c.x && p.y === c.y) o.d0 = 0; }
+    dessin();
+    if (bouge) requestAnimationFrame(image); else enCours = false;
   }
 
-  // ----- volume : une bulle par croisement de trois dimensions, à faire pivoter -----
-  let elan = null;
-  function volume(cell, premier) {
-    zone.classList.add("volume"); zone.textContent = "";
-    const Ld = DIM[etat.lig], Cd = DIM[etat.col], Kd = DIM[etat.cou], nx = Cd.niveaux.length, ny = Ld.niveaux.length, nz = Kd.niveaux.length, PX = 1, PY = 0.82, PZ = 1.45;
-    const W = Math.max(320, Math.min(zone.clientWidth, 1000)), H = Math.round(Math.min(720, Math.max(470, W * 0.74)));
-    const sv = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": X.aria_plans }, zone), gF = el("g", {}, sv), pts = []; let nmax = 1;
-    Kd.niveaux.forEach((k, a) => Ld.niveaux.forEach((l, b) => Cd.niveaux.forEach((c, d) => { const cle_ = [l, c, k].join("|"), z = cell(cle_); nmax = Math.max(nmax, z.n);
-      pts.push({ cle_, z, p: [(d - (nx - 1) / 2) * PX, (b - (ny - 1) / 2) * PY, (a - (nz - 1) / 2) * PZ] }); })));
-    const demi = [(nx - 1) / 2 * PX + 0.55, (ny - 1) / 2 * PY + 0.55, (nz - 1) / 2 * PZ + 0.55], ray = Math.hypot(...demi), petit = W < 560, ech = Math.min(W * (petit ? 0.7 : 0.9), (H - 70) * 1.12) / 2 / ray;
-    const proj = ([x, y, z]) => { const c1 = Math.cos(etat.yaw), s1 = Math.sin(etat.yaw), c2 = Math.cos(etat.pitch), s2 = Math.sin(etat.pitch);
-      const x1 = x * c1 + z * s1, z1 = -x * s1 + z * c1, y1 = y * c2 - z1 * s2, z2 = y * s2 + z1 * c2, k = 1 / (1 + z2 / (ray * 5));
-      return [W / 2 + (petit ? 32 : 0) + ech * x1 * k, H / 2 - 30 + ech * y1 * k, z2, k]; };
-    const coins = [-1, 1].flatMap(a => [-1, 1].flatMap(b => [-1, 1].map(c => [a * demi[0], b * demi[1], c * demi[2]])));
-    const aretes = axe => [-1, 1].flatMap(a => [-1, 1].map(b => { const u = [0, 0, 0], autres = [0, 1, 2].filter(i => i !== axe); u[autres[0]] = a * demi[autres[0]]; u[autres[1]] = b * demi[autres[1]]; return u; }));
-    function trace() {
-      gF.textContent = "";
-      coins.forEach((u, i) => coins.forEach((v, j) => { if (j > i && u.filter((q, n) => q !== v[n]).length === 1) { const [x1, y1] = proj(u), [x2, y2] = proj(v); el("line", { x1, y1, x2, y2, stroke: "var(--filet)", "stroke-width": 1 }, gF); } }));
-      // noms des niveaux : le long de l'arête la plus basse à l'écran pour les colonnes et les couches, la plus à gauche pour les lignes
-      [[0, Cd, nx, PX, etat.col], [2, Kd, nz, PZ, etat.cou], [1, Ld, ny, PY, etat.lig]].forEach(([axe, dim, n, pasA, cleD]) => {
-        const cand = aretes(axe).map(u => ({ u, s: proj(u) })), base = (axe === 1 ? cand.sort((p1, p2) => p1.s[0] - p2.s[0]) : cand.sort((p1, p2) => p2.s[1] - p1.s[1]))[0].u;
-        const bout = k => { const v = [...base]; v[axe] = (k - (n - 1) / 2) * pasA; return proj(v); }, droite = (bout(0)[0] + bout(n - 1)[0]) / 2 >= W / 2;
-        dim.niveaux.forEach((niv, k) => { const [x, y] = bout(k), txt = (dim.court || dim.lib)(niv);
-          const t = axe === 1 ? el("text", { x: x - 10, y: y + 4, "text-anchor": "end", "font-size": 12, fill: "var(--encre-2)" }, gF)
-            : el("text", { x: x + (droite ? 6 : -6), y: y + 13, "text-anchor": droite ? "start" : "end", "font-size": 12, fill: "var(--encre-2)", transform: `rotate(${droite ? 28 : -28} ${x} ${y + 9})` }, gF);
-          t.textContent = txt; el("circle", { cx: x, cy: y, r: 1.6, fill: "var(--encre-3)" }, gF); });
-      });
-      pts.map(q => ({ q, s: proj(q.p) })).sort((u, v) => v.s[2] - u.s[2]).forEach(({ q, s: [x, y, z2, k] }) => {
-        const z = q.z, g = el("g", { class: "bulle", "data-cle": q.cle_ }, gF), pres = 0.5 - z2 / (2 * ray);             // 0 au fond, 1 devant
-        if (!z.n) { if (etat.manque) el("circle", { cx: x, cy: y, r: 5 * k, fill: "none", stroke: "var(--encre-3)", "stroke-width": 1, "stroke-dasharray": "3 2.5" }, g); else el("circle", { cx: x, cy: y, r: 1.5, fill: "var(--encre-3)", opacity: .4 }, g); return; }
-        const rb = (petit ? 3 + 11 * Math.sqrt(z.n / nmax) : 4 + 17 * Math.sqrt(z.n / nmax)) * k, f = etat.couleur === "conclusion" ? melange(z.balance, 1) : z.effet === null ? null : melange(z.effet, 0.3);
-        if (etat.manque && z.equipes === 1) el("circle", { cx: x, cy: y, r: rb + 3.5, fill: "none", stroke: "var(--encre)", "stroke-width": 1.2 }, g);
-        el("circle", { cx: x, cy: y, r: rb, fill: f || "var(--fond)", "fill-opacity": f ? 0.62 + 0.36 * pres : 0.6, stroke: etat.sel === q.cle_ ? "var(--encre)" : f ? "var(--fond)" : "var(--creux)", "stroke-width": etat.sel === q.cle_ ? 2 : 1.2 }, g);
-        g.addEventListener("pointermove", ev => { if (!prise) bulle(ev, titreCase(q.cle_), lignesCase(z)); }); g.addEventListener("pointerleave", sansBulle);
-      });
-    }
-    let prise = null, bouge = 0;
-    const arret = () => { if (elan) cancelAnimationFrame(elan); elan = null; };
-    sv.addEventListener("pointerdown", ev => { arret(); prise = [ev.clientX, ev.clientY, etat.yaw, etat.pitch]; bouge = 0; });
-    sv.addEventListener("pointermove", ev => { if (!prise) return; const dx = ev.clientX - prise[0], dy = ev.clientY - prise[1]; bouge = Math.max(bouge, Math.hypot(dx, dy)); if (bouge < 4) return;
-      if (!sv.classList.contains("prise")) { try { sv.setPointerCapture(ev.pointerId); } catch (e) {} sv.classList.add("prise"); sansBulle(); }
-      etat.yaw = prise[2] + dx * 0.008; etat.pitch = Math.max(-1.25, Math.min(1.25, prise[3] + dy * 0.006)); trace(); });
-    const lache = ev => { if (!prise) return; const clic = bouge < 4; prise = null; sv.classList.remove("prise");
-      if (clic) { const b = document.elementFromPoint(ev.clientX, ev.clientY), g = b && b.closest ? b.closest(".bulle") : null; if (g) { etat.sel = etat.sel === g.dataset.cle ? null : g.dataset.cle; sansBulle(); dessine(); } } };
-    sv.addEventListener("pointerup", lache); sv.addEventListener("pointercancel", () => { prise = null; sv.classList.remove("prise"); });
-    arret();
-    if (premier && !matchMedia("(prefers-reduced-motion: reduce)").matches) {       // à l'ouverture, un quart de tour lent montre que la figure pivote
-      const but = etat.yaw, t0 = performance.now(); const pas_ = t => { const u = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - u, 3); etat.yaw = but - 0.55 * (1 - e); trace(); elan = u < 1 ? requestAnimationFrame(pas_) : null; }; elan = requestAnimationFrame(pas_);
-    } else trace();
-  }
-
-  // ----- ensemble -----
-  let vueAvant = null;
-  function dessine() {
-    Object.entries(selects).forEach(([k, s_]) => { s_.value = etat[k]; }); majVue(); majCouleur(); bm.setAttribute("aria-pressed", etat.manque);
-    const dims = [etat.lig, etat.col].concat(etat.cou ? [etat.cou] : []), cell = croise(dims), plat = croise([etat.lig, etat.col]), Ld = DIM[etat.lig], Cd = DIM[etat.col];
-    if (etat.sel && etat.sel.split("|").length !== dims.length) etat.sel = null;
-    // clé de lecture
-    legende.textContent = ""; const items = [];
-    if (etat.vue === "grille" && etat.couleur === "conclusion") ["aide", "nuit", "aucun", "mixte"].forEach(g => items.push([pointCle(g === "mixte" ? "url(#mi)" : `var(--${g})`), X.legende[g]]));
-    else { items.push([sv => { const id = "dg" + etat.couleur; const lg = el("linearGradient", { id }, el("defs", {}, sv)); [["0", "var(--nuit)"], ["0.5", "var(--aucun)"], ["1", "var(--aide)"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, lg)); el("rect", { x: 0, y: 2, width: 26, height: 8, rx: 2, fill: `url(#${id})` }, sv); }, X.pl_grad[etat.couleur]]);
-      if (etat.couleur === "reanalyse") items.push([sv => el("circle", { cx: 13, cy: 6, r: 4.2, fill: "none", stroke: "var(--creux)", "stroke-width": 1.4 }, sv), X.pl_sans]); }
-    if (etat.manque) { items.push([sv => el("rect", { x: 5, y: 0.5, width: 16, height: 11, rx: 2, fill: "none", stroke: "var(--encre-3)", "stroke-dasharray": "4 3" }, sv), X.pl_cle[0]]);
-      items.push([etat.vue === "grille" ? sv => el("path", { d: "M8 0h12v12z", fill: "var(--encre)" }, sv) : sv => { el("circle", { cx: 13, cy: 6, r: 5.3, fill: "none", stroke: "var(--encre)", "stroke-width": 1.2 }, sv); el("circle", { cx: 13, cy: 6, r: 2.6, fill: "var(--creux)" }, sv); }, X.pl_cle[1]]); }
+  // ----- textes : visite guidée, liste d'un croisement, légende -----
+  function maj() {
+    const g = G, L = g.listes;
+    sL.value = etat.lig; sC.value = etat.col; sF.textContent = ""; h("option", X.mq_toutes, null, sF).value = "";
+    CLES.filter(k => k !== etat.lig && k !== etat.col).forEach(k => { const og = document.createElement("optgroup"); og.label = X.mq_dims_nom[k]; sF.appendChild(og); DIM[k].niveaux.forEach(n => { h("option", DIM[k].lib(n), null, og).value = k + "=" + n; }); });
+    sF.value = etat.filtre; majVue(); majCouleur(); outils.style.display = etat.vue === "dessus" ? "none" : "";
+    toile.style.cursor = etat.vue === "dessus" ? "default" : "";
+    const mis = new Set(etat.etape === "ens" ? g.cases : L[etat.etape]);
+    g.cases.forEach(z => { z.accc = etat.sel ? (z.cle === etat.sel ? 1 : 0.22) : etat.etape === "vides" ? 0.1 : mis.has(z) ? 1 : 0.06; z.pleinc = !z.n && (etat.sel ? z.cle === etat.sel : etat.etape === "vides") ? 1 : 0; });
+    const val = { ens: nb(g.N, "exp"), plus: X.mq_sur(L.plus.length, g.cases.length), vides: X.mq_sur(L.vides.length, g.cases.length), seules: fr(L.seules.length), opposees: X.mq_sur(L.opposees.length, g.deux.length) };
+    boutonsEtape.forEach(([k, b, v]) => { b.setAttribute("aria-pressed", !etat.sel && etat.etape === k); v.textContent = val[k]; });
+    // légende
+    legende.textContent = ""; const plein = coul => sv => el("rect", { x: 7, y: 0, width: 12, height: 12, rx: 2, fill: coul }, sv);
+    const items = etat.couleur === "conclusion" ? [[plein("var(--aide)"), X.sens.aide], [plein("var(--nuit)"), X.sens.nuit], [plein("var(--aucun)"), X.sens.aucun], [sv => { el("rect", { x: 7, y: 0, width: 6, height: 12, fill: "var(--aide)" }, sv); el("rect", { x: 13, y: 0, width: 6, height: 12, fill: "var(--nuit)" }, sv); }, X.sens.mixte]]
+      : [[sv => { const gr = el("linearGradient", { id: "mq-grad" }, el("defs", {}, sv)); [["0", "var(--nuit)"], ["0.5", "var(--aucun)"], ["1", "var(--aide)"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, gr)); el("rect", { x: 0, y: 1, width: 26, height: 10, rx: 2, fill: "url(#mq-grad)" }, sv); }, X.mq_grad],
+         [sv => el("rect", { x: 7.5, y: 0.5, width: 11, height: 11, rx: 2, fill: "none", stroke: "var(--encre-3)" }, sv), X.mq_sans]];
+    items.push([sv => el("rect", { x: 7.5, y: 0.5, width: 11, height: 11, fill: "none", stroke: "var(--encre-3)", "stroke-dasharray": "3 2" }, sv), X.mq_cle_vide]);
     cle(legende, items);
-    if (etat.vue === "volume") volume(cell, vueAvant !== "volume"); else grille(cell);
-    vueAvant = etat.vue; aide_.textContent = etat.vue === "volume" ? X.pl_glisser : "";
-    // chiffres de tête et listes : sur le croisement des lignes et des colonnes
-    const cases = Ld.niveaux.flatMap(l => Cd.niveaux.map(c => ({ l, c, z: plat(l + "|" + c) }))), vides = cases.filter(q => !q.z.n), seules = cases.filter(q => q.z.equipes === 1).sort((u, v) => v.z.n - u.z.n);
-    vis.textContent = ""; chiffres(vis, [[X.v5_sur(vides.length, cases.length), X.v5_chiffres[0]], [String(seules.length), X.v5_chiffres[1]], [String(cases.length - vides.length - seules.length), X.v5_chiffres[2]]]);
-    bas.textContent = "";
-    const tot = (d, k) => EX.filter(o => o[d] === k).length, nom2 = q => `${Ld.lib(q.l)} · ${Cd.lib(q.c)}`;
-    let col = h("div", null, null, bas); h("h3", X.pl_h_vides, null, col); let ul = h("ul", null, null, col);
-    vides.map(q => ({ q, a: tot(etat.lig, q.l), b: tot(etat.col, q.c) })).sort((u, v) => Math.min(v.a, v.b) - Math.min(u.a, u.b)).slice(0, 5).forEach(({ q, a, b }) => { const li = h("li", null, null, ul); h("b", nom2(q), null, li); li.appendChild(document.createTextNode(" (" + X.pl_vide_item(fr(a), fr(b)) + ")")); });
-    if (!vides.length) h("li", X.pl_aucun_vide, "vide", ul);
-    col = h("div", null, null, bas); h("h3", X.pl_h_seules, null, col); ul = h("ul", null, null, col);
-    seules.slice(0, 5).forEach(q => { const li = h("li", null, null, ul), b = h("button", null, null, li); b.type = "button"; h("b", nom2(q), null, b); b.appendChild(document.createTextNode(` (${nb(q.z.n, "exp")})`));
-      b.addEventListener("click", () => { etat.cou = ""; etat.vue = "grille"; etat.sel = q.l + "|" + q.c; dessine(); }); });
-    if (!seules.length) h("li", X.pl_aucune_seule, "vide", ul);
-    col = h("div", null, null, bas); h("h3", X.pl_h_detail, null, col);
-    if (!etat.sel) h("p", X.pl_choisir, "sous-fig", col);
-    else { const z = cell(etat.sel); h("p", titreCase(etat.sel), "sous-fig", col).style.margin = "0 0 6px"; ul = h("ul", null, null, col);
-      if (!z.n) h("li", X.pl_vide, "vide", ul);
-      const parEtude = new Map(); z.L.forEach(o => { if (!parEtude.has(o.e)) parEtude.set(o.e, []); parEtude.get(o.e).push(o); });
-      const liste = [...parEtude].sort((u, v) => v[0].annee - u[0].annee);
-      liste.slice(0, 14).forEach(([e, os]) => { const li = h("li", null, null, ul), ps = h("span", null, "pastilles", li); os.forEach(o => pastille(o.x.sens, ps));
-        if (e.doi) { const a_ = h("a", nomEtude(e), null, li); a_.href = "https://doi.org/" + e.doi; a_.target = "_blank"; a_.rel = "noopener"; } else li.appendChild(document.createTextNode(nomEtude(e))); });
-      if (liste.length > 14) h("li", X.pl_autres(liste.length - 14), "vide", ul); }
+    // panneau
+    panneau.textContent = "";
+    const liste = (cases, texte, max) => { if (!cases.length) { h("p", X.mq_aucun, null, panneau); return; } const ul = h("ul", null, null, panneau);
+      cases.slice(0, max).forEach(z => { const b = h("button", null, null, h("li", null, null, ul)); b.type = "button"; h("b", titreCase(z), null, b); b.appendChild(document.createTextNode(" (" + texte(z) + ")"));
+        const vu = v => () => { etat.survol = v; relance(); }; b.addEventListener("pointerenter", vu(z.cle)); b.addEventListener("pointerleave", vu(null)); b.addEventListener("focus", vu(z.cle)); b.addEventListener("blur", vu(null));
+        b.addEventListener("click", () => { etat.sel = z.cle; etat.survol = null; regard(); maj(); }); }); };
+    if (etat.sel) { const z = g.par.get(etat.sel); h("h3", titreCase(z), null, panneau); lignesCase(z).forEach(t => h("p", t, null, panneau));
+      if (z.n) { const vus = new Map(); z.L.forEach(o => { if (!vus.has(o.e.id)) vus.set(o.e.id, { e: o.e, s: [] }); vus.get(o.e.id).s.push(o.x.sens); });
+        const tous = [...vus.values()].sort((a, b) => (+b.e.annee || 0) - (+a.e.annee || 0)), ul = h("ul", null, null, panneau);
+        tous.slice(0, 7).forEach(({ e, s }) => { const li = h("li", null, null, ul), ps = h("span", null, "pastilles", li); s.sort((a, b) => ORDRE.indexOf(a) - ORDRE.indexOf(b)).forEach(x => pastille(x, ps));
+          if (e.doi) { const a = h("a", nomEtude(e), null, li); a.href = "https://doi.org/" + e.doi; a.target = "_blank"; a.rel = "noopener"; } else li.appendChild(document.createTextNode(nomEtude(e))); });
+        if (tous.length > 7) h("p", X.pl_autres(tous.length - 7), null, panneau); }
+      const r = h("button", X.mq_retour, "retour", panneau); r.type = "button"; r.addEventListener("click", () => { etat.sel = null; regard(); maj(); }); }
+    else if (etat.etape === "ens") { const plat = etat.vue === "dessus"; h("p", (plat ? X.mq_ens_plat : X.mq_ens)(X.mq_dims[etat.lig], X.mq_dims[etat.col]), null, panneau); h("p", plat ? X.mq_ens3 : X.mq_ens2, null, panneau); }
+    else if (etat.etape === "plus") { h("p", X.mq_plus(L.plus.length, g.cases.length, fr(g.N)), null, panneau); liste(L.plus, z => nb(z.n, "exp"), 8); }
+    else if (etat.etape === "vides") { h("p", L.vides.length ? X.mq_vides(L.vides.length, g.cases.length) : X.mq_aucun, null, panneau); if (L.vides.length) { h("p", X.mq_vides2, null, panneau); liste(L.vides, z => X.mq_ailleurs(fr(g.totL[z.i]), fr(g.totC[z.j])), 6); } }
+    else if (etat.etape === "seules") { h("p", L.seules.length ? X.mq_seules(L.seules.length) : X.mq_aucun, null, panneau); if (L.seules.length) liste(L.seules, z => nb(z.n, "exp"), 9); }
+    else { h("p", L.opposees.length ? X.mq_opposees(L.opposees.length, g.deux.length) : X.mq_aucun, null, panneau); if (L.opposees.length) liste(L.opposees, z => X.mq_aide_nuit(z.k.aide, z.k.nuit), 7); }
+    relance();
   }
-  redessine(dessine);
+
+  // ----- souris, doigt, clavier -----
+  const dans = (pt, poly) => { let d = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) d = !d; } return d; };
+  function vise_(ev) { const r = toile.getBoundingClientRect(), pt = [ev.clientX - r.left, ev.clientY - r.top], g = G, fx = sy_ > 0 ? 1 : -1, fy = cy_ > 0 ? 1 : -1, a = LARG + 0.012;
+    const pres = [...g.cases].sort((u, v) => (v.x * sy_ + v.y * cy_) - (u.x * sy_ + u.y * cy_));
+    for (const z of pres) { const sol = b => [proj(z.x - b, z.y - b, 0), proj(z.x + b, z.y - b, 0), proj(z.x + b, z.y + b, 0), proj(z.x - b, z.y + b, 0)];
+      if (z.n && cam.tv < 0.5) { const z1 = z.n * g.hs, X1 = z.x + fx * a, Y1 = z.y + fy * a;
+        if (dans(pt, [proj(z.x - a, z.y - a, z1), proj(z.x + a, z.y - a, z1), proj(z.x + a, z.y + a, z1), proj(z.x - a, z.y + a, z1)]) || dans(pt, [proj(X1, z.y - a, 0), proj(X1, z.y + a, 0), proj(X1, z.y + a, z1), proj(X1, z.y - a, z1)])
+          || dans(pt, [proj(z.x - a, Y1, 0), proj(z.x + a, Y1, 0), proj(z.x + a, Y1, z1), proj(z.x - a, Y1, z1)])) return z; }
+      if (dans(pt, sol(0.47))) return z; }
+    return null; }
+  let prise = null;
+  toile.addEventListener("pointerdown", ev => { prise = { x: ev.clientX, y: ev.clientY, yaw: vise.yaw, pitch: vise.pitch, bouge: false, id: ev.pointerId, doigt: ev.pointerType !== "mouse" }; try { toile.setPointerCapture(ev.pointerId); } catch (e) {} });
+  toile.addEventListener("pointermove", ev => {
+    if (prise && prise.id === ev.pointerId) { const dx = ev.clientX - prise.x, dy = ev.clientY - prise.y; if (!prise.bouge && Math.hypot(dx, dy) < 5) return; prise.bouge = true; sansBulle();
+      if (etat.vue === "dessus") return; toile.classList.add("prise"); vise.yaw = cam.yaw = prise.yaw - dx * 0.006; if (!prise.doigt) vise.pitch = cam.pitch = Math.max(0.3, Math.min(1.15, prise.pitch + dy * 0.005));
+      relief.yaw = vise.yaw; relief.pitch = vise.pitch; relance(); return; }
+    if (ev.pointerType !== "mouse") return; const z = vise_(ev), c = z ? z.cle : null; toile.style.cursor = z ? "pointer" : etat.vue === "dessus" ? "default" : "";
+    if (z) bulle(ev, titreCase(z), lignesCase(z)); else sansBulle(); if (c !== etat.survol) { etat.survol = c; relance(); } });
+  const lache = ev => { if (!prise || prise.id !== ev.pointerId) return; const p = prise; prise = null; toile.classList.remove("prise");
+    if (!p.bouge && ev.type === "pointerup") { const z = vise_(ev); etat.sel = z && z.cle !== etat.sel ? z.cle : null; sansBulle(); regard(); maj();
+      if (etat.sel && panneau.getBoundingClientRect().top > innerHeight - 90) panneau.scrollIntoView({ block: "nearest", behavior: calme ? "auto" : "smooth" }); } };
+  toile.addEventListener("pointerup", lache); toile.addEventListener("pointercancel", lache);
+  toile.addEventListener("pointerleave", () => { sansBulle(); if (etat.survol) { etat.survol = null; relance(); } });
+  toile.addEventListener("keydown", ev => { if (etat.vue === "dessus" || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return; ev.preventDefault(); vise.yaw += ev.key === "ArrowLeft" ? 0.3 : -0.3; relief.yaw = vise.yaw; relance(); });
+
+  // ----- mise en route -----
+  function mesure() { const w = Math.max(280, plateau.clientWidth), change = (w < 560) !== etroit; W = w; etroit = W < 560; H = Math.round(etroit ? Math.max(350, W * 1.06) : Math.min(700, Math.max(480, W * 0.8))); dpr = Math.min(2, devicePixelRatio || 1);
+    toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); toile.style.height = H + "px"; cam.sc = 0; if (G && change) etiquettes(); relance(); }
+  couleurs(); mesure(); calcule(false);
+  redessine(() => { if (Math.max(280, plateau.clientWidth) !== W) mesure(); });
+  const repeint = () => { couleurs(); relance(); };
+  new MutationObserver(repeint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repeint);
+  if (calme || !("IntersectionObserver" in window)) leve();
+  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); leve(); } }, { threshold: 0.3 }); io.observe(plateau); }
 })();
 
 // ---------- liste des études ----------
