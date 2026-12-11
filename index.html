@@ -226,8 +226,7 @@ summary { cursor: pointer; font-weight: 600; }
 .pistes li.axe { font-size: 12.5px; color: var(--encre-3); margin-top: -5px; }
 .pistes li.axe .bornes { display: flex; justify-content: space-between; gap: 10px; }
 .petit-titre { font-size: 13.5px; font-weight: 600; color: var(--encre-2); margin: 0 0 6px; }
-.trois .quoi { font-weight: 600; color: var(--encre); margin: 4px 0 0; }
-.trois p.pourquoi { margin: 4px 0 0; }
+.figures p.texte-fig { color: var(--encre-2); max-width: 68ch; margin: 0 0 12px; }
 @media (max-width: 980px) {
   .pistes li { grid-template-columns: minmax(0, 1fr) 50px; }
   .pistes .nom { grid-column: 1 / 3; }
@@ -312,8 +311,6 @@ summary { cursor: pointer; font-weight: 600; }
           <p id="p1-c"></p>
           <p id="p1-d"></p>
           <p data-t="p1_g"></p>
-          <h3 class="inter" data-t="p1_h_effets"></h3>
-          <p data-t="p1_e"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p1_fig_fam"></h3>
@@ -353,7 +350,6 @@ summary { cursor: pointer; font-weight: 600; }
           <p id="p2-parts"></p>
           <h3 class="inter" data-t="p2_h_recompense"></h3>
           <p id="p2-recompense"></p>
-          <p data-t="p2_recompense_reserve"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p2_fig_cent"></h3>
@@ -441,12 +437,9 @@ summary { cursor: pointer; font-weight: 600; }
       <div class="partie">
         <div class="propos">
           <p id="p4-a"></p>
-          <p data-t="p4_b"></p>
-          <p data-t="p4_c"></p>
         </div>
-        <div class="figures">
-          <h3 class="legende-fig" data-t="p4_fig"></h3>
-          <div class="trois" id="p4-trois"></div>
+        <div class="figures" id="p4-liste">
+          <h3 class="legende-fig" style="margin-bottom:10px" data-t="p4_fig"></h3>
         </div>
       </div>
     </details>
@@ -581,40 +574,38 @@ const X = FR ? {
   },
   voir: "Voir le détail", masquer: "Masquer le détail",
   p1_titre: "Les études concluent de moins en moins que la surprise aide",
-  p1_phrase: "Chaque point est une expérience publiée. En bleu, celles dont les auteurs concluent que la surprise aide la mémoire.",
+  p1_phrase: "Chaque point est une expérience publiée. Les points bleus sont les expériences dont les auteurs concluent que la surprise aide la mémoire.",
   periodes: ["Avant 2015", "2015 à 2019", "2020 à 2022", "2023 à 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
   v1_detail: (a, t) => `${a} expériences sur ${t}`,
-  p1_a: (n, a, b) => `Nous avons relevé la conclusion des auteurs dans ${n} expériences publiées. Avant 2015, ${a} concluent que la surprise aide la mémoire. Depuis 2023, elles ne sont plus que ${b}.`,
-  p1_b: "Ce recul se retrouve dans les deux familles de tâches les plus étudiées, et il ne vient pas d'un changement dans la taille des études.",
-  p1_h_ouvert: "Et les études qui partagent leurs données ?", p1_h_effets: "Des conclusions aux chiffres",
-  p1_c: (a, b) => `Les études qui mettent leurs données en ligne concluent moins souvent que la surprise aide : ${a} de leurs expériences, contre ${b} dans les autres études.`,
-  p1_d: r => `Cet écart tient surtout à leur date. Ces études sont récentes, et les études récentes concluent moins souvent que la surprise aide, qu'elles partagent leurs données ou non. Une fois pris en compte l'année et le fait que l'étude ait annoncé son plan d'analyse à l'avance, l'écart diminue de ${r} et n'est plus établi.`,
-  p1_g: "Nos propres analyses, dans les parties suivantes, portent sur les études qui partagent leurs données. Elles ne valent pas forcément pour les études plus anciennes.",
-  p1_e: "Ce recul porte sur ce que concluent les auteurs. Quand l'article donne un chiffre, l'effet moyen est net avant 2015 et incertain ensuite. La baisse va dans le même sens, mais elle reste à confirmer.",
-  p1_fig_fam: "Le même recul dans les deux familles de tâches les plus étudiées",
-  p1_fig_fam_sous: "Part des expériences qui concluent « la surprise aide », par période. Le nombre d'expériences figure sous chaque période.",
-  p1_fig_ouv: "Avec ou sans données partagées, la part baisse",
-  p1_fig_ouv_sous: "Part des expériences qui concluent « la surprise aide », par période. Aucune étude d'avant 2015 ne partage ses données.",
+  p1_a: (n, a, b) => `Nous avons relevé la conclusion des auteurs dans ${n} expériences publiées. Avant 2015, ${a} concluent que la surprise aide la mémoire. Depuis 2023, c'est ${b}.`,
+  p1_b: "La baisse s'observe aussi à l'intérieur des deux familles de tâches les plus étudiées. La taille des études ne l'explique pas.",
+  p1_h_ouvert: "Études qui partagent leurs données",
+  p1_c: (a, b) => `Dans les études qui mettent leurs données en ligne, ${a} des expériences concluent que la surprise aide. Dans les autres études, c'est ${b}.`,
+  p1_d: r => `Cet écart vient en grande partie de la date des études. Celles qui partagent leurs données sont récentes, et les études récentes concluent moins souvent que la surprise aide, qu'elles partagent leurs données ou non. Quand nous tenons compte de l'année de publication et de l'annonce préalable du plan d'analyse, l'écart diminue de ${r}.`,
+  p1_g: "Les analyses des parties suivantes portent sur les études qui partagent leurs données.",
+  p1_fig_fam: "Part des expériences qui concluent « la surprise aide », dans les deux familles de tâches les plus étudiées",
+  p1_fig_fam_sous: "Par période de publication. Le nombre d'expériences figure sous chaque période.",
+  p1_fig_ouv: "Part des expériences qui concluent « la surprise aide », selon que l'étude partage ses données",
+  p1_fig_ouv_sous: "Par période de publication. Aucune étude d'avant 2015 ne partage ses données.",
   exp_n: n => `${n} exp.`, aria_courbe: "Part des expériences qui concluent que la surprise aide, par période de publication.",
   g_ouvertes: "Études qui partagent leurs données", g_fermees: "Études qui ne les partagent pas",
   g_detail: (a, t) => `${a} expériences sur ${t} concluent que la surprise aide`,
   v1_cle: ["les auteurs concluent que la surprise aide", "autre conclusion (elle nuit, aucun effet ou résultat mixte)"],
   v1_aria: t => `Part des expériences qui concluent que la surprise aide, par période de publication. ${t}.`,
   p2_titre: "Selon la tâche, la surprise aide la mémoire ou lui nuit", p2_phrase: "En moyenne, l'effet est proche de zéro. Chaque point est une tâche dont nous avons réanalysé les données, placée selon l'effet de la surprise sur la mémoire.",
-  p2_h_nouvelle: "Et pour une nouvelle étude ?", p2_h_equipes: "D'une équipe à l'autre", p2_h_recompense: "Le cas des récompenses et des punitions",
-  p2_nouvelle: (b, m, a) => `Les écarts entre tâches permettent d'estimer ce que trouverait une nouvelle étude. Sur 100, nous en attendons ${a} où la surprise aide nettement la mémoire, ${b} où elle lui nuit nettement et ${m} où elle ne change presque rien.`,
-  p2_equipes: n => `${n} tâches ont été étudiées par au moins deux équipes. Dans aucune, deux équipes ne trouvent des effets opposés.`,
-  p2_parts: (c, j) => `Au total, ${c} des écarts séparent des tâches ou des équipes différentes, et ${j} seulement deux expériences d'une même équipe sur une même tâche. Il reste difficile de dire ce qui tient à la tâche et ce qui tient à l'équipe, car la plupart des tâches n'ont été étudiées que par une seule équipe.`,
-  p2_recompense: a => `Quand une récompense ou une punition est en jeu, la surprise aide un peu la mémoire, et de façon régulière (${a.j} jeux de données, ${a.e} équipes). Sans récompense ni punition, l'effet part dans les deux sens.`,
-  p2_recompense_reserve: "La différence entre les deux moyennes reste toutefois à confirmer.",
-  p2_fig_cent: "Sur 100 nouvelles études, ce que nous attendons",
+  p2_h_nouvelle: "Nouvelles études", p2_h_equipes: "Comparaison entre équipes", p2_h_recompense: "Récompense ou punition",
+  p2_nouvelle: (b, m, a) => `Les écarts entre tâches permettent d'estimer ce que trouverait une nouvelle étude. Sur 100 nouvelles études, nous en attendons ${a} où la surprise aide la mémoire, ${b} où elle lui nuit et ${m} où l'effet est proche de zéro.`,
+  p2_equipes: n => `Parmi les tâches réanalysées, ${n} ont été étudiées par au moins deux équipes. Dans aucune d'elles, deux équipes ne trouvent des effets opposés.`,
+  p2_parts: (c, j) => `${c} des écarts entre résultats séparent des tâches ou des équipes différentes. Les ${j} restants concernent des expériences d'une même équipe sur une même tâche.`,
+  p2_recompense: (a, s) => `Quand une récompense ou une punition est en jeu, l'effet de la surprise est positif dans ${a.pos} jeux de données sur ${a.j}, issus de ${a.e} équipes. Sans récompense ni punition, il est positif dans ${s.pos} jeux de données et négatif dans ${s.neg}.`,
+  p2_fig_cent: "Ce que nous attendons de 100 nouvelles études",
   p2_fig_cent_sous: (n, t) => `Estimation tirée des écarts observés entre ${n} des ${t} jeux de données.`,
-  cent: ["où la surprise nuit nettement", "où elle ne change presque rien", "où la surprise aide nettement"],
-  aria_cent: (b, m, a) => `Sur 100 nouvelles études : ${b} où la surprise nuit nettement, ${m} où elle ne change presque rien, ${a} où elle aide nettement.`,
-  p2_fig_eq: "Les équipes qui font la même tâche ne se contredisent pas",
-  p2_fig_eq_sous: "Effet de la surprise sur la mémoire, pour les tâches étudiées par au moins deux équipes. Chaque ligne est une équipe ; ses études s'affichent au survol.",
+  cent: ["où la surprise nuit", "où l'effet est proche de zéro", "où la surprise aide"],
+  aria_cent: (b, m, a) => `Sur 100 nouvelles études, ${b} où la surprise nuit, ${m} où l'effet est proche de zéro et ${a} où elle aide.`,
+  p2_fig_eq: "Effet de la surprise par équipe, dans les tâches étudiées par au moins deux équipes",
+  p2_fig_eq_sous: "Chaque ligne est une équipe. Ses études s'affichent au survol.",
   aria_equipes: "Effet de la surprise sur la mémoire, équipe par équipe, dans les tâches étudiées par au moins deux équipes.", eq_etudes: "Études : ",
-  p2_fig_rec: "Avec une récompense ou une punition, un effet positif et régulier",
+  p2_fig_rec: "Effet de la surprise par jeu de données, avec ou sans récompense ou punition",
   p2_fig_rec_sous: "Chaque point est un jeu de données, placé selon l'effet de la surprise sur la mémoire.",
   rec_noms: ["Avec récompense ou punition", "Sans récompense ni punition"], rec_detail: (j, e) => `${j} jeux de données, ${e} équipes`,
   cle_bande: "zone où nous attendons 95 % des nouvelles études", cle_moyenne: "moyenne",
@@ -668,28 +659,26 @@ const X = FR ? {
   humains: ["Actions de films : notes de surprise de spectateurs", "Objets dans des scènes : notes données par des personnes", "Récompenses : attentes déclarées par les participants"],
   humains_note: v => `L'accord est plus faible avec les attentes de récompense déclarées par les participants. Il est de ${v} avec la moyenne des récompenses déjà reçues.`,
   p3_fig_commune: "Effet de la surprise par tâche, avec notre mesure commune", p3_fig_commune_sous: "Variation de la mémoire entre un événement tout à fait attendu (0) et un événement tout à fait inattendu (1). Le trait donne l'intervalle à 95 %.",
-  p3_h_forte: "Et quand la surprise est très forte ?",
-  p3_forte: f => `Certaines études concluent qu'un peu de surprise aide la mémoire, mais que trop de surprise lui nuit. Dans ${f.jeux} jeux de données, nous avons comparé les événements très surprenants aux événements peu surprenants. Les premiers sont mieux retenus dans ${f.positifs} jeux.`,
-  p3_forte2: "Une surprise très forte nuit donc dans quelques tâches, pas en général. Cette comparaison est une première exploration, à confirmer. Elle s'appuie sur une version élargie de la mesure, où la tâche est décrite au modèle par un texte.",
-  p3_fig_forte: "Très surprenant ou peu surprenant : lequel est le mieux retenu ?",
-  p3_fig_forte_sous: "Chaque point est un jeu de données. À droite du zéro, les événements très surprenants sont mieux retenus que les événements peu surprenants ; à gauche, moins bien. Analyse exploratoire.",
-  cle_forte: ["nettement mieux retenu", "nettement moins bien retenu", "écart incertain"], forte_axe: ["← très surprenant moins bien retenu", "très surprenant mieux retenu →"], pts: v => `${v} pts`,
+  p3_h_forte: "Surprise forte",
+  p3_forte: f => `Certaines études concluent qu'une surprise modérée aide la mémoire et qu'une surprise forte lui nuit. Dans ${f.jeux} jeux de données, nous avons comparé les événements les plus surprenants aux événements les moins surprenants. Les plus surprenants sont mieux retenus dans ${f.positifs} jeux et moins bien retenus dans ${f.jeux - f.positifs}.`,
+  p3_forte2: "Pour cette comparaison, nous avons étendu la mesure à d'autres jeux de données, en décrivant la tâche au modèle par un texte.",
+  p3_fig_forte: "Mémoire des événements les plus surprenants, comparée à celle des moins surprenants",
+  p3_fig_forte_sous: "Chaque point est un jeu de données. À droite du zéro, les événements les plus surprenants sont mieux retenus que les moins surprenants. À gauche, ils sont moins bien retenus.",
+  cle_forte: ["mieux retenus", "moins bien retenus", "écart incertain"], forte_axe: ["← les plus surprenants moins bien retenus", "les plus surprenants mieux retenus →"], pts: v => `${v} pts`,
   forte_bulle: (v, p) => [`Écart de réussite au test : ${v} points de pourcentage.`, `${p} participants.`],
-  aria_forte: "Écart de réussite au test de mémoire entre événements très surprenants et peu surprenants, par tâche, un point par jeu de données.",
-  p4_titre: "Aucune explication simple ne rend compte de ces écarts",
-  p4_phrase: m => `Nous avons testé huit caractéristiques des tâches. La meilleure explique ${m} des écarts entre tâches.`,
-  v4_noms: { origine: "D'où vient l'attente : de la tâche, des connaissances générales ou d'une prédiction du participant", objet: "On teste la mémoire de ce qui a surpris, ou d'autre chose",
-             mesure: "Le test est sensible à l'habitude de répondre « déjà vu »", annee: "L'année de publication", recompense: "Une récompense ou une punition est en jeu",
-             devinable: "On peut réussir le test en devinant", choix: "Le participant fait lui-même un choix", rappel: "Le type de test : rappel ou reconnaissance" },
-  v4_ensemble: "Sept d'entre elles réunies", v4_axe: ["0 %", "100 % : tous les écarts entre tâches"],
+  aria_forte: "Écart de réussite au test de mémoire entre les événements les plus surprenants et les moins surprenants, par tâche, un point par jeu de données.",
+  p4_titre: "Aucune des caractéristiques testées n'explique ces écarts",
+  p4_phrase: m => `Nous avons testé huit caractéristiques des tâches. Chacune explique au plus ${m} des écarts entre tâches.`,
+  v4_noms: { origine: "Origine de l'attente (tâche, connaissances générales ou prédiction du participant)", objet: "Élément testé (celui qui a surpris, ou un autre)",
+             mesure: "Sensibilité du test à l'habitude de répondre « déjà vu »", annee: "Année de publication", recompense: "Présence d'une récompense ou d'une punition",
+             devinable: "Possibilité de réussir le test en devinant", choix: "Choix fait par le participant", rappel: "Type de test (rappel ou reconnaissance)" },
+  v4_ensemble: "Sept d'entre elles réunies", v4_axe: ["0 %", "100 % (tous les écarts entre tâches)"],
   v4_note: "Chaque barre donne la part des écarts entre tâches qu'explique la caractéristique. Le total laisse de côté la troisième, connue pour une partie des jeux de données seulement.",
-  p4_a: e => `Une bonne explication ferait fondre les écarts entre tâches. Aucune des caractéristiques testées n'y parvient, et sept d'entre elles réunies n'en expliquent que ${e}.`,
-  p4_b: "Trois autres pistes ne tiennent pas non plus : la façon de mesurer la surprise, la quantité de surprise et les réponses devinées.",
-  p4_c: "Ce qui reste : l'effet de la surprise est attaché à la tâche. Des équipes différentes ne se contredisent pas quand elles font la même tâche, et la surprise aide un peu, régulièrement, quand une récompense ou une punition est en jeu.",
-  p4_fig: "Trois autres pistes écartées",
-  trois: (m, f, d) => [["La façon de mesurer la surprise", `Avec notre mesure commune, l'effet garde le même sens qu'avec la mesure de chaque étude dans ${m.meme_signe} types de tâches sur ${m.types}.`],
-                       ["La quantité de surprise", `Les événements très surprenants sont mieux retenus que les peu surprenants dans ${f.positifs} jeux de données sur ${f.jeux}. Trop de surprise ne nuit pas en général.`],
-                       ["Les réponses devinées", `Dans les ${d.jeux} jeux de données où nous avons pu le vérifier, les participants croient plus souvent reconnaître ce qui était attendu. Ce biais existe, mais il n'explique pas les écarts entre tâches.`]],
+  p4_a: e => `Si une caractéristique expliquait les écarts entre tâches, ces écarts diminueraient une fois la caractéristique prise en compte. Sept des huit caractéristiques réunies expliquent ${e} des écarts.`,
+  p4_fig: "Trois autres explications écartées",
+  p4_liste: (m, f, d) => [`La façon de mesurer la surprise change peu les résultats. Avec notre mesure commune, l'effet garde le même sens qu'avec la mesure de chaque étude dans ${m.meme_signe} types de tâches sur ${m.types}.`,
+                          `Les effets négatifs ne s'expliquent pas par une surprise trop forte. Les événements les plus surprenants sont mieux retenus que les moins surprenants dans ${f.positifs} jeux de données sur ${f.jeux}.`,
+                          `Dans les ${d.jeux} jeux de données où nous avons pu le vérifier, les participants croient plus souvent reconnaître ce qui était attendu. Les tâches où le test peut être réussi en devinant ne donnent pas un effet différent des autres.`],
   p3_fig_sources: "Travaux sur lesquels cette mesure s'appuie",
   themes: ["Surprise calculée par un modèle de langage dans des récits", "Surprise d'un modèle et attentes des lecteurs", "Notes d'un modèle à la place de notes humaines", "Modèles de langage face à des tâches de psychologie"],
   prepub: "prépublication", et: "et", modeles: "Nous avons utilisé les modèles InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
@@ -767,40 +756,38 @@ const X = FR ? {
   },
   voir: "Show details", masquer: "Hide details",
   p1_titre: "Studies conclude less and less often that surprise helps",
-  p1_phrase: "Each dot is a published experiment. In blue, those whose authors conclude that surprise helps memory.",
+  p1_phrase: "Each dot is a published experiment. Blue dots are the experiments whose authors conclude that surprise helps memory.",
   periodes: ["Before 2015", "2015 to 2019", "2020 to 2022", "2023 to 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
   v1_detail: (a, t) => `${a} of ${t} experiments`,
-  p1_a: (n, a, b) => `We recorded the authors' conclusion in ${n} published experiments. Before 2015, ${a} conclude that surprise helps memory. Since 2023, only ${b} do.`,
-  p1_b: "The decline is found in the two most studied task families, and it does not come from a change in study size.",
-  p1_h_ouvert: "What about studies that share their data?", p1_h_effets: "From conclusions to numbers",
-  p1_c: (a, b) => `Studies that put their data online conclude less often that surprise helps: ${a} of their experiments, against ${b} in the other studies.`,
-  p1_d: r => `This gap is mostly a matter of date. These studies are recent, and recent studies conclude less often that surprise helps, whether or not they share their data. Once the year is taken into account, along with whether the study announced its analysis plan in advance, the gap shrinks by ${r} and is no longer established.`,
-  p1_g: "Our own analyses, in the following parts, cover the studies that share their data. They do not necessarily hold for older studies.",
-  p1_e: "This decline concerns what the authors conclude. When the article gives a number, the mean effect is clear before 2015 and uncertain afterwards. The drop goes the same way, but it remains to be confirmed.",
-  p1_fig_fam: "The same decline in the two most studied task families",
-  p1_fig_fam_sous: "Share of experiments concluding “surprise helps”, by period. The number of experiments is given under each period.",
-  p1_fig_ouv: "With or without shared data, the share goes down",
-  p1_fig_ouv_sous: "Share of experiments concluding “surprise helps”, by period. No study from before 2015 shares its data.",
+  p1_a: (n, a, b) => `We recorded the authors' conclusion in ${n} published experiments. Before 2015, ${a} conclude that surprise helps memory. Since 2023, the figure is ${b}.`,
+  p1_b: "The decline is also seen within the two most studied task families. Study size does not explain it.",
+  p1_h_ouvert: "Studies that share their data",
+  p1_c: (a, b) => `In studies that put their data online, ${a} of experiments conclude that surprise helps. In the other studies, the figure is ${b}.`,
+  p1_d: r => `This gap comes largely from the date of the studies. Those that share their data are recent, and recent studies conclude less often that surprise helps, whether or not they share their data. When we take into account the year of publication and whether the analysis plan was announced in advance, the gap shrinks by ${r}.`,
+  p1_g: "The analyses in the following parts cover the studies that share their data.",
+  p1_fig_fam: "Share of experiments concluding “surprise helps”, in the two most studied task families",
+  p1_fig_fam_sous: "By publication period. The number of experiments is given under each period.",
+  p1_fig_ouv: "Share of experiments concluding “surprise helps”, according to whether the study shares its data",
+  p1_fig_ouv_sous: "By publication period. No study from before 2015 shares its data.",
   exp_n: n => `${n} exp.`, aria_courbe: "Share of experiments concluding that surprise helps, by publication period.",
   g_ouvertes: "Studies that share their data", g_fermees: "Studies that do not share their data",
   g_detail: (a, t) => `${a} of ${t} experiments conclude that surprise helps`,
   v1_cle: ["the authors conclude that surprise helps", "another conclusion (it hurts, no effect or mixed result)"],
   v1_aria: t => `Share of experiments concluding that surprise helps, by publication period. ${t}.`,
   p2_titre: "Depending on the task, surprise helps memory or hurts it", p2_phrase: "On average, the effect is close to zero. Each dot is a task whose data we reanalysed, placed according to the effect of surprise on memory.",
-  p2_h_nouvelle: "And for a new study?", p2_h_equipes: "From one team to another", p2_h_recompense: "The case of rewards and punishments",
-  p2_nouvelle: (b, m, a) => `The differences between tasks let us estimate what a new study would find. Out of 100, we expect ${a} where surprise clearly helps memory, ${b} where it clearly hurts and ${m} where it makes almost no difference.`,
-  p2_equipes: n => `${n} tasks were studied by at least two teams. In none of them do two teams find opposite effects.`,
-  p2_parts: (c, j) => `Overall, ${c} of the differences separate different tasks or teams, and only ${j} separate two experiments by the same team on the same task. It remains hard to tell what is due to the task and what is due to the team, because most tasks were studied by a single team.`,
-  p2_recompense: a => `When a reward or a punishment is at stake, surprise helps memory a little, and consistently (${a.j} datasets, ${a.e} teams). Without reward or punishment, the effect goes both ways.`,
-  p2_recompense_reserve: "The difference between the two means remains to be confirmed, however.",
-  p2_fig_cent: "Out of 100 new studies, what we expect",
+  p2_h_nouvelle: "New studies", p2_h_equipes: "Comparison between teams", p2_h_recompense: "Reward or punishment",
+  p2_nouvelle: (b, m, a) => `The differences between tasks let us estimate what a new study would find. Out of 100 new studies, we expect ${a} where surprise helps memory, ${b} where it hurts and ${m} where the effect is close to zero.`,
+  p2_equipes: n => `Among the reanalysed tasks, ${n} were studied by at least two teams. In none of them do two teams find opposite effects.`,
+  p2_parts: (c, j) => `${c} of the differences between results separate different tasks or teams. The remaining ${j} concern experiments by the same team on the same task.`,
+  p2_recompense: (a, s) => `When a reward or a punishment is at stake, the effect of surprise is positive in ${a.pos} of ${a.j} datasets, from ${a.e} teams. Without reward or punishment, it is positive in ${s.pos} datasets and negative in ${s.neg}.`,
+  p2_fig_cent: "What we expect from 100 new studies",
   p2_fig_cent_sous: (n, t) => `Estimate drawn from the differences observed across ${n} of the ${t} datasets.`,
-  cent: ["where surprise clearly hurts", "where it makes almost no difference", "where surprise clearly helps"],
-  aria_cent: (b, m, a) => `Out of 100 new studies: ${b} where surprise clearly hurts, ${m} where it makes almost no difference, ${a} where it clearly helps.`,
-  p2_fig_eq: "Teams running the same task do not contradict each other",
-  p2_fig_eq_sous: "Effect of surprise on memory, for the tasks studied by at least two teams. Each row is a team; hover to see its studies.",
+  cent: ["where surprise hurts", "where the effect is close to zero", "where surprise helps"],
+  aria_cent: (b, m, a) => `Out of 100 new studies, ${b} where surprise hurts, ${m} where the effect is close to zero and ${a} where it helps.`,
+  p2_fig_eq: "Effect of surprise by team, in the tasks studied by at least two teams",
+  p2_fig_eq_sous: "Each row is a team. Hover to see its studies.",
   aria_equipes: "Effect of surprise on memory, team by team, in the tasks studied by at least two teams.", eq_etudes: "Studies: ",
-  p2_fig_rec: "With a reward or a punishment, a positive and consistent effect",
+  p2_fig_rec: "Effect of surprise by dataset, with or without reward or punishment",
   p2_fig_rec_sous: "Each dot is a dataset, placed according to the effect of surprise on memory.",
   rec_noms: ["With reward or punishment", "Without reward or punishment"], rec_detail: (j, e) => `${j} datasets, ${e} teams`,
   cle_bande: "range where we expect 95% of new studies", cle_moyenne: "mean",
@@ -854,28 +841,26 @@ const X = FR ? {
   humains: ["Film actions: viewers' surprise ratings", "Objects in scenes: ratings given by people", "Rewards: expectations stated by participants"],
   humains_note: v => `Agreement is lower with the reward expectations stated by participants. It is ${v} with the mean of the rewards already received.`,
   p3_fig_commune: "Effect of surprise by task, with our common measure", p3_fig_commune_sous: "Change in memory between a fully expected event (0) and a fully unexpected one (1). The line gives the 95% interval.",
-  p3_h_forte: "And when surprise is very strong?",
-  p3_forte: f => `Some studies conclude that a little surprise helps memory, but that too much hurts it. In ${f.jeux} datasets, we compared very surprising events with mildly surprising ones. The former are better remembered in ${f.positifs} datasets.`,
-  p3_forte2: "So very strong surprise hurts in a few tasks, not in general. This comparison is a first exploration, to be confirmed. It relies on an extended version of the measure, in which the task is described to the model as text.",
-  p3_fig_forte: "Very surprising or mildly surprising: which is better remembered?",
-  p3_fig_forte_sous: "Each dot is a dataset. To the right of zero, very surprising events are better remembered than mildly surprising ones; to the left, less well. Exploratory analysis.",
-  cle_forte: ["clearly better remembered", "clearly less well remembered", "uncertain difference"], forte_axe: ["← very surprising less well remembered", "very surprising better remembered →"], pts: v => `${v} pts`,
+  p3_h_forte: "Strong surprise",
+  p3_forte: f => `Some studies conclude that moderate surprise helps memory and that strong surprise hurts it. In ${f.jeux} datasets, we compared the most surprising events with the least surprising ones. The most surprising events are better remembered in ${f.positifs} datasets and less well remembered in ${f.jeux - f.positifs}.`,
+  p3_forte2: "For this comparison, we extended the measure to further datasets by describing the task to the model as text.",
+  p3_fig_forte: "Memory for the most surprising events, compared with the least surprising ones",
+  p3_fig_forte_sous: "Each dot is a dataset. To the right of zero, the most surprising events are better remembered than the least surprising ones. To the left, they are less well remembered.",
+  cle_forte: ["better remembered", "less well remembered", "uncertain difference"], forte_axe: ["← most surprising less well remembered", "most surprising better remembered →"], pts: v => `${v} pts`,
   forte_bulle: (v, p) => [`Difference in test success: ${v} percentage points.`, `${p} participants.`],
-  aria_forte: "Difference in memory-test success between very surprising and mildly surprising events, by task, one dot per dataset.",
-  p4_titre: "No simple explanation accounts for these differences",
-  p4_phrase: m => `We tested eight characteristics of the tasks. The best one explains ${m} of the differences between tasks.`,
-  v4_noms: { origine: "Where the expectation comes from: the task, general knowledge or the participant's own prediction", objet: "Memory is tested for what was surprising, or for something else",
-             mesure: "The test is sensitive to the habit of answering “seen before”", annee: "Year of publication", recompense: "A reward or a punishment is at stake",
-             devinable: "The test can be passed by guessing", choix: "The participant makes a choice", rappel: "Type of test: recall or recognition" },
-  v4_ensemble: "Seven of them together", v4_axe: ["0%", "100%: all the differences between tasks"],
+  aria_forte: "Difference in memory-test success between the most and the least surprising events, by task, one dot per dataset.",
+  p4_titre: "None of the characteristics tested explains these differences",
+  p4_phrase: m => `We tested eight characteristics of the tasks. Each explains at most ${m} of the differences between tasks.`,
+  v4_noms: { origine: "Origin of the expectation (task, general knowledge or the participant's prediction)", objet: "Item tested (the surprising one, or another)",
+             mesure: "Sensitivity of the test to the habit of answering “seen before”", annee: "Year of publication", recompense: "Presence of a reward or a punishment",
+             devinable: "Possibility of passing the test by guessing", choix: "Choice made by the participant", rappel: "Type of test (recall or recognition)" },
+  v4_ensemble: "Seven of them together", v4_axe: ["0%", "100% (all the differences between tasks)"],
   v4_note: "Each bar gives the share of the differences between tasks that the characteristic explains. The total leaves out the third one, known for only part of the datasets.",
-  p4_a: e => `A good explanation would make the differences between tasks melt away. None of the characteristics tested does, and seven of them together explain only ${e}.`,
-  p4_b: "Three other leads do not hold either: how surprise is measured, how much surprise there is, and guessed answers.",
-  p4_c: "What remains: the effect of surprise is tied to the task. Different teams do not contradict each other when they run the same task, and surprise helps a little, consistently, when a reward or a punishment is at stake.",
-  p4_fig: "Three other leads ruled out",
-  trois: (m, f, d) => [["How surprise is measured", `With our common measure, the effect keeps the same direction as with each study's own measure in ${m.meme_signe} of ${m.types} task types.`],
-                       ["How much surprise there is", `Very surprising events are better remembered than mildly surprising ones in ${f.positifs} of ${f.jeux} datasets. Too much surprise does not hurt in general.`],
-                       ["Guessed answers", `In the ${d.jeux} datasets where we could check, participants more often wrongly recognise what was expected. This bias exists, but it does not explain the differences between tasks.`]],
+  p4_a: e => `If a characteristic explained the differences between tasks, these differences would shrink once it was taken into account. Seven of the eight characteristics together explain ${e} of the differences.`,
+  p4_fig: "Three other explanations ruled out",
+  p4_liste: (m, f, d) => [`How surprise is measured changes the results little. With our common measure, the effect keeps the same direction as with each study's own measure in ${m.meme_signe} of ${m.types} task types.`,
+                          `The negative effects are not explained by surprise being too strong. The most surprising events are better remembered than the least surprising ones in ${f.positifs} of ${f.jeux} datasets.`,
+                          `In the ${d.jeux} datasets where we could check, participants more often wrongly recognise what was expected. Tasks in which the test can be passed by guessing do not give a different effect from the others.`],
   p3_fig_sources: "Work this measure builds on",
   themes: ["Surprise computed by a language model in narratives", "Model surprisal and readers' expectations", "Model ratings in place of human ratings", "Language models on psychology tasks"],
   prepub: "preprint", et: "and", modeles: "We used the models InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
@@ -1469,7 +1454,8 @@ foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ({ ...ligneT
 })();
 (() => {
   const cible = document.getElementById("fig-recompense"), R = S.recompense, lots = [[X.rec_noms[0], R.avec, S.jeux.filter(j => j.r)], [X.rec_noms[1], R.sans, S.jeux.filter(j => !j.r)]];
-  document.getElementById("p2-recompense").textContent = X.p2_recompense({ j: R.avec.jeux, e: R.avec.equipes });
+  const signes = J => ({ pos: J.filter(j => j.beta > 0).length, neg: J.filter(j => j.beta < 0).length });
+  document.getElementById("p2-recompense").textContent = X.p2_recompense({ ...signes(lots[0][2]), j: R.avec.jeux, e: R.avec.equipes }, signes(lots[1][2]));
   redessine(() => {
     cible.textContent = "";
     cle(cible, [[pointCle("var(--aide)"), X.cle_foret[0]], [pointCle("var(--nuit)"), X.cle_foret[1]], [pointCle("var(--creux)"), X.cle_foret[2]],
@@ -1580,7 +1566,7 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   h("li", X.modeles, null, ul).style.marginTop = "12px";
 })();
 
-// ---------- partie 4 : les explications testées, et trois autres pistes écartées ----------
+// ---------- partie 4 : les caractéristiques testées, et trois autres explications écartées ----------
 (() => {
   const c = document.getElementById("vis4"), L = S.explications, ul = h("ul", null, "pistes", c);
   document.getElementById("p4-phrase").textContent = X.p4_phrase(pc(100 * Math.max(...L.map(l => l.part))));
@@ -1589,8 +1575,7 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   L.forEach(l => ligne(X.v4_noms[l.cle], l.part)); ligne(X.v4_ensemble, S.explications_ensemble, "total");
   const axe = h("li", null, "axe", ul); h("span", null, "vide", axe); const b = h("span", null, "bornes", axe); X.v4_axe.forEach(t => h("span", t, null, b));
   h("p", X.v4_note, "sous-fig", c).style.margin = "14px 0 0";
-  const m = S.deux_mesures, f = S.forte, d = S.devinable, trois = document.getElementById("p4-trois");
-  X.trois(m, f, d).forEach(([quoi, pourquoi], i) => { const div = h("div", null, null, trois); h("div", [X.sur(m.meme_signe, m.types), X.sur(f.positifs, f.jeux), X.sur(d.positifs, d.jeux)][i], "valeur", div); h("p", quoi, "quoi", div); h("p", pourquoi, "pourquoi", div); });
+  X.p4_liste(S.deux_mesures, S.forte, S.devinable).forEach(t => h("p", t, "texte-fig", document.getElementById("p4-liste")));
 })();
 
 // ---------- liste des études ----------
