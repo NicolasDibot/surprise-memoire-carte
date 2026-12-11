@@ -215,7 +215,23 @@ summary { cursor: pointer; font-weight: 600; }
 .liste th[aria-sort="ascending"] .tri::before, .liste th[aria-sort="descending"] .tri::after { opacity: 1; }
 .liste th[aria-sort="ascending"] .tri::after, .liste th[aria-sort="descending"] .tri::before { opacity: .2; }
 .liste td { border-bottom: 1px solid var(--filet); padding: 5px 10px 5px 0; vertical-align: top; }
+.pistes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 880px; }
+.pistes li { display: grid; grid-template-columns: minmax(0, 350px) minmax(70px, 1fr) 50px; gap: 3px 14px; align-items: center; }
+.pistes .nom { font-size: 14px; line-height: 1.3; color: var(--encre); }
+.pistes .piste { height: 16px; background: var(--a3); border-radius: 0 4px 4px 0; overflow: hidden; }
+.pistes .plein { display: block; height: 100%; background: var(--encre); border-radius: 0 4px 4px 0; }
+.pistes .val { font-size: 16px; font-weight: 650; font-stretch: 88%; font-variant-numeric: tabular-nums; text-align: right; }
+.pistes li.total { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--filet); }
+.pistes li.total .nom { font-weight: 600; }
+.pistes li.axe { font-size: 12.5px; color: var(--encre-3); margin-top: -5px; }
+.pistes li.axe .bornes { display: flex; justify-content: space-between; gap: 10px; }
+.petit-titre { font-size: 13.5px; font-weight: 600; color: var(--encre-2); margin: 0 0 6px; }
+.trois .quoi { font-weight: 600; color: var(--encre); margin: 4px 0 0; }
+.trois p.pourquoi { margin: 4px 0 0; }
 @media (max-width: 980px) {
+  .pistes li { grid-template-columns: minmax(0, 1fr) 50px; }
+  .pistes .nom { grid-column: 1 / 3; }
+  .pistes li.axe .vide { display: none; }
   .grille { grid-template-columns: 1fr; min-height: 0; }
   .liste th button { white-space: normal; }
   .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
@@ -282,6 +298,7 @@ summary { cursor: pointer; font-weight: 600; }
       <div class="idee">
         <p class="rang">1</p>
         <h2 class="titre2" data-t="p1_titre"></h2>
+        <p class="phrase" data-t="p1_phrase"></p>
       </div>
       <div class="visuel" id="vis1"></div>
     </div>
@@ -289,14 +306,25 @@ summary { cursor: pointer; font-weight: 600; }
       <summary><span class="ouvre" data-t="voir"></span><span class="ferme" data-t="masquer"></span></summary>
       <div class="partie">
         <div class="propos">
-          <p data-t="p1_a"></p>
+          <p id="p1-a"></p>
           <p data-t="p1_b"></p>
-          <p data-t="p1_c"></p>
+          <h3 class="inter" data-t="p1_h_ouvert"></h3>
+          <p id="p1-c"></p>
+          <p id="p1-d"></p>
+          <p data-t="p1_g"></p>
+          <h3 class="inter" data-t="p1_h_effets"></h3>
+          <p data-t="p1_e"></p>
         </div>
         <div class="figures">
-          <h3 class="legende-fig" data-t="p1_fig"></h3>
-          <p class="sous-fig" data-t="p1_fig_sous"></p>
-          <div id="fig-parts"></div>
+          <h3 class="legende-fig" data-t="p1_fig_fam"></h3>
+          <p class="sous-fig" data-t="p1_fig_fam_sous"></p>
+          <div class="deux-fig" style="margin-top:0" id="fig-fam-temps"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p1_fig_ouv"></h3>
+          <p class="sous-fig" data-t="p1_fig_ouv_sous"></p>
+          <div id="fig-ouv-temps"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p2_fig2"></h3>
+          <p class="sous-fig" data-t="p2_fig2_sous"></p>
+          <div id="fig-familles"></div>
         </div>
       </div>
     </details>
@@ -318,14 +346,28 @@ summary { cursor: pointer; font-weight: 600; }
           <p id="p2-moyenne"></p>
           <p id="p2-melange"></p>
           <ul class="constats" id="p2-constats"></ul>
+          <h3 class="inter" data-t="p2_h_nouvelle"></h3>
+          <p id="p2-nouvelle"></p>
+          <h3 class="inter" data-t="p2_h_equipes"></h3>
+          <p id="p2-equipes"></p>
+          <p id="p2-parts"></p>
+          <h3 class="inter" data-t="p2_h_recompense"></h3>
+          <p id="p2-recompense"></p>
+          <p data-t="p2_recompense_reserve"></p>
         </div>
         <div class="figures">
-          <h3 class="legende-fig" data-t="p2_fig1"></h3>
+          <h3 class="legende-fig" data-t="p2_fig_cent"></h3>
+          <p class="sous-fig" id="p2-fig-cent-sous"></p>
+          <div id="fig-cent"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p2_fig1"></h3>
           <p class="sous-fig" data-t="p2_fig1_sous"></p>
           <div id="fig-taches"></div>
-          <h3 class="legende-fig" style="margin-top:34px" data-t="p2_fig2"></h3>
-          <p class="sous-fig" data-t="p2_fig2_sous"></p>
-          <div id="fig-familles"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p2_fig_eq"></h3>
+          <p class="sous-fig" data-t="p2_fig_eq_sous"></p>
+          <div id="fig-equipes"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p2_fig_rec"></h3>
+          <p class="sous-fig" data-t="p2_fig_rec_sous"></p>
+          <div id="fig-recompense"></div>
         </div>
       </div>
     </details>
@@ -352,6 +394,9 @@ summary { cursor: pointer; font-weight: 600; }
           <ul class="constats" id="p3-limites"></ul>
           <h3 class="inter" data-t="p3_h_resultat"></h3>
           <p id="p3-resultat"></p>
+          <h3 class="inter" data-t="p3_h_forte"></h3>
+          <p id="p3-forte"></p>
+          <p id="p3-forte2"></p>
         </div>
         <div class="figures">
           <h3 class="legende-fig" data-t="p3_fig_schema"></h3>
@@ -372,8 +417,36 @@ summary { cursor: pointer; font-weight: 600; }
           <h3 class="legende-fig" style="margin-top:34px" data-t="p3_fig_commune"></h3>
           <p class="sous-fig" data-t="p3_fig_commune_sous"></p>
           <div id="fig-commune"></div>
+          <h3 class="legende-fig" style="margin-top:34px" data-t="p3_fig_forte"></h3>
+          <p class="sous-fig" data-t="p3_fig_forte_sous"></p>
+          <div id="fig-forte"></div>
           <h3 class="legende-fig" style="margin-top:34px" data-t="p3_fig_sources"></h3>
           <ul class="sources" id="sources"></ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="suite bloc" id="partie4">
+    <div class="tete">
+      <div class="idee">
+        <p class="rang">4</p>
+        <h2 class="titre2" data-t="p4_titre"></h2>
+        <p class="phrase" id="p4-phrase"></p>
+      </div>
+      <div class="visuel" id="vis4"></div>
+    </div>
+    <details class="plus">
+      <summary><span class="ouvre" data-t="voir"></span><span class="ferme" data-t="masquer"></span></summary>
+      <div class="partie">
+        <div class="propos">
+          <p id="p4-a"></p>
+          <p data-t="p4_b"></p>
+          <p data-t="p4_c"></p>
+        </div>
+        <div class="figures">
+          <h3 class="legende-fig" data-t="p4_fig"></h3>
+          <div class="trois" id="p4-trois"></div>
         </div>
       </div>
     </details>
@@ -391,10 +464,11 @@ summary { cursor: pointer; font-weight: 600; }
 <aside id="volet" role="dialog" aria-labelledby="volet-titre" aria-hidden="true"></aside>
 
 <script src="donnees.js"></script>
+<script src="analyses.js"></script>
 <script>
 (() => {
 "use strict";
-const D = window.CARTE, NS = "http://www.w3.org/2000/svg";
+const D = window.CARTE, S = window.SUITE, NS = "http://www.w3.org/2000/svg";
 // ---------- langue : ?lang=en dans l'adresse, sinon le dernier choix, sinon le français ----------
 let memo = null; try { memo = localStorage.getItem("langue"); } catch (e) {}
 const LANG = (new URLSearchParams(location.search).get("lang") || memo || "fr") === "en" ? "en" : "fr", FR = LANG === "fr";
@@ -506,28 +580,54 @@ const X = FR ? {
               test: "Le plus souvent, rappeler librement ou reconnaître les éléments présentés." },
   },
   voir: "Voir le détail", masquer: "Masquer le détail",
-  p1_titre: "Les études qui partagent leurs données concluent moins souvent que la surprise aide",
-  p1_a: "Pour refaire les analyses d'une étude, il faut ses données brutes, que seule une partie des équipes met en ligne. Ces études occupent les deux anneaux du centre de la carte et ce sont celles que nous avons réanalysées.",
-  p1_b: "Dans ces études, 3 expériences sur 10 concluent que la surprise aide. Dans les autres, c'est un peu plus de 5 sur 10.",
-  p1_c: "Nos réanalyses portent sur les études qui partagent leurs données. Leurs résultats ne s'appliquent pas forcément aux autres études, dont les conclusions publiées sont différentes.",
-  p1_fig: "Part des expériences qui concluent « la surprise aide »", p1_fig_sous: "Parmi les expériences qui testent cet effet.",
-  g_ouvertes: "Études qui partagent leurs données", g_fermees: "Études qui ne les partagent pas", g_centre: "les deux anneaux du centre", g_bord: "les deux anneaux extérieurs",
+  p1_titre: "Les études concluent de moins en moins que la surprise aide",
+  p1_phrase: "Chaque point est une expérience publiée. En bleu, celles dont les auteurs concluent que la surprise aide la mémoire.",
+  periodes: ["Avant 2015", "2015 à 2019", "2020 à 2022", "2023 à 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
+  v1_detail: (a, t) => `${a} expériences sur ${t}`,
+  p1_a: (n, a, b) => `Nous avons relevé la conclusion des auteurs dans ${n} expériences publiées. Avant 2015, ${a} concluent que la surprise aide la mémoire. Depuis 2023, elles ne sont plus que ${b}.`,
+  p1_b: "Ce recul se retrouve dans les deux familles de tâches les plus étudiées, et il ne vient pas d'un changement dans la taille des études.",
+  p1_h_ouvert: "Et les études qui partagent leurs données ?", p1_h_effets: "Des conclusions aux chiffres",
+  p1_c: (a, b) => `Les études qui mettent leurs données en ligne concluent moins souvent que la surprise aide : ${a} de leurs expériences, contre ${b} dans les autres études.`,
+  p1_d: r => `Cet écart tient surtout à leur date. Ces études sont récentes, et les études récentes concluent moins souvent que la surprise aide, qu'elles partagent leurs données ou non. Une fois pris en compte l'année et le fait que l'étude ait annoncé son plan d'analyse à l'avance, l'écart diminue de ${r} et n'est plus établi.`,
+  p1_g: "Nos propres analyses, dans les parties suivantes, portent sur les études qui partagent leurs données. Elles ne valent pas forcément pour les études plus anciennes.",
+  p1_e: "Ce recul porte sur ce que concluent les auteurs. Quand l'article donne un chiffre, l'effet moyen est net avant 2015 et incertain ensuite. La baisse va dans le même sens, mais elle reste à confirmer.",
+  p1_fig_fam: "Le même recul dans les deux familles de tâches les plus étudiées",
+  p1_fig_fam_sous: "Part des expériences qui concluent « la surprise aide », par période. Le nombre d'expériences figure sous chaque période.",
+  p1_fig_ouv: "Avec ou sans données partagées, la part baisse",
+  p1_fig_ouv_sous: "Part des expériences qui concluent « la surprise aide », par période. Aucune étude d'avant 2015 ne partage ses données.",
+  exp_n: n => `${n} exp.`, aria_courbe: "Part des expériences qui concluent que la surprise aide, par période de publication.",
+  g_ouvertes: "Études qui partagent leurs données", g_fermees: "Études qui ne les partagent pas",
   g_detail: (a, t) => `${a} expériences sur ${t} concluent que la surprise aide`,
-  p1_note1: "L'écart subsiste quand nous comparons des expériences du même type.",
-  p1_note2: (a, b) => `En ne gardant que les articles que nous avons lus en entier, nous trouvons ${a} contre ${b}.`,
   v1_cle: ["les auteurs concluent que la surprise aide", "autre conclusion (elle nuit, aucun effet ou résultat mixte)"],
-  v1_aria: (a, b) => `Part des expériences qui concluent que la surprise aide : ${a} dans les études qui partagent leurs données, ${b} dans les autres.`,
-  p2_titre: "L'effet de la surprise varie d'une tâche à l'autre", p2_phrase: "Chaque point est une tâche dont nous avons réanalysé les données, placée selon l'effet de la surprise sur la mémoire.",
+  v1_aria: t => `Part des expériences qui concluent que la surprise aide, par période de publication. ${t}.`,
+  p2_titre: "Selon la tâche, la surprise aide la mémoire ou lui nuit", p2_phrase: "En moyenne, l'effet est proche de zéro. Chaque point est une tâche dont nous avons réanalysé les données, placée selon l'effet de la surprise sur la mémoire.",
+  p2_h_nouvelle: "Et pour une nouvelle étude ?", p2_h_equipes: "D'une équipe à l'autre", p2_h_recompense: "Le cas des récompenses et des punitions",
+  p2_nouvelle: (b, m, a) => `Les écarts entre tâches permettent d'estimer ce que trouverait une nouvelle étude. Sur 100, nous en attendons ${a} où la surprise aide nettement la mémoire, ${b} où elle lui nuit nettement et ${m} où elle ne change presque rien.`,
+  p2_equipes: n => `${n} tâches ont été étudiées par au moins deux équipes. Dans aucune, deux équipes ne trouvent des effets opposés.`,
+  p2_parts: (c, j) => `Au total, ${c} des écarts séparent des tâches ou des équipes différentes, et ${j} seulement deux expériences d'une même équipe sur une même tâche. Il reste difficile de dire ce qui tient à la tâche et ce qui tient à l'équipe, car la plupart des tâches n'ont été étudiées que par une seule équipe.`,
+  p2_recompense: a => `Quand une récompense ou une punition est en jeu, la surprise aide un peu la mémoire, et de façon régulière (${a.j} jeux de données, ${a.e} équipes). Sans récompense ni punition, l'effet part dans les deux sens.`,
+  p2_recompense_reserve: "La différence entre les deux moyennes reste toutefois à confirmer.",
+  p2_fig_cent: "Sur 100 nouvelles études, ce que nous attendons",
+  p2_fig_cent_sous: (n, t) => `Estimation tirée des écarts observés entre ${n} des ${t} jeux de données.`,
+  cent: ["où la surprise nuit nettement", "où elle ne change presque rien", "où la surprise aide nettement"],
+  aria_cent: (b, m, a) => `Sur 100 nouvelles études : ${b} où la surprise nuit nettement, ${m} où elle ne change presque rien, ${a} où elle aide nettement.`,
+  p2_fig_eq: "Les équipes qui font la même tâche ne se contredisent pas",
+  p2_fig_eq_sous: "Effet de la surprise sur la mémoire, pour les tâches étudiées par au moins deux équipes. Chaque ligne est une équipe ; ses études s'affichent au survol.",
+  aria_equipes: "Effet de la surprise sur la mémoire, équipe par équipe, dans les tâches étudiées par au moins deux équipes.", eq_etudes: "Études : ",
+  p2_fig_rec: "Avec une récompense ou une punition, un effet positif et régulier",
+  p2_fig_rec_sous: "Chaque point est un jeu de données, placé selon l'effet de la surprise sur la mémoire.",
+  rec_noms: ["Avec récompense ou punition", "Sans récompense ni punition"], rec_detail: (j, e) => `${j} jeux de données, ${e} équipes`,
+  cle_bande: "zone où nous attendons 95 % des nouvelles études", cle_moyenne: "moyenne",
+  aria_rec: "Effet de la surprise par jeu de données, selon qu'une récompense ou une punition est en jeu ou non.",
   v2_nuit: "← la surprise nuit", v2_aide: "la surprise aide →", v2_zero: "aucun effet",
   v2_chiffres: ["tâches où la surprise aide", "tâches où elle nuit", "tâches où le sens de l'effet reste incertain"],
   v2_aria: "Effet de la surprise sur la mémoire dans chaque tâche réanalysée, le long d'un axe allant de « la surprise nuit » à « la surprise aide ».",
-  b_effet: (mot, v, a, b) => `${mot} : ${v} (intervalle à 95 % : ${a} à ${b}).`, mot_effet: "Effet", mot_pente: "Pente",
+  b_effet: (mot, v, a, b, niv = 95) => `${mot} : ${v} (intervalle à ${niv} % : ${a} à ${b}).`, mot_effet: "Effet", mot_pente: "Pente",
   jeux: n => n > 1 ? `${n} jeux` : "1 jeu", jeux_long: (n, p) => `${n > 1 ? n + " jeux" : "1 jeu"} de données, ${p} participants.`, p_court: " p.",
   p2_moyenne: (n, e, a, b) => `Dans les ${n} jeux de données que nous avons réanalysés, l'effet moyen de la surprise sur la mémoire est de ${e} (intervalle à 90 % : ${a} à ${b}).`,
   p2_melange: (a, b, c) => `Cette moyenne réunit ${a} tâches où la surprise améliore la mémoire, ${b} où elle la dégrade et ${c} où l'intervalle de l'effet contient zéro, si bien que son sens reste incertain.`,
   p2_c: ["Effets positifs les plus forts : ", "Effets négatifs les plus forts : "],
-  p2_c4: (s, c, l) => `Dans les conclusions publiées, l'écart entre les études qui partagent leurs données et les autres vient surtout de deux familles de tâches, la congruence avec un schéma (${s}) et les connaissances et croyances (${c}). Pour les phrases et le langage, il est de sens opposé (${l}).`,
-  contre: (o, n) => `${o.aide} sur ${o.total} contre ${n.aide} sur ${n.total}`, sur: (a, b) => `${a} sur ${b}`,
+  sur: (a, b) => `${a} sur ${b}`,
   p2_fig1: "Effet de la surprise sur la mémoire par tâche, dans les données que nous avons réanalysées",
   p2_fig1_sous: "Chaque point donne l'effet moyen d'une tâche et le trait son intervalle à 95 %. L'échelle est la même pour toutes les tâches. Zéro correspond à une absence d'effet, les valeurs positives à une meilleure mémoire des événements surprenants.",
   p2_fig2: "Part des expériences publiées qui concluent « la surprise aide », par famille de tâches", p2_fig2_sous: "Chaque ligne compare les études qui partagent leurs données et les autres.",
@@ -568,6 +668,28 @@ const X = FR ? {
   humains: ["Actions de films : notes de surprise de spectateurs", "Objets dans des scènes : notes données par des personnes", "Récompenses : attentes déclarées par les participants"],
   humains_note: v => `L'accord est plus faible avec les attentes de récompense déclarées par les participants. Il est de ${v} avec la moyenne des récompenses déjà reçues.`,
   p3_fig_commune: "Effet de la surprise par tâche, avec notre mesure commune", p3_fig_commune_sous: "Variation de la mémoire entre un événement tout à fait attendu (0) et un événement tout à fait inattendu (1). Le trait donne l'intervalle à 95 %.",
+  p3_h_forte: "Et quand la surprise est très forte ?",
+  p3_forte: f => `Certaines études concluent qu'un peu de surprise aide la mémoire, mais que trop de surprise lui nuit. Dans ${f.jeux} jeux de données, nous avons comparé les événements très surprenants aux événements peu surprenants. Les premiers sont mieux retenus dans ${f.positifs} jeux.`,
+  p3_forte2: "Une surprise très forte nuit donc dans quelques tâches, pas en général. Cette comparaison est une première exploration, à confirmer. Elle s'appuie sur une version élargie de la mesure, où la tâche est décrite au modèle par un texte.",
+  p3_fig_forte: "Très surprenant ou peu surprenant : lequel est le mieux retenu ?",
+  p3_fig_forte_sous: "Chaque point est un jeu de données. À droite du zéro, les événements très surprenants sont mieux retenus que les événements peu surprenants ; à gauche, moins bien. Analyse exploratoire.",
+  cle_forte: ["nettement mieux retenu", "nettement moins bien retenu", "écart incertain"], forte_axe: ["← très surprenant moins bien retenu", "très surprenant mieux retenu →"], pts: v => `${v} pts`,
+  forte_bulle: (v, p) => [`Écart de réussite au test : ${v} points de pourcentage.`, `${p} participants.`],
+  aria_forte: "Écart de réussite au test de mémoire entre événements très surprenants et peu surprenants, par tâche, un point par jeu de données.",
+  p4_titre: "Aucune explication simple ne rend compte de ces écarts",
+  p4_phrase: m => `Nous avons testé huit caractéristiques des tâches. La meilleure explique ${m} des écarts entre tâches.`,
+  v4_noms: { origine: "D'où vient l'attente : de la tâche, des connaissances générales ou d'une prédiction du participant", objet: "On teste la mémoire de ce qui a surpris, ou d'autre chose",
+             mesure: "Le test est sensible à l'habitude de répondre « déjà vu »", annee: "L'année de publication", recompense: "Une récompense ou une punition est en jeu",
+             devinable: "On peut réussir le test en devinant", choix: "Le participant fait lui-même un choix", rappel: "Le type de test : rappel ou reconnaissance" },
+  v4_ensemble: "Sept d'entre elles réunies", v4_axe: ["0 %", "100 % : tous les écarts entre tâches"],
+  v4_note: "Chaque barre donne la part des écarts entre tâches qu'explique la caractéristique. Le total laisse de côté la troisième, connue pour une partie des jeux de données seulement.",
+  p4_a: e => `Une bonne explication ferait fondre les écarts entre tâches. Aucune des caractéristiques testées n'y parvient, et sept d'entre elles réunies n'en expliquent que ${e}.`,
+  p4_b: "Trois autres pistes ne tiennent pas non plus : la façon de mesurer la surprise, la quantité de surprise et les réponses devinées.",
+  p4_c: "Ce qui reste : l'effet de la surprise est attaché à la tâche. Des équipes différentes ne se contredisent pas quand elles font la même tâche, et la surprise aide un peu, régulièrement, quand une récompense ou une punition est en jeu.",
+  p4_fig: "Trois autres pistes écartées",
+  trois: (m, f, d) => [["La façon de mesurer la surprise", `Avec notre mesure commune, l'effet garde le même sens qu'avec la mesure de chaque étude dans ${m.meme_signe} types de tâches sur ${m.types}.`],
+                       ["La quantité de surprise", `Les événements très surprenants sont mieux retenus que les peu surprenants dans ${f.positifs} jeux de données sur ${f.jeux}. Trop de surprise ne nuit pas en général.`],
+                       ["Les réponses devinées", `Dans les ${d.jeux} jeux de données où nous avons pu le vérifier, les participants croient plus souvent reconnaître ce qui était attendu. Ce biais existe, mais il n'explique pas les écarts entre tâches.`]],
   p3_fig_sources: "Travaux sur lesquels cette mesure s'appuie",
   themes: ["Surprise calculée par un modèle de langage dans des récits", "Surprise d'un modèle et attentes des lecteurs", "Notes d'un modèle à la place de notes humaines", "Modèles de langage face à des tâches de psychologie"],
   prepub: "prépublication", et: "et", modeles: "Nous avons utilisé les modèles InternVL3.5-38B (mesure principale) et Qwen3-VL-32B (contrôle), tous deux ouverts et disponibles sur Hugging Face.",
@@ -644,28 +766,54 @@ const X = FR ? {
               test: "Most often, freely recalling or recognising the items presented." },
   },
   voir: "Show details", masquer: "Hide details",
-  p1_titre: "Studies that share their data conclude less often that surprise helps",
-  p1_a: "Re-running a study's analyses requires its raw data, which only some teams put online. These studies occupy the two central rings of the map and are the ones we reanalysed.",
-  p1_b: "In these studies, 3 experiments in 10 conclude that surprise helps. In the others, the figure is a little over 5 in 10.",
-  p1_c: "Our reanalyses cover the studies that share their data. Their results do not necessarily apply to the other studies, whose published conclusions differ.",
-  p1_fig: "Share of experiments concluding “surprise helps”", p1_fig_sous: "Among experiments that test this effect.",
-  g_ouvertes: "Studies that share their data", g_fermees: "Studies that do not share their data", g_centre: "the two central rings", g_bord: "the two outer rings",
+  p1_titre: "Studies conclude less and less often that surprise helps",
+  p1_phrase: "Each dot is a published experiment. In blue, those whose authors conclude that surprise helps memory.",
+  periodes: ["Before 2015", "2015 to 2019", "2020 to 2022", "2023 to 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
+  v1_detail: (a, t) => `${a} of ${t} experiments`,
+  p1_a: (n, a, b) => `We recorded the authors' conclusion in ${n} published experiments. Before 2015, ${a} conclude that surprise helps memory. Since 2023, only ${b} do.`,
+  p1_b: "The decline is found in the two most studied task families, and it does not come from a change in study size.",
+  p1_h_ouvert: "What about studies that share their data?", p1_h_effets: "From conclusions to numbers",
+  p1_c: (a, b) => `Studies that put their data online conclude less often that surprise helps: ${a} of their experiments, against ${b} in the other studies.`,
+  p1_d: r => `This gap is mostly a matter of date. These studies are recent, and recent studies conclude less often that surprise helps, whether or not they share their data. Once the year is taken into account, along with whether the study announced its analysis plan in advance, the gap shrinks by ${r} and is no longer established.`,
+  p1_g: "Our own analyses, in the following parts, cover the studies that share their data. They do not necessarily hold for older studies.",
+  p1_e: "This decline concerns what the authors conclude. When the article gives a number, the mean effect is clear before 2015 and uncertain afterwards. The drop goes the same way, but it remains to be confirmed.",
+  p1_fig_fam: "The same decline in the two most studied task families",
+  p1_fig_fam_sous: "Share of experiments concluding “surprise helps”, by period. The number of experiments is given under each period.",
+  p1_fig_ouv: "With or without shared data, the share goes down",
+  p1_fig_ouv_sous: "Share of experiments concluding “surprise helps”, by period. No study from before 2015 shares its data.",
+  exp_n: n => `${n} exp.`, aria_courbe: "Share of experiments concluding that surprise helps, by publication period.",
+  g_ouvertes: "Studies that share their data", g_fermees: "Studies that do not share their data",
   g_detail: (a, t) => `${a} of ${t} experiments conclude that surprise helps`,
-  p1_note1: "The gap remains when we compare experiments of the same type.",
-  p1_note2: (a, b) => `Keeping only the articles we read in full, we find ${a} versus ${b}.`,
   v1_cle: ["the authors conclude that surprise helps", "another conclusion (it hurts, no effect or mixed result)"],
-  v1_aria: (a, b) => `Share of experiments concluding that surprise helps: ${a} in studies that share their data, ${b} in the others.`,
-  p2_titre: "The effect of surprise varies from one task to another", p2_phrase: "Each dot is a task whose data we reanalysed, placed according to the effect of surprise on memory.",
+  v1_aria: t => `Share of experiments concluding that surprise helps, by publication period. ${t}.`,
+  p2_titre: "Depending on the task, surprise helps memory or hurts it", p2_phrase: "On average, the effect is close to zero. Each dot is a task whose data we reanalysed, placed according to the effect of surprise on memory.",
+  p2_h_nouvelle: "And for a new study?", p2_h_equipes: "From one team to another", p2_h_recompense: "The case of rewards and punishments",
+  p2_nouvelle: (b, m, a) => `The differences between tasks let us estimate what a new study would find. Out of 100, we expect ${a} where surprise clearly helps memory, ${b} where it clearly hurts and ${m} where it makes almost no difference.`,
+  p2_equipes: n => `${n} tasks were studied by at least two teams. In none of them do two teams find opposite effects.`,
+  p2_parts: (c, j) => `Overall, ${c} of the differences separate different tasks or teams, and only ${j} separate two experiments by the same team on the same task. It remains hard to tell what is due to the task and what is due to the team, because most tasks were studied by a single team.`,
+  p2_recompense: a => `When a reward or a punishment is at stake, surprise helps memory a little, and consistently (${a.j} datasets, ${a.e} teams). Without reward or punishment, the effect goes both ways.`,
+  p2_recompense_reserve: "The difference between the two means remains to be confirmed, however.",
+  p2_fig_cent: "Out of 100 new studies, what we expect",
+  p2_fig_cent_sous: (n, t) => `Estimate drawn from the differences observed across ${n} of the ${t} datasets.`,
+  cent: ["where surprise clearly hurts", "where it makes almost no difference", "where surprise clearly helps"],
+  aria_cent: (b, m, a) => `Out of 100 new studies: ${b} where surprise clearly hurts, ${m} where it makes almost no difference, ${a} where it clearly helps.`,
+  p2_fig_eq: "Teams running the same task do not contradict each other",
+  p2_fig_eq_sous: "Effect of surprise on memory, for the tasks studied by at least two teams. Each row is a team; hover to see its studies.",
+  aria_equipes: "Effect of surprise on memory, team by team, in the tasks studied by at least two teams.", eq_etudes: "Studies: ",
+  p2_fig_rec: "With a reward or a punishment, a positive and consistent effect",
+  p2_fig_rec_sous: "Each dot is a dataset, placed according to the effect of surprise on memory.",
+  rec_noms: ["With reward or punishment", "Without reward or punishment"], rec_detail: (j, e) => `${j} datasets, ${e} teams`,
+  cle_bande: "range where we expect 95% of new studies", cle_moyenne: "mean",
+  aria_rec: "Effect of surprise by dataset, according to whether a reward or a punishment is at stake.",
   v2_nuit: "← surprise hurts", v2_aide: "surprise helps →", v2_zero: "no effect",
   v2_chiffres: ["tasks where surprise helps", "tasks where it hurts", "tasks where the direction of the effect is uncertain"],
   v2_aria: "Effect of surprise on memory in each reanalysed task, along an axis running from “surprise hurts” to “surprise helps”.",
-  b_effet: (mot, v, a, b) => `${mot}: ${v} (95% interval: ${a} to ${b}).`, mot_effet: "Effect", mot_pente: "Slope",
+  b_effet: (mot, v, a, b, niv = 95) => `${mot}: ${v} (${niv}% interval: ${a} to ${b}).`, mot_effet: "Effect", mot_pente: "Slope",
   jeux: n => n > 1 ? `${n} datasets` : "1 dataset", jeux_long: (n, p) => `${n > 1 ? n + " datasets" : "1 dataset"}, ${p} participants.`, p_court: " p.",
   p2_moyenne: (n, e, a, b) => `Across the ${n} datasets we reanalysed, the mean effect of surprise on memory is ${e} (90% interval: ${a} to ${b}).`,
   p2_melange: (a, b, c) => `This mean combines ${a} tasks where surprise improves memory, ${b} where it impairs it and ${c} where the interval of the effect includes zero, so that its direction is uncertain.`,
   p2_c: ["Largest positive effects: ", "Largest negative effects: "],
-  p2_c4: (s, c, l) => `In the published conclusions, the gap between the studies that share their data and the others comes mainly from two task families, schema congruency (${s}) and knowledge and beliefs (${c}). For sentences and language it goes the other way (${l}).`,
-  contre: (o, n) => `${o.aide} of ${o.total} versus ${n.aide} of ${n.total}`, sur: (a, b) => `${a} of ${b}`,
+  sur: (a, b) => `${a} of ${b}`,
   p2_fig1: "Effect of surprise on memory by task, in the data we reanalysed",
   p2_fig1_sous: "Each dot gives the mean effect of a task and the line its 95% interval. The scale is the same for all tasks. Zero corresponds to no effect, positive values to better memory for surprising events.",
   p2_fig2: "Share of published experiments concluding “surprise helps”, by task family", p2_fig2_sous: "Each row compares the studies that share their data with the others.",
@@ -706,6 +854,28 @@ const X = FR ? {
   humains: ["Film actions: viewers' surprise ratings", "Objects in scenes: ratings given by people", "Rewards: expectations stated by participants"],
   humains_note: v => `Agreement is lower with the reward expectations stated by participants. It is ${v} with the mean of the rewards already received.`,
   p3_fig_commune: "Effect of surprise by task, with our common measure", p3_fig_commune_sous: "Change in memory between a fully expected event (0) and a fully unexpected one (1). The line gives the 95% interval.",
+  p3_h_forte: "And when surprise is very strong?",
+  p3_forte: f => `Some studies conclude that a little surprise helps memory, but that too much hurts it. In ${f.jeux} datasets, we compared very surprising events with mildly surprising ones. The former are better remembered in ${f.positifs} datasets.`,
+  p3_forte2: "So very strong surprise hurts in a few tasks, not in general. This comparison is a first exploration, to be confirmed. It relies on an extended version of the measure, in which the task is described to the model as text.",
+  p3_fig_forte: "Very surprising or mildly surprising: which is better remembered?",
+  p3_fig_forte_sous: "Each dot is a dataset. To the right of zero, very surprising events are better remembered than mildly surprising ones; to the left, less well. Exploratory analysis.",
+  cle_forte: ["clearly better remembered", "clearly less well remembered", "uncertain difference"], forte_axe: ["← very surprising less well remembered", "very surprising better remembered →"], pts: v => `${v} pts`,
+  forte_bulle: (v, p) => [`Difference in test success: ${v} percentage points.`, `${p} participants.`],
+  aria_forte: "Difference in memory-test success between very surprising and mildly surprising events, by task, one dot per dataset.",
+  p4_titre: "No simple explanation accounts for these differences",
+  p4_phrase: m => `We tested eight characteristics of the tasks. The best one explains ${m} of the differences between tasks.`,
+  v4_noms: { origine: "Where the expectation comes from: the task, general knowledge or the participant's own prediction", objet: "Memory is tested for what was surprising, or for something else",
+             mesure: "The test is sensitive to the habit of answering “seen before”", annee: "Year of publication", recompense: "A reward or a punishment is at stake",
+             devinable: "The test can be passed by guessing", choix: "The participant makes a choice", rappel: "Type of test: recall or recognition" },
+  v4_ensemble: "Seven of them together", v4_axe: ["0%", "100%: all the differences between tasks"],
+  v4_note: "Each bar gives the share of the differences between tasks that the characteristic explains. The total leaves out the third one, known for only part of the datasets.",
+  p4_a: e => `A good explanation would make the differences between tasks melt away. None of the characteristics tested does, and seven of them together explain only ${e}.`,
+  p4_b: "Three other leads do not hold either: how surprise is measured, how much surprise there is, and guessed answers.",
+  p4_c: "What remains: the effect of surprise is tied to the task. Different teams do not contradict each other when they run the same task, and surprise helps a little, consistently, when a reward or a punishment is at stake.",
+  p4_fig: "Three other leads ruled out",
+  trois: (m, f, d) => [["How surprise is measured", `With our common measure, the effect keeps the same direction as with each study's own measure in ${m.meme_signe} of ${m.types} task types.`],
+                       ["How much surprise there is", `Very surprising events are better remembered than mildly surprising ones in ${f.positifs} of ${f.jeux} datasets. Too much surprise does not hurt in general.`],
+                       ["Guessed answers", `In the ${d.jeux} datasets where we could check, participants more often wrongly recognise what was expected. This bias exists, but it does not explain the differences between tasks.`]],
   p3_fig_sources: "Work this measure builds on",
   themes: ["Surprise computed by a language model in narratives", "Model surprisal and readers' expectations", "Model ratings in place of human ratings", "Language models on psychology tasks"],
   prepub: "preprint", et: "and", modeles: "We used the models InternVL3.5-38B (main measure) and Qwen3-VL-32B (check), both open and available on Hugging Face.",
@@ -1013,30 +1183,59 @@ const pasRond = e => { const p = Math.pow(10, Math.floor(Math.log10(e))), m = e 
 const cle = (cible, items) => { const c = h("div", null, "cle", cible); items.forEach(([dessin, texte]) => { const sp = h("span", null, null, c), sv = el("svg", { width: 26, height: 12, viewBox: "0 0 26 12", "aria-hidden": "true" }); dessin(sv); sp.appendChild(sv); sp.appendChild(document.createTextNode(texte)); }); return c; };
 const chiffres = (cible, items) => { const c = h("div", null, "chiffres", cible); items.forEach(([v, t, coul]) => { const d = h("div", null, null, c), b = h("b", null, null, d); if (coul) h("i", null, null, b).style.background = coul; b.appendChild(document.createTextNode(v)); d.appendChild(document.createTextNode(t)); }); };
 
-// ---------- visuel 1 : toutes les expériences, en deux groupes ; en bleu celles qui concluent que la surprise aide ----------
+// périodes de publication : part des expériences qui concluent que la surprise aide, calculée sur les points de la carte
+const PERIODES = [[0, 2014], [2015, 2019], [2020, 2022], [2023, 9999]], TESTE = s => s !== "non testé" && s !== "en doute" && s !== "non éligible";
+const parPeriode = garde => PERIODES.map(([a, b]) => { const o = { aide: 0, total: 0 };
+  D.etudes.forEach(e => { const an = +e.annee; if (!(an >= a && an <= b)) return; e.experiences.forEach(x => { if (!TESTE(x.sens) || (garde && !garde(e, x))) return; o.total++; if (x.sens === "aide") o.aide++; }); }); return o; });
+const PT = parPeriode(), pour = o => 100 * o.aide / o.total;
+// étude et jeu de données d'un code ; références des études d'une liste de codes
+const etudeDe = {}, jeuDe = {}; D.etudes.forEach(e => (e.jeux || []).forEach(j => { etudeDe[j.code] = e; jeuDe[j.code] = j; }));
+const refsCodes = codes => [...new Set(codes.map(c => etudeDe[c]).filter(Boolean))].sort((u, v) => u.annee - v.annee || u.auteur.localeCompare(v.auteur, LANG)).map(nomEtude);
+const traitCle = coul => sv => { el("line", { x1: 2, x2: 24, y1: 6, y2: 6, stroke: coul, "stroke-width": 2, "stroke-linecap": "round" }, sv); el("circle", { cx: 13, cy: 6, r: 4.5, fill: coul }, sv); };
+const pointCle = coul => sv => el("circle", { cx: 13, cy: 6, r: 5, fill: coul }, sv);
+const HALO = "paint-order: stroke; stroke: var(--fond); stroke-width: 4px; stroke-linejoin: round; font-variant-numeric: tabular-nums";
+const tient = (t, nom, place) => { let n = nom; t.textContent = n; while (t.getComputedTextLength() > place && n.length > 6) { n = n.slice(0, -2).trimEnd() + "…"; t.textContent = n; } };
+// graduations d'un axe horizontal d'effets, avec le zéro plus marqué
+const graduations = (sv, Xp, min, max, y0, y1, n, dec) => { const pas = pasRond((max - min) / n);
+  for (let t = Math.ceil(min / pas) * pas; t <= max + 1e-9; t += pas) { const v = Math.abs(t) < 1e-9 ? 0 : t;
+    el("line", { x1: Xp(v), x2: Xp(v), y1: y0, y2: y1, stroke: v === 0 ? "var(--encre-3)" : "var(--filet)", "stroke-width": 1 }, sv);
+    el("text", { x: Xp(v), y: y1 + 16, "text-anchor": "middle", "font-size": 12, fill: "var(--encre-3)" }, sv).textContent = v === 0 ? "0" : signe(v, dec !== undefined ? dec : pas < 0.1 ? 2 : 1); } };
+
+// ---------- visuel 1 : toutes les expériences, par période de publication ; en bleu celles qui concluent que la surprise aide ----------
 (() => {
-  const c = document.getElementById("vis1"), G = [[X.g_ouvertes, N1.ouvertes], [X.g_fermees, N1.non_ouvertes]];
+  const c = document.getElementById("vis1"), G = PT.map((o, k) => [X.periodes[k], o]);
   redessine(() => {
     c.textContent = "";
-    const Wd = Math.max(280, c.clientWidth), large = Wd >= 620, tete = (sv, x, y, nom, o) => {
-      el("text", { x, y: y + 40, "font-size": 46, "font-weight": 650, fill: "var(--encre)", style: "font-stretch: 88%" }, sv).textContent = pc(100 * o.aide / o.total);
+    const Wd = Math.max(280, c.clientWidth), hT = 100, tete = (sv, x, y, nom, o) => {
+      el("text", { x, y: y + 40, "font-size": 46, "font-weight": 650, fill: "var(--encre)", style: "font-stretch: 88%" }, sv).textContent = pc(pour(o));
       el("text", { x, y: y + 64, "font-size": 14.5, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = nom;
-      el("text", { x, y: y + 83, "font-size": 13, fill: "var(--encre-3)" }, sv).textContent = X.g_detail(fr(o.aide), fr(o.total)); };
-    const aria = X.v1_aria(pc(po), pc(pn));
-    if (large) {
-      const rangs = 9, cols = G.map(g => Math.ceil(g[1].total / rangs)), trou = 5, pas = Math.min(19, Wd / (cols[0] + cols[1] + trou)), r = pas * 0.37, hT = 100, H = hT + rangs * pas + 4;
+      el("text", { x, y: y + 83, "font-size": 13, fill: "var(--encre-3)" }, sv).textContent = X.v1_detail(fr(o.aide), fr(o.total)); };
+    const aria = X.v1_aria(G.map(([nom, o]) => `${nom}${dp}${pc(pour(o))}`).join(" ; ")), teinte = (i, o) => i < o.aide ? "var(--aide)" : "var(--poussiere)";
+    const minL = 150, trou = 24; let plan = null;       // les quatre périodes côte à côte si elles tiennent, sinon deux par deux, sinon l'une sous l'autre
+    for (const rangs of [9, 11, 13]) {
+      const cols = G.map(g => Math.ceil(g[1].total / rangs)), larg = q => cols.reduce((t, n) => t + Math.max(n * q, minL), 0) + trou * (G.length - 1);
+      let pas = 19; while (pas > 11 && larg(pas) > Wd) pas -= 0.5;
+      if (larg(pas) <= Wd) { plan = { rangs, cols, pas, reste: Wd - larg(pas) }; break; }
+    }
+    if (plan) {
+      const { rangs, cols, pas } = plan, r = pas * 0.37, H = hT + rangs * pas + 4, plus = Math.min(40, plan.reste / (G.length - 1));
       const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": aria }, c); let x = 0;
       G.forEach(([nom, o], k) => { tete(sv, x, 0, nom, o);
-        for (let i = 0; i < o.total; i++) el("circle", { cx: x + r + Math.floor(i / rangs) * pas, cy: hT + r + (i % rangs) * pas, r, fill: i < o.aide ? "var(--aide)" : "var(--poussiere)" }, sv);
-        x += Math.max((cols[k] + trou) * pas, 340); });
+        for (let i = 0; i < o.total; i++) el("circle", { cx: x + r + Math.floor(i / rangs) * pas, cy: hT + r + (i % rangs) * pas, r, fill: teinte(i, o) }, sv);
+        x += Math.max(cols[k] * pas, minL) + trou + plus; });
+    } else if (Wd >= 300) {
+      const rangs = 9, demi = (Wd - trou) / 2, pas = Math.min(19, demi / Math.max(...G.map(g => Math.ceil(g[1].total / rangs)))), r = pas * 0.37, hC = hT + rangs * pas + 26, H = 2 * hC - 22;
+      const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": aria }, c);
+      G.forEach(([nom, o], k) => { const x = (k % 2) * (demi + trou), y = Math.floor(k / 2) * hC; tete(sv, x, y, nom, o);
+        for (let i = 0; i < o.total; i++) el("circle", { cx: x + r + Math.floor(i / rangs) * pas, cy: y + hT + r + (i % rangs) * pas, r, fill: teinte(i, o) }, sv); });
     } else {
-      const pas = 12.5, cols = Math.floor(Wd / pas), r = pas * 0.37, hT = 100, hauteurs = G.map(g => hT + Math.ceil(g[1].total / cols) * pas + 26), H = hauteurs[0] + hauteurs[1];
+      const pas = 12.5, cols = Math.floor(Wd / pas), r = pas * 0.37, hauteurs = G.map(g => hT + Math.ceil(g[1].total / cols) * pas + 26), H = hauteurs.reduce((t, v) => t + v, 0);
       const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": aria }, c); let y = 0;
       G.forEach(([nom, o], k) => { tete(sv, 0, y, nom, o);
-        for (let i = 0; i < o.total; i++) el("circle", { cx: r + (i % cols) * pas, cy: y + hT + r + Math.floor(i / cols) * pas, r, fill: i < o.aide ? "var(--aide)" : "var(--poussiere)" }, sv);
+        for (let i = 0; i < o.total; i++) el("circle", { cx: r + (i % cols) * pas, cy: y + hT + r + Math.floor(i / cols) * pas, r, fill: teinte(i, o) }, sv);
         y += hauteurs[k]; });
     }
-    cle(c, [[sv => el("circle", { cx: 13, cy: 6, r: 5, fill: "var(--aide)" }, sv), X.v1_cle[0]], [sv => el("circle", { cx: 13, cy: 6, r: 5, fill: "var(--poussiere)" }, sv), X.v1_cle[1]]]).style.margin = "14px 0 0";
+    cle(c, [[pointCle("var(--aide)"), X.v1_cle[0]], [pointCle("var(--poussiere)"), X.v1_cle[1]]]).style.margin = "14px 0 0";
   });
 })();
 
@@ -1107,24 +1306,47 @@ const chiffres = (cible, items) => { const c = h("div", null, "chiffres", cible)
 })();
 document.querySelectorAll("details.plus").forEach(d => d.addEventListener("toggle", () => dispatchEvent(new Event("resize"))));
 
-// ---------- détail 1 : deux barres ----------
-(() => {
-  const c = document.getElementById("fig-parts");
-  [[X.g_ouvertes, N1.ouvertes, po, X.g_centre], [X.g_fermees, N1.non_ouvertes, pn, X.g_bord]].forEach(([nom, o, v, ou]) => {
-    const b = h("div", null, "barre", c); h("div", `${nom} (${ou})`, "nom", b);
-    const piste = h("div", null, "piste", b); h("div", null, "plein", piste).style.width = v + "%";
-    const r = h("div", null, "rangee-val", b); h("span", pc(v), "val", r); h("span", X.g_detail(fr(o.aide), fr(o.total)), "detail", r);
+// courbe par période : part des expériences qui concluent que la surprise aide ; chaque série en points pleins ou creux
+function courbes(cible, series, o = {}) {
+  redessine(() => {
+    cible.textContent = "";
+    if (o.cle) cle(cible, [[pointCle("var(--encre)"), X.cle_familles[0]], [sv => el("circle", { cx: 13, cy: 6, r: 4.2, fill: "var(--fond)", stroke: "var(--encre)", "stroke-width": 1.8 }, sv), X.cle_familles[1]]]);
+    const Wd = Math.max(250, Math.min(cible.clientWidth, o.max || 620)), m = { g: 44, d: 14, h: 26, b: o.n ? 56 : 38 }, H = 230 + m.b, pasX = (Wd - m.g - m.d - 72) / 3, noms = pasX < 86 ? X.periodes_court : X.periodes;
+    const Xp = k => m.g + 36 + k * pasX, Y = v => H - m.b - v / 100 * (H - m.h - m.b);
+    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.aria_courbe }, cible);
+    [0, 25, 50, 75, 100].forEach(v => { el("line", { x1: m.g, x2: Wd - m.d, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--encre-3)" : "var(--filet)", "stroke-width": 1 }, sv);
+      el("text", { x: m.g - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "var(--encre-3)" }, sv).textContent = pc(v); });
+    noms.forEach((t, k) => { el("text", { x: Xp(k), y: H - m.b + 20, "text-anchor": "middle", "font-size": 12.5, fill: "var(--encre-2)" }, sv).textContent = t;
+      if (o.n && series[0].pts[k].total) el("text", { x: Xp(k), y: H - m.b + 37, "text-anchor": "middle", "font-size": 11.5, fill: "var(--encre-3)" }, sv).textContent = X.exp_n(fr(series[0].pts[k].total)); });
+    const V = series.map(u => u.pts.map(q => q.total ? pour(q) : null));
+    series.forEach((u, i) => { const Q = u.pts.map((q, k) => q.total ? [Xp(k), Y(V[i][k])] : null).filter(Boolean);
+      el("path", { d: Q.map(([x, y], j) => (j ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(""), fill: "none", stroke: u.creux ? "var(--encre-3)" : "var(--encre)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, sv); });
+    series.forEach((u, i) => u.pts.forEach((q, k) => { if (!q.total) return;
+      // la valeur s'écrit au-dessus du point de la série la plus haute à cette période, au-dessous pour l'autre
+      const x = Xp(k), y = Y(V[i][k]), dessus = V.every((w, j) => j === i || w[k] === null || w[k] < V[i][k] || (w[k] === V[i][k] && j > i)), g = el("g", {}, sv);
+      el("circle", { cx: x, cy: y, r: 6, fill: u.creux ? "var(--fond)" : "var(--encre)", stroke: u.creux ? "var(--encre)" : "var(--fond)", "stroke-width": 2 }, g);
+      el("text", { x, y: dessus ? y - 13 : y + 24, "text-anchor": "middle", "font-size": 13.5, "font-weight": 650, fill: "var(--encre)", style: HALO }, g).textContent = pc(V[i][k]);
+      el("circle", { cx: x, cy: y, r: 16, fill: "transparent" }, g);
+      g.addEventListener("pointermove", ev => bulle(ev, `${u.nom} · ${X.periodes[k]}`, [X.g_detail(fr(q.aide), fr(q.total)) + "."])); g.addEventListener("pointerleave", sansBulle); }));
   });
-  const E = N1.texte_entier_seul;
-  h("p", X.p1_note1, "sous-fig", c); h("p", X.p1_note2(part(E.ouvertes), part(E.non_ouvertes)), "sous-fig", c);
+}
+
+// ---------- détail 1 : le recul dans le temps, par famille de tâches puis selon le partage des données ----------
+document.getElementById("p1-a").textContent = X.p1_a(fr(N1.avec_sens), pc(pour(PT[0])), pc(pour(PT[3])));
+document.getElementById("p1-c").textContent = X.p1_c(pc(po), pc(pn));
+document.getElementById("p1-d").textContent = X.p1_d(pc(100 * S.ouvert.reduction));
+(() => {
+  const c = document.getElementById("fig-fam-temps");
+  ["schema", "croyances"].forEach(f => { const d = h("div", null, null, c), nom = tr(D.par_famille[f].nom); h("p", nom, "petit-titre", d);
+    courbes(h("div", null, null, d), [{ nom, pts: parPeriode((e, x) => x.fam === f) }], { n: true, max: 460 }); });
+  courbes(document.getElementById("fig-ouv-temps"), [{ nom: X.g_fermees, creux: true, pts: parPeriode(e => !e.ouvert) }, { nom: X.g_ouvertes, pts: parPeriode(e => e.ouvert) }], { cle: true });
 })();
 
 // graphique en lignes : un point et son intervalle par tâche
 function foret(cible, lignes, o) {
   redessine(() => {
     cible.textContent = "";
-    const trait = coul => sv => { el("line", { x1: 2, x2: 24, y1: 6, y2: 6, stroke: coul, "stroke-width": 2, "stroke-linecap": "round" }, sv); el("circle", { cx: 13, cy: 6, r: 4.5, fill: coul }, sv); };
-    cle(cible, [[trait("var(--aide)"), X.cle_foret[0]], [trait("var(--nuit)"), X.cle_foret[1]], [trait("var(--creux)"), X.cle_foret[2]]]);
+    cle(cible, [[traitCle("var(--aide)"), X.cle_foret[0]], [traitCle("var(--nuit)"), X.cle_foret[1]], [traitCle("var(--creux)"), X.cle_foret[2]]]);
     const Wd = Math.max(300, cible.clientWidth), etroit = Wd < 640, gauche = etroit ? Math.min(170, Wd * 0.45) : Math.min(330, Wd * 0.4), droite = etroit ? 4 : 206, hL = 26, haut = 8, bas = 34;
     const x0 = gauche + 14, x1 = Wd - droite - 14, avecRefs = lignes.some(l => l.refs && l.refs.length);
     const sv = el("svg", { width: Wd, height: 10, role: avecRefs ? "group" : "img", "aria-label": o.aria }, cible);
@@ -1181,7 +1403,6 @@ foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ({ ...ligneT
   document.getElementById("p2-melange").textContent = X.p2_melange(nb("aide"), nb("nuit"), nb("aucun"));
   h("li", X.p2_c[0] + dit(T.filter(t => t.verdict === "aide" && t.jeux >= 2).slice(0, 4)), null, ul);
   h("li", X.p2_c[1] + dit([...T].reverse().filter(t => t.verdict === "nuit" && t.jeux >= 2).slice(0, 4)), null, ul);
-  h("li", X.p2_c4(X.contre(F.schema.ouvertes, F.schema.non_ouvertes), X.contre(F.croyances.ouvertes, F.croyances.non_ouvertes), X.contre(F.langage.ouvertes, F.langage.non_ouvertes)), null, ul);
 })();
 (() => {
   const cible = document.getElementById("fig-familles");
@@ -1195,13 +1416,87 @@ foret(document.getElementById("fig-taches"), D.taches_mega.map(t => ({ ...ligneT
     L.forEach((f, i) => {
       const y = haut + i * hL + hL / 2, g = el("g", { class: "ligne-survol" }, sv), vo = f.ouvertes.total ? 100 * f.ouvertes.aide / f.ouvertes.total : null, vn = f.non_ouvertes.total ? 100 * f.non_ouvertes.aide / f.non_ouvertes.total : null;
       el("rect", { class: "fond-ligne", x: 0, y: y - hL / 2, width: Wd, height: hL, fill: "transparent" }, g);
-      el("text", { x: gauche, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, g).textContent = tr(f.nom);
+      tient(el("text", { x: gauche, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, g), tr(f.nom), gauche - 2);
       if (vo !== null && vn !== null) el("line", { x1: Xp(vo), x2: Xp(vn), y1: y, y2: y, stroke: "var(--encre-3)", "stroke-width": 2 }, g);
       if (vn !== null) el("circle", { cx: Xp(vn), cy: y, r: 5.2, fill: "var(--fond)", stroke: "var(--encre)", "stroke-width": 1.8 }, g);
       if (vo !== null) el("circle", { cx: Xp(vo), cy: y, r: 6, fill: "var(--encre)", stroke: "var(--fond)", "stroke-width": 2 }, g);
       if (!etroit) el("text", { x: Wd - droite + 2, y: y + 4.5, "font-size": 12.5, fill: "var(--encre-2)", style: "font-variant-numeric: tabular-nums" }, g).textContent = `${X.sur(f.ouvertes.aide, f.ouvertes.total)} · ${X.sur(f.non_ouvertes.aide, f.non_ouvertes.total)}`;
       g.addEventListener("pointermove", ev => bulle(ev, tr(f.nom), X.b_fam(part(f.ouvertes), part(f.non_ouvertes))));
       g.addEventListener("pointerleave", sansBulle);
+    });
+  });
+})();
+
+// ---------- détail 2, suite : ce que trouverait une nouvelle étude, les équipes entre elles, récompense ou punition ----------
+(() => {
+  const c = document.getElementById("fig-cent"), E = S.etendue, nb = Math.round(100 * E.part_bas), na = Math.round(100 * E.part_haut), nm = 100 - nb - na;
+  document.getElementById("p2-nouvelle").textContent = X.p2_nouvelle(nb, nm, na);
+  document.getElementById("p2-fig-cent-sous").textContent = X.p2_fig_cent_sous(E.jeux, D.jeux_total);
+  redessine(() => {
+    c.textContent = "";
+    const Wd = Math.max(260, Math.min(c.clientWidth, 720)), rangs = 4, pas = Wd / 25, r = pas * 0.36, H = rangs * pas;
+    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.aria_cent(nb, nm, na) }, c);
+    for (let i = 0; i < 100; i++) el("circle", { cx: pas / 2 + Math.floor(i / rangs) * pas, cy: pas / 2 + (i % rangs) * pas, r, fill: i < nb ? "var(--nuit)" : i < nb + nm ? "var(--poussiere)" : "var(--aide)" }, sv);
+    chiffres(c, [[String(nb), X.cent[0], "var(--nuit)"], [String(nm), X.cent[1], "var(--poussiere)"], [String(na), X.cent[2], "var(--aide)"]]);
+  });
+})();
+(() => {
+  const cible = document.getElementById("fig-equipes"), G = S.equipes, verdict = l => l.bas > 0 ? "aide" : l.haut < 0 ? "nuit" : "aucun";
+  document.getElementById("p2-equipes").textContent = X.p2_equipes(G.length);
+  document.getElementById("p2-parts").textContent = X.p2_parts(pc(100 * S.parts.couple), pc(100 * S.parts.jeu));
+  redessine(() => {
+    cible.textContent = "";
+    cle(cible, [[traitCle("var(--aide)"), X.cle_foret[0]], [traitCle("var(--nuit)"), X.cle_foret[1]], [traitCle("var(--creux)"), X.cle_foret[2]]]);
+    const Wd = Math.max(300, cible.clientWidth), etroit = Wd < 640, gauche = etroit ? Math.min(170, Wd * 0.45) : Math.min(330, Wd * 0.4), droite = etroit ? 4 : 206, hS = 21, pad = 9, haut = 8, bas = 34, x0 = gauche + 14, x1 = Wd - droite - 14;
+    let y = haut; const blocs = G.map(t => { const b = { t, y, h: t.lignes.length * hS + 2 * pad }; y += b.h; return b; }), H = y + bas;
+    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.aria_equipes }, cible);
+    const L = G.flatMap(t => t.lignes), min = Math.min(0, ...L.map(l => l.bas)), max = Math.max(0, ...L.map(l => l.haut)), mg = (max - min) * 0.03, Xp = v => x0 + (v - (min - mg)) / (max - min + 2 * mg) * (x1 - x0);
+    graduations(sv, Xp, min, max, haut, H - bas + 4, etroit ? 3 : 6);
+    blocs.forEach((b, i) => {
+      if (i) el("line", { x1: 0, x2: Wd, y1: b.y, y2: b.y, stroke: "var(--filet)", "stroke-width": 1 }, sv);
+      tient(el("text", { x: gauche, y: b.y + b.h / 2 + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, sv), tr(b.t.nom), gauche - 2);
+      b.t.lignes.forEach((l, k) => {
+        const yy = b.y + pad + k * hS + hS / 2, coul = TEINTE[verdict(l)], g = el("g", { class: "ligne-survol" }, sv);
+        el("rect", { class: "fond-ligne", x: gauche + 8, y: yy - hS / 2, width: Wd - gauche - 8, height: hS, fill: "transparent" }, g);
+        el("line", { x1: Xp(l.bas), x2: Xp(l.haut), y1: yy, y2: yy, stroke: coul, "stroke-width": 2, "stroke-linecap": "round" }, g);
+        el("circle", { cx: Xp(l.effet), cy: yy, r: 5.5, fill: coul, stroke: "var(--fond)", "stroke-width": 2 }, g);
+        if (!etroit) { const t = el("text", { x: Wd - droite + 2, y: yy + 4.5, "font-size": 12.5, fill: "var(--encre-2)", style: "font-variant-numeric: tabular-nums" }, g); t.textContent = signe(l.effet); el("tspan", { fill: "var(--encre-3)", dx: 8 }, t).textContent = `${X.jeux(l.jeux)} · ${fr(l.participants)}${X.p_court}`; }
+        g.addEventListener("pointermove", ev => bulle(ev, tr(b.t.nom), [X.eq_etudes + refsCodes(l.codes).join(", ") + ".", X.b_effet(X.mot_effet, signe(l.effet), signe(l.bas), signe(l.haut)), X.jeux_long(l.jeux, fr(l.participants))]));
+        g.addEventListener("pointerleave", sansBulle);
+      });
+    });
+  });
+})();
+(() => {
+  const cible = document.getElementById("fig-recompense"), R = S.recompense, lots = [[X.rec_noms[0], R.avec, S.jeux.filter(j => j.r)], [X.rec_noms[1], R.sans, S.jeux.filter(j => !j.r)]];
+  document.getElementById("p2-recompense").textContent = X.p2_recompense({ j: R.avec.jeux, e: R.avec.equipes });
+  redessine(() => {
+    cible.textContent = "";
+    cle(cible, [[pointCle("var(--aide)"), X.cle_foret[0]], [pointCle("var(--nuit)"), X.cle_foret[1]], [pointCle("var(--creux)"), X.cle_foret[2]],
+                [sv => el("rect", { x: 1, y: 1, width: 24, height: 10, rx: 2, fill: "var(--a4)" }, sv), X.cle_bande], [sv => el("line", { x1: 13, x2: 13, y1: 0, y2: 12, stroke: "var(--encre)", "stroke-width": 2 }, sv), X.cle_moyenne]]);
+    const Wd = Math.max(300, cible.clientWidth), large = Wd >= 620, r = large ? 5.5 : 4.3, d = 2 * r + 2, mg = 8;
+    const lo = Math.min(R.sans.pred_bas, ...S.jeux.map(j => j.beta)), hi = Math.max(R.sans.pred_haut, ...S.jeux.map(j => j.beta)), Xp = v => mg + r + (v - lo) / (hi - lo) * (Wd - 2 * mg - 2 * r);
+    const E = lots.map(([nom, o, J]) => { const poses = [];       // essaim : chaque point prend la place libre la plus proche de l'axe de son groupe
+      [...J].sort((u, v) => u.beta - v.beta).forEach(j => { const x = Xp(j.beta); let dy = 0;
+        for (let k = 0; k < 60; k++) { dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * d * 0.88; if (!poses.some(q => Math.hypot(q.x - x, q.dy - dy) < d)) break; }
+        poses.push({ x, dy, j }); });
+      return { nom, o, poses, demi: Math.max(...poses.map(q => Math.abs(q.dy))) + r + 9 }; });
+    const hT = 44; let y = 2; E.forEach(e => { e.y0 = y; e.yc = y + hT + e.demi; y = e.yc + e.demi + 24; });
+    const yAxe = y - 16, H = yAxe + 42, sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.aria_rec }, cible);
+    E.forEach(e => el("rect", { x: Xp(e.o.pred_bas), y: e.yc - e.demi, width: Xp(e.o.pred_haut) - Xp(e.o.pred_bas), height: 2 * e.demi, rx: 5, fill: "var(--a3)" }, sv));
+    const pas = pasRond((hi - lo) / (large ? 6 : 3));
+    for (let t = Math.ceil(lo / pas) * pas; t <= hi + 1e-9; t += pas) { const v = Math.abs(t) < 1e-9 ? 0 : t;
+      E.forEach(e => el("line", { x1: Xp(v), x2: Xp(v), y1: e.yc - e.demi, y2: e.yc + e.demi, stroke: v === 0 ? "var(--encre-3)" : "var(--filet)", "stroke-width": 1 }, sv));
+      el("text", { x: Xp(v), y: yAxe + 14, "text-anchor": "middle", "font-size": 12, fill: "var(--encre-3)" }, sv).textContent = v === 0 ? "0" : signe(v, 1); }
+    el("text", { x: 0, y: H - 4, "font-size": 12.5, "font-weight": 600, fill: "var(--encre-2)" }, sv).textContent = X.v2_nuit;
+    el("text", { x: Wd, y: H - 4, "text-anchor": "end", "font-size": 12.5, "font-weight": 600, fill: "var(--encre-2)" }, sv).textContent = X.v2_aide;
+    E.forEach(e => {
+      el("text", { x: 0, y: e.y0 + 16, "font-size": 15, "font-weight": 600, fill: "var(--encre)" }, sv).textContent = e.nom;
+      el("text", { x: 0, y: e.y0 + 34, "font-size": 13, fill: "var(--encre-3)" }, sv).textContent = X.rec_detail(e.o.jeux, e.o.equipes);
+      el("line", { x1: Xp(e.o.moyenne), x2: Xp(e.o.moyenne), y1: e.yc - e.demi, y2: e.yc + e.demi, stroke: "var(--encre)", "stroke-width": 2 }, sv);
+      e.poses.forEach(({ x, dy, j }) => { const J = jeuDe[j.code] || {}, g = el("g", {}, sv);
+        el("circle", { cx: x, cy: e.yc + dy, r, fill: TEINTE[J.verdict] || "var(--creux)", stroke: "var(--fond)", "stroke-width": 1.4 }, g); el("circle", { cx: x, cy: e.yc + dy, r: r + 3, fill: "transparent" }, g);
+        g.addEventListener("pointermove", ev => bulle(ev, tr(J.paradigme || ""), [refsCodes([j.code]).join(", ") + ".", X.b_effet(X.mot_effet, signe(J.beta), signe(J.bas), signe(J.haut), 90)])); g.addEventListener("pointerleave", sansBulle); });
     });
   });
 })();
@@ -1241,6 +1536,34 @@ document.getElementById("p3-resultat").textContent = X.p3_resultat;
 })();
 const codesCM = new Set(CM.jeux.map(j => j.code));
 foret(document.getElementById("fig-commune"), CM.taches.map(t => ({ ...ligneTache(t, t.pente), refs: refsTache(t.nom, codesCM) })), { aria: X.aria_foret2, mot: X.mot_pente });
+// très surprenant contre peu surprenant, sur l'échelle commune : un point par jeu de données, une ligne par tâche
+document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.getElementById("p3-forte2").textContent = X.p3_forte2;
+(() => {
+  const cible = document.getElementById("fig-forte"), T = S.forte.types;
+  redessine(() => {
+    cible.textContent = "";
+    cle(cible, [[pointCle("var(--aide)"), X.cle_forte[0]], [pointCle("var(--nuit)"), X.cle_forte[1]], [pointCle("var(--creux)"), X.cle_forte[2]]]);
+    const Wd = Math.max(300, cible.clientWidth), etroit = Wd < 640, gauche = etroit ? Math.min(170, Wd * 0.45) : Math.min(330, Wd * 0.4), droite = etroit ? 4 : 150, hL = 26, haut = 8, bas = etroit ? 66 : 50, x0 = gauche + 18, x1 = Wd - droite - 18, r = 5;
+    const H = haut + T.length * hL + bas, tous = T.flatMap(t => t.jeux.map(j => 100 * j.ecart)), min = Math.min(0, ...tous), max = Math.max(0, ...tous), Xp = v => x0 + (v - min) / (max - min) * (x1 - x0);
+    const sv = el("svg", { width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.aria_forte }, cible);
+    graduations(sv, Xp, min, max, haut, H - bas + 4, etroit ? 3 : 6, 0);
+    if (etroit) X.forte_axe.forEach((t, k) => el("text", { x: 0, y: H - 22 + k * 17, "font-size": 12, "font-weight": 600, fill: "var(--encre-2)" }, sv).textContent = t);
+    else { el("text", { x: Xp(0) - 12, y: H - 6, "text-anchor": "end", "font-size": 12.5, "font-weight": 600, fill: "var(--encre-2)" }, sv).textContent = X.forte_axe[0];
+           el("text", { x: Xp(0) + 12, y: H - 6, "font-size": 12.5, "font-weight": 600, fill: "var(--encre-2)" }, sv).textContent = X.forte_axe[1]; }
+    T.forEach((t, i) => {
+      const y = haut + i * hL + hL / 2, g0 = el("g", { class: "ligne-survol" }, sv), poses = [];
+      el("rect", { class: "fond-ligne", x: 0, y: y - hL / 2, width: Wd, height: hL, fill: "transparent" }, g0);
+      tient(el("text", { x: gauche, y: y + 4.5, "text-anchor": "end", "font-size": 13.5, fill: "var(--encre)" }, g0), tr(t.nom), gauche - 2);
+      if (!etroit) { const tx = el("text", { x: Wd - droite + 2, y: y + 4.5, "font-size": 12.5, fill: "var(--encre-2)", style: "font-variant-numeric: tabular-nums" }, g0); tx.textContent = X.pts(signe(100 * t.ecart, 0)); el("tspan", { fill: "var(--encre-3)", dx: 8 }, tx).textContent = X.jeux(t.jeux.length); }
+      t.jeux.forEach(j => { const x = Xp(100 * j.ecart); let dy = 0;
+        for (let k = 0; k < 3; k++) { dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 6; if (!poses.some(q => Math.hypot(q.x - x, q.dy - dy) < 2 * r - 1)) break; }
+        poses.push({ x, dy });
+        const g = el("g", {}, g0), coul = j.z > 1.96 ? "var(--aide)" : j.z < -1.96 ? "var(--nuit)" : "var(--creux)";
+        el("circle", { cx: x, cy: y + dy, r, fill: coul, stroke: "var(--fond)", "stroke-width": 1.5 }, g); el("circle", { cx: x, cy: y + dy, r: r + 3, fill: "transparent" }, g);
+        g.addEventListener("pointermove", ev => bulle(ev, tr(t.nom), [refsCodes([j.code]).join(", ") + ".", ...X.forte_bulle(signe(100 * j.ecart, 0), fr(j.participants))])); g.addEventListener("pointerleave", sansBulle); });
+    });
+  });
+})();
 (() => {
   const ul = document.getElementById("sources");
   [[["Kumar et al. (2023)", "Bayesian surprise predicts human event segmentation in story listening", "Cognitive Science", "10.1111/cogs.13343"],
@@ -1255,6 +1578,19 @@ foret(document.getElementById("fig-commune"), CM.taches.map(t => ({ ...ligneTach
     ["Binz et al. (2025)", "A foundation model to predict and capture human cognition", "Nature", "10.1038/s41586-025-09215-4"]]]
     .forEach((refs, k) => { h("li", X.themes[k], "theme", ul); refs.forEach(([qui, titre, revue, doi]) => { const li = h("li", null, null, ul); li.appendChild(document.createTextNode(qui + ". " + titre + ". ")); h("i", revue, null, li); li.appendChild(document.createTextNode(". ")); const a_ = h("a", "doi:" + doi, null, li); a_.href = "https://doi.org/" + doi; a_.target = "_blank"; a_.rel = "noopener"; }); });
   h("li", X.modeles, null, ul).style.marginTop = "12px";
+})();
+
+// ---------- partie 4 : les explications testées, et trois autres pistes écartées ----------
+(() => {
+  const c = document.getElementById("vis4"), L = S.explications, ul = h("ul", null, "pistes", c);
+  document.getElementById("p4-phrase").textContent = X.p4_phrase(pc(100 * Math.max(...L.map(l => l.part))));
+  document.getElementById("p4-a").textContent = X.p4_a(pc(100 * S.explications_ensemble));
+  const ligne = (nom, v, cls) => { const li = h("li", null, cls, ul); h("span", nom, "nom", li); h("span", null, "plein", h("span", null, "piste", li)).style.width = (100 * v) + "%"; h("span", pc(100 * v), "val", li); };
+  L.forEach(l => ligne(X.v4_noms[l.cle], l.part)); ligne(X.v4_ensemble, S.explications_ensemble, "total");
+  const axe = h("li", null, "axe", ul); h("span", null, "vide", axe); const b = h("span", null, "bornes", axe); X.v4_axe.forEach(t => h("span", t, null, b));
+  h("p", X.v4_note, "sous-fig", c).style.margin = "14px 0 0";
+  const m = S.deux_mesures, f = S.forte, d = S.devinable, trois = document.getElementById("p4-trois");
+  X.trois(m, f, d).forEach(([quoi, pourquoi], i) => { const div = h("div", null, null, trois); h("div", [X.sur(m.meme_signe, m.types), X.sur(f.positifs, f.jeux), X.sur(d.positifs, d.jeux)][i], "valeur", div); h("p", quoi, "quoi", div); h("p", pourquoi, "pourquoi", div); });
 })();
 
 // ---------- liste des études ----------
