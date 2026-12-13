@@ -52,7 +52,7 @@ a { color: inherit; text-underline-offset: 2px; }
 html { overflow-x: clip; }
 .texte { max-width: 800px; margin: 0 auto; padding: 84px 0 50px; }
 .intro .chapeau { font-size: clamp(17px, 1.3vw, 19px); max-width: none; margin: 0 0 16px; }
-.intro .chapeau:last-child { margin-bottom: 26px; }
+.intro .chapeau:last-child { margin-bottom: 0; }
 h1 { font-size: clamp(38px, 5.4vw, 80px); line-height: 1; font-weight: 650; font-stretch: 84%; letter-spacing: -.02em; margin: 0 0 24px; text-wrap: balance; }
 h1 span { white-space: nowrap; }
 .sous-titre { font-size: clamp(12px, 1vw, 14px); font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--encre-3); margin: 0 0 24px; text-wrap: balance; }
@@ -205,6 +205,15 @@ section[id^="partie"] { scroll-margin-top: 54px; }
 .trois p { margin: 6px 0 0; color: var(--encre-2); max-width: 44ch; }
 details { border-top: 1px solid var(--filet); padding: 12px 0; }
 summary { cursor: pointer; font-weight: 600; }
+.fin { padding: 110px 0 120px; text-align: center; }
+#volet-liste { border-top: 0; padding: 0; scroll-margin-top: 80px; }
+#volet-liste > summary { list-style: none; display: inline-flex; align-items: center; gap: 14px; padding: 19px 38px 19px 30px; border-radius: 999px; background: var(--encre); color: var(--fond); font-size: clamp(18px, 1.7vw, 23px); font-weight: 650; font-stretch: 88%; user-select: none; transition: scale .25s cubic-bezier(.16, .7, .2, 1); }
+#volet-liste > summary::-webkit-details-marker { display: none; }
+#volet-liste > summary::before { content: "+"; font-weight: 400; font-size: 30px; line-height: 20px; width: 18px; text-align: center; }
+#volet-liste[open] > summary::before { content: "−"; }
+#volet-liste > summary:hover { scale: 1.035; }
+#volet-liste > summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 4px; }
+#volet-liste .defile { margin-top: 40px; text-align: left; }
 .defile { overflow-x: auto; }
 .liste { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
 .liste th { text-align: left; font-weight: 600; color: var(--encre-3); border-bottom: 1px solid var(--filet); padding: 0 10px 0 0; vertical-align: bottom; }
@@ -308,22 +317,23 @@ summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 600px) { .niveaux { grid-template-columns: 1fr; } .niveaux li + li { border-top: 1px solid var(--filet); } }
 @media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche, #volet { transition: none; } }
 /* scène d'ouverture : les points flottent autour du titre, puis se rangent en carte à mesure qu'on fait défiler */
-.scene { position: relative; height: 250vh; margin: 0 calc(50% - 50vw); background: var(--fond); color: var(--encre);
-  --fond: #07080a; --encre: #f1f3f5; --encre-2: #c3c9cf; --encre-3: #8a9199; --filet: #23282d; --a1: #121619; --a2: #181d21; --a3: #1f252a; --a4: #283036; --aide: #3f8cec; --nuit: #e05f2b; --aucun: #737b83; --creux: #7b828a; --poussiere: #394047; }
+.scene { position: relative; height: 250vh; margin: 0 calc(50% - 50vw); background: var(--fond); color: var(--encre); }
 .scene-fixe { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 #carte.vol { pointer-events: none; }
 #carte.vol .pt { transition: none; will-change: transform; }
 #carte.vol text { opacity: var(--noms, 0); }
 .scene-titre { grid-area: 1 / 1; position: relative; z-index: 2; width: min(880px, 90vw); margin-top: -3vh; text-align: center; will-change: transform, opacity; }
-.scene-titre::before { content: ""; position: absolute; z-index: -1; inset: -16% -10%; background: radial-gradient(closest-side, var(--fond) 52%, transparent); }
+.scene-titre::before { content: ""; position: absolute; z-index: -1; inset: -16% -10%; background: radial-gradient(closest-side, var(--fond) 48%, color-mix(in srgb, var(--fond) 60%, transparent) 70%, color-mix(in srgb, var(--fond) 18%, transparent) 88%, color-mix(in srgb, var(--fond) 0.5%, transparent)); }
 .scene-titre .chapeau { font-size: clamp(15px, 1.25vw, 18px); color: var(--encre-2); max-width: 54ch; margin: 0 auto 22px; }
+.scene-titre .tutelles { justify-content: center; margin: 28px 0 0; }
+.scene-titre .tutelles span { height: 50px; }
 .scene-bas { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; font-size: 13px; letter-spacing: .03em; color: var(--encre-3); }
 .scene-bas::after { content: ""; display: block; width: 9px; height: 9px; margin: 10px auto 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; animation: scene-fleche 2.4s ease-in-out infinite; }
 @keyframes scene-fleche { 50% { translate: 0 6px; opacity: .45; } }
 @keyframes scene-monte { from { opacity: 0; translate: 0 26px; } }
 @keyframes ap-point { from { opacity: 0; scale: .1; } }
 .anime .scene-titre > * { animation: scene-monte 1.3s cubic-bezier(.16, .7, .2, 1) backwards; }
-.anime .scene-titre > :nth-child(2) { animation-delay: .15s; } .anime .scene-titre > :nth-child(3) { animation-delay: .4s; } .anime .scene-titre > :nth-child(4) { animation-delay: .6s; }
+.anime .scene-titre > :nth-child(2) { animation-delay: .15s; } .anime .scene-titre > :nth-child(3) { animation-delay: .4s; } .anime .scene-titre > :nth-child(4) { animation-delay: .6s; } .anime .scene-titre > :nth-child(5) { animation-delay: .85s; }
 .anime .scene-bas { animation: scene-monte 1.3s cubic-bezier(.16, .7, .2, 1) 1.1s backwards; }
 #carte.entre .pt { animation: ap-point 1.2s cubic-bezier(.16, .7, .2, 1) var(--ret, 0ms) backwards; }
 /* barre de lecture, visible après la scène */
@@ -335,9 +345,11 @@ summary { cursor: pointer; font-weight: 600; }
 .barre-liens a { padding: 5px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--encre-3); text-decoration: none; }
 .barre-liens a:hover { color: var(--encre); }
 .barre-liens a.ici { color: var(--fond); background: var(--encre); }
+.barre-liste { margin-left: 4px; padding: 5px 13px; border: 1px solid var(--encre-3); border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--encre-2); text-decoration: none; white-space: nowrap; }
+.barre-liste:hover { color: var(--encre); border-color: var(--encre); }
 /* apparition au fil du défilement : chaque bloc suit sa propre progression, les marques d'une figure se posent de gauche à droite */
 .ap { opacity: var(--p, 0); translate: 0 calc((1 - var(--p, 0)) * 38px); }
-.ap.ap-fig { opacity: calc(var(--p, 0) * 2.6); translate: 0 calc((1 - var(--p, 0)) * 26px); }
+.ap.ap-fig { opacity: calc(var(--p, 0) * 7); translate: 0 calc((1 - var(--p, 0)) * 18px); }
 /* sans animation : la carte est posée sous le titre */
 .calme .scene { height: auto; }
 .calme .scene-fixe { position: static; height: auto; display: flex; flex-direction: column; align-items: center; padding: 96px 14px 30px; }
@@ -345,7 +357,7 @@ summary { cursor: pointer; font-weight: 600; }
 .calme #carte { margin: 0 auto; max-width: 100%; }
 .calme .scene-bas, .calme .scene-titre::before { display: none; }
 @media (max-width: 980px) { .barre { padding: 0 150px 0 16px; gap: 12px; } .barre-titre { display: none; } }
-@media (max-width: 600px) { .barre-liens { display: none; } }
+@media (max-width: 600px) { .barre-liens, .barre-liste { display: none; } .scene-titre .tutelles { margin-top: 20px; } .scene-titre .tutelles span { height: 42px; padding: 0 5px; } .scene-titre .tutelles img { max-height: 36px; } }
 @media print { .ap { opacity: 1 !important; translate: none !important; } .scene { height: auto; } .scene-fixe { position: static; height: auto; display: flex; flex-direction: column; align-items: center; } .scene-titre { order: -1; } .scene-bas, .barre, .reglages { display: none; } }
 </style>
 <script>try { var th = localStorage.getItem("theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}</script>
@@ -362,6 +374,7 @@ summary { cursor: pointer; font-weight: 600; }
   <nav class="barre" id="barre">
     <a class="barre-titre" href="#scene" data-t="barre_titre"></a>
     <div class="barre-liens" id="barre-liens"></div>
+    <a class="barre-liste" id="barre-liste" href="#volet-liste" data-t="barre_liste"></a>
   </nav>
 
   <section class="scene" id="scene">
@@ -372,6 +385,13 @@ summary { cursor: pointer; font-weight: 600; }
         <h1 data-t="h1"></h1>
         <p class="chapeau" data-t="chapeau1"></p>
         <p class="auteurs" data-t="auteurs"></p>
+        <div class="tutelles" id="tutelles">
+          <span><img src="logos/tracer.svg" alt="TRACeR" style="height:17px"></span>
+          <span><img src="logos/ens-psl.svg" alt="École normale supérieure - PSL" style="height:44px"></span>
+          <span><img src="logos/inserm.svg" alt="Inserm" style="height:26px"></span>
+          <span><img src="logos/upec.svg" alt="Université Paris-Est Créteil" style="height:26px"></span>
+          <span><img src="logos/aphp.png" alt="Assistance publique - Hôpitaux de Paris" style="height:15px"></span>
+        </div>
       </div>
       <p class="scene-bas" id="scene-bas" data-t="scene_bas"></p>
     </div>
@@ -390,13 +410,6 @@ summary { cursor: pointer; font-weight: 600; }
       <p class="chapeau" data-t="chapeau2"></p>
       <p class="chapeau" id="normes"></p>
     </div>
-    <div class="tutelles" id="tutelles">
-        <span><img src="logos/tracer.svg" alt="TRACeR" style="height:17px"></span>
-        <span><img src="logos/ens-psl.svg" alt="École normale supérieure - PSL" style="height:44px"></span>
-        <span><img src="logos/inserm.svg" alt="Inserm" style="height:26px"></span>
-        <span><img src="logos/upec.svg" alt="Université Paris-Est Créteil" style="height:26px"></span>
-        <span><img src="logos/aphp.png" alt="Assistance publique - Hôpitaux de Paris" style="height:15px"></span>
-      </div>
   </section>
 
   <section class="suite bloc" id="partie1">
@@ -561,7 +574,7 @@ summary { cursor: pointer; font-weight: 600; }
     <div id="plans" class="maquette"></div>
   </section>
 
-  <section class="suite" style="padding-bottom:44px">
+  <section class="suite fin">
     <details id="volet-liste">
       <summary></summary>
       <div class="defile"><table class="liste" id="liste"></table></div>
@@ -620,7 +633,7 @@ const part = o => o.total ? (FR ? `${fr(o.aide)} sur ${fr(o.total)} (${pc(100 * 
 const X = FR ? {
   titre_page: "Surprise et mémoire : revue de la littérature, méta-analyse et méga-analyse",
   description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire.",
-  barre_titre: "Surprise et mémoire", scene_bas: "Chaque point est une expérience publiée",
+  barre_titre: "Surprise et mémoire", barre_liste: "Liste des études", scene_bas: "Chaque point est une expérience publiée",
   h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessus. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
@@ -832,7 +845,7 @@ const X = FR ? {
 } : {
   titre_page: "Surprise and memory: literature review, meta-analysis and mega-analysis",
   description: "A map of the studies that tested the effect of surprise on memory.",
-  barre_titre: "Surprise and memory", scene_bas: "Each dot is one published experiment",
+  barre_titre: "Surprise and memory", barre_liste: "List of studies", scene_bas: "Each dot is one published experiment",
   h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described above. The central rings hold the studies for which we have the most material.",
@@ -2049,6 +2062,7 @@ redessine(colle); addEventListener("load", colle); if (document.fonts && documen
   const scene = document.getElementById("scene"), carte = document.getElementById("carte"), titre = document.getElementById("scene-titre"), bas = document.getElementById("scene-bas"), barre = document.getElementById("barre");
   const liens = [1, 2, 3, 4, 5].map(k => { const a = h("a", "0" + k, null, document.getElementById("barre-liens")); a.href = "#partie" + k; a.title = X[`p${k}_titre`]; a.setAttribute("aria-label", X[`p${k}_titre`]); return [a, document.getElementById("partie" + k)]; });
   const borne = x => Math.max(0, Math.min(1, x)), doux = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  document.getElementById("barre-liste").addEventListener("click", () => { document.getElementById("volet-liste").open = true; });
   const lecture = () => { const haut = racine.scrollHeight - innerHeight; barre.style.setProperty("--lu", haut > 0 ? borne(scrollY / haut).toFixed(4) : 0);
     barre.classList.toggle("visible", scene.getBoundingClientRect().bottom < 90);
     let ici = null; liens.forEach(([a, sec]) => { if (sec.getBoundingClientRect().top < innerHeight * 0.45) ici = a; }); liens.forEach(([a]) => a.classList.toggle("ici", a === ici)); };
@@ -2071,16 +2085,16 @@ redessine(colle); addEventListener("load", colle); if (document.fonts && documen
   }
 
   // ----- blocs : la progression de chacun suit sa position dans la fenêtre, sans jamais revenir en arrière -----
-  const BLOCS = ".sous-carte, .niveaux > li, .intro > *, .tutelles, .idee > *, .visuel, details.plus > summary, .propos > *, .figures > :not(.deux-fig), .deux-fig > div, #plans > .mq-reglages, #plans > .mq-legende, .mq-etapes > li, .mq-resume, .mq-panneau, #volet-liste";
+  const BLOCS = ".sous-carte, .niveaux > li, .intro > *, .idee > *, .visuel, details.plus > summary, .propos > *, .figures > :not(.deux-fig), .deux-fig > div, #plans > .mq-reglages, #plans > .mq-legende, .mq-etapes > li, .mq-resume, .mq-panneau, #volet-liste";
   const FIGURES = ".visuel, .figures > *, .deux-fig > div";
   let restants = [...document.querySelectorAll(BLOCS)].map(e => { e.classList.add("ap"); const fig = e.matches(FIGURES); if (fig) e.classList.add("ap-fig"); return { e, p: 0, but: 0, fig, anims: null }; }), premier = true;
   const marques = fig => { const A = []; fig.querySelectorAll("svg").forEach(sv => { const b = sv.getBoundingClientRect(), M = sv.querySelectorAll("circle, rect, path, line, polygon, polyline, text"); if (b.width < 60 || M.length > 900) return;
-    M.forEach(m => { if (m.closest("defs")) return; const r = m.getBoundingClientRect(), an = m.animate([{ opacity: 0, translate: "0 12px" }, {}], { duration: 400, delay: 600 * borne((r.left + r.width / 2 - b.left) / b.width), fill: "both", easing: "cubic-bezier(.16,.7,.2,1)" }); an.pause(); A.push(an); }); }); return A; };
-  function avance() { const vh = innerHeight; let actif = false;
+    M.forEach(m => { if (m.closest("defs")) return; const r = m.getBoundingClientRect(), an = m.animate([{ opacity: 0, translate: "0 12px" }, {}], { duration: 240, delay: 760 * borne((r.left + r.width / 2 - b.left) / b.width), fill: "both", easing: "cubic-bezier(.16,.7,.2,1)" }); an.pause(); A.push(an); }); }); return A; };
+  function avance(dt) { const vh = innerHeight, auBout = scrollY + vh >= racine.scrollHeight - 40; let actif = false;      // en bas de page, plus rien ne peut monter : tout ce qui est à l'écran se termine
     restants = restants.filter(b => { const r = b.e.getBoundingClientRect(); if (!r.width && !r.height) return true;                    // pas encore affiché (détail fermé)
-      const haut = r.top - (1 - b.p) * (b.fig ? 26 : 38), lag = 0.35 * borne(r.left / innerWidth);
-      b.but = Math.max(b.but, borne((vh * 0.97 - haut) / (vh * (b.fig ? 0.62 : 0.42)) * (1 + lag) - lag));
-      if (premier) b.p = b.but; else if (b.but > b.p) { b.p += (b.but - b.p) * 0.085; if (b.but - b.p < 0.002) b.p = b.but; }
+      const haut = r.top - (1 - b.p) * (b.fig ? 18 : 38), lag = 0.35 * borne(r.left / innerWidth);
+      b.but = Math.max(b.but, auBout && haut < vh ? 1 : b.fig ? (haut < vh * 0.8 ? 1 : 0) : borne((vh * 0.97 - haut) / (vh * 0.42) * (1 + lag) - lag));      // une figure entrée à l'écran se pose jusqu'au bout, à son rythme
+      if (premier) b.p = b.but; else if (b.but > b.p) { b.p += Math.min((b.but - b.p) * 0.085, dt / (b.fig ? 3000 : 1000)); if (b.but - b.p < 0.002) b.p = b.but; }      // une figure met au moins trois secondes à se poser, même si on fait défiler vite
       if (b.p < b.but) actif = true;
       if (b.p >= 1) { b.e.classList.remove("ap", "ap-fig"); b.e.style.removeProperty("--p"); if (b.anims) b.anims.forEach(a => a.cancel()); return false; }
       b.e.style.setProperty("--p", b.p.toFixed(3));
@@ -2088,11 +2102,11 @@ redessine(colle); addEventListener("load", colle); if (document.fonts && documen
       return true; });
     premier = false; return actif; }
 
-  let cible = 0, courant = null, tourne = false;
-  function image() { const b = scene.getBoundingClientRect(); cible = borne(-b.top / Math.max(1, b.height - innerHeight));
+  let cible = 0, courant = null, tourne = false, avant = 0;
+  function image(t) { const b = scene.getBoundingClientRect(), dt = avant ? Math.min(60, Math.max(4, t - avant)) : 16; avant = t; cible = borne(-b.top / Math.max(1, b.height - innerHeight));
     courant = courant === null || Math.abs(cible - courant) < 0.0005 ? cible : courant + (cible - courant) * 0.11;
-    pose(courant); const actif = avance(); lecture();
-    if (actif || courant !== cible) requestAnimationFrame(image); else tourne = false; }
+    pose(courant); const actif = avance(dt); lecture();
+    if (actif || courant !== cible) requestAnimationFrame(image); else { tourne = false; avant = 0; } }
   const reveille = () => { if (!tourne) { tourne = true; requestAnimationFrame(image); } };
   addEventListener("scroll", reveille, { passive: true }); addEventListener("resize", reveille);
   document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => setTimeout(reveille, 30)));
