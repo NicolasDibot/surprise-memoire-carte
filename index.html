@@ -44,41 +44,41 @@ a { color: inherit; text-underline-offset: 2px; }
 .bascule { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 13px; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); cursor: pointer; white-space: nowrap; }
 .bascule:hover { color: var(--encre); border-color: var(--encre); }
 .bascule:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
-.unite { position: absolute; left: 2px; bottom: 12px; margin: 0; font-size: 13px; color: var(--encre-3); }
-.unite.dessous { position: static; margin: 2px 0 0; }
-.figure.serre { padding-top: 50px; }
-.figure.serre #carte { max-height: calc(100vh - 58px); }
+.unite { margin: 0; font-size: 13px; color: var(--encre-3); }
+.sous-carte { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 26px; margin: 6px 0 0; }
 .langue button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 12px; background: none; border: 0; color: var(--encre-2); cursor: pointer; }
 .langue button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
 .langue button:focus-visible { outline: 2px solid var(--aide); outline-offset: -2px; }
-.grille { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 12px 36px; align-items: start; min-height: 100vh; }
-.texte { padding: 36px 0 28px; }
-h1 { font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; font-weight: 650; font-stretch: 88%; letter-spacing: -.01em; margin: 0 0 16px; }
+.grille { display: block; }
+.texte { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px 72px; align-items: end; padding: 70px 0 34px; }
+.intro .chapeau:last-child { margin-bottom: 0; }
+h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.04; font-weight: 650; font-stretch: 88%; letter-spacing: -.012em; margin: 0 0 18px; text-wrap: balance; }
+h1 span { white-space: nowrap; }
 .sous-titre { font-size: 18px; font-weight: 500; color: var(--encre-2); margin: -8px 0 14px; text-wrap: balance; }
 .auteurs { margin: 0 0 12px; font-weight: 600; }
-.chapeau { color: var(--encre-2); margin: 0 0 12px; max-width: 42ch; }
-.tutelles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.chapeau { color: var(--encre-2); margin: 0 0 12px; max-width: 62ch; }
+.tutelles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .tutelles span { display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 7px; background: #fff; border-radius: 4px; }
 .tutelles img { display: block; width: auto; }
 h2 { font-size: 13px; font-weight: 600; color: var(--encre-3); margin: 26px 0 8px; }
-.niveaux { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--filet); }
-.niveaux li { border-bottom: 1px solid var(--filet); }
-.niveau { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: center; width: 100%; padding: 9px 4px 9px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.niveaux { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 34px; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.niveaux li { min-width: 0; }
+.niveau { display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 10px; align-items: center; align-content: start; width: 100%; height: 100%; padding: 12px 4px 12px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .niveau svg { grid-row: span 2; }
 .niveau b { font-weight: 600; }
 .niveau .chiffre { font-weight: 600; font-variant-numeric: tabular-nums; }
 .niveau small { grid-column: 2 / 4; color: var(--encre-2); font-size: 13px; line-height: 1.35; }
 .niveau:hover b, .niveau:focus-visible b, .niveau.actif b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .niveau:focus-visible, summary:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
-.legende { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
+.legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 22px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--encre-2); }
 .legende li { display: flex; align-items: center; gap: 8px; }
 .legende svg { flex: none; }
 #fiche h3 { margin: 0 0 5px; font-size: 15px; font-weight: 650; }
 #fiche p { margin: 0 0 6px; color: var(--encre-2); }
 #fiche ul.sous { margin: 4px 0 0; padding-left: 16px; color: var(--encre-2); }
 #fiche .grand { color: var(--encre); font-weight: 600; }
-.figure { position: sticky; top: 0; padding: 5px 0 5px; }
-#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 10px); margin: 0 auto; }
+.figure { padding: 0 0 34px; }
+#carte { display: block; width: 100%; height: auto; max-height: calc(100vh - 24px); margin: 0 auto; }
 #carte text { font-family: inherit; fill: var(--encre-2); }
 .anneau { transition: opacity .25s; }
 .pt { transition: opacity .25s; }
@@ -234,32 +234,35 @@ summary { cursor: pointer; font-weight: 600; }
 .mq-reglages select { font: inherit; font-weight: 600; padding: 5px 9px; border: 1px solid var(--encre-3); border-radius: 6px; background: var(--fond); color: var(--encre); max-width: 100%; }
 .mq-reglages label { display: inline-flex; align-items: center; gap: 8px; }
 .mq-reglages .droite { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 10px; }
-.mq-legende .cle { margin: 0 0 4px; }
+.mq-legende .cle { margin: 0 0 16px; }
 .mq-reglages select:focus-visible, .segments button:focus-visible, .mq-outils button:focus-visible, .mq-etapes button:focus-visible, .mq-panneau button:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
 .segments { display: inline-flex; border: 1px solid var(--encre-3); border-radius: 999px; overflow: hidden; }
 .segments button { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 13px; background: none; border: 0; color: var(--encre-2); cursor: pointer; white-space: nowrap; }
 .segments button[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
-.mq-scene { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); grid-template-areas: "etapes plateau" "panneau plateau"; grid-template-rows: auto 1fr; gap: 0 40px; align-items: start; }
-.mq-etapes { grid-area: etapes; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
-.mq-etapes li { border-bottom: 1px solid var(--filet); }
-.mq-etapes button { display: grid; grid-template-columns: 24px 1fr auto; gap: 0 8px; align-items: baseline; width: 100%; padding: 10px 2px 10px 0; background: none; border: 0; font: inherit; color: var(--encre-2); text-align: left; cursor: pointer; }
+.mq-scene { display: block; }
+.mq-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+.mq-etapes li { min-width: 0; border-top: 2px solid var(--filet); }
+.mq-etapes li.actif { border-top-color: var(--encre); }
+.mq-etapes button { display: grid; grid-template-columns: 20px 1fr; gap: 1px 6px; align-items: baseline; align-content: start; width: 100%; height: 100%; padding: 10px 0 6px; background: none; border: 0; font: inherit; color: var(--encre-2); text-align: left; cursor: pointer; }
 .mq-etapes .num { font-size: 13px; font-weight: 600; color: var(--encre-3); }
 .mq-etapes b { font-weight: 600; color: var(--encre-2); }
-.mq-etapes .val { white-space: nowrap; font-size: 17px; font-weight: 650; font-stretch: 88%; font-variant-numeric: tabular-nums; color: var(--encre-3); }
+.mq-etapes .val { grid-column: 2; white-space: nowrap; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--encre-3); }
 .mq-etapes button[aria-pressed="true"] b, .mq-etapes button[aria-pressed="true"] .val { color: var(--encre); }
 .mq-etapes button[aria-pressed="true"] b, .mq-etapes button:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.mq-panneau { grid-area: panneau; padding-top: 18px; min-height: 190px; }
-.mq-panneau p { margin: 0 0 10px; color: var(--encre-2); max-width: 44ch; }
+.mq-resume { margin: 16px 0 0; min-height: 3em; max-width: 118ch; font-size: 16px; color: var(--encre-2); }
+.mq-resume b { font-weight: 650; color: var(--encre); }
+.mq-panneau { padding-top: 4px; min-height: 96px; }
+.mq-panneau p { margin: 0 0 10px; color: var(--encre-2); max-width: 92ch; }
 .mq-panneau h3 { font-size: 16px; font-weight: 650; margin: 0 0 8px; }
-.mq-panneau ul { list-style: none; margin: 0 0 12px; padding: 0; font-size: 13.5px; color: var(--encre-2); }
-.mq-panneau li { margin-bottom: 6px; }
+.mq-panneau ul { list-style: none; margin: 0 0 12px; padding: 0; font-size: 13.5px; color: var(--encre-2); columns: 3 300px; column-gap: 46px; }
+.mq-panneau li { margin-bottom: 6px; break-inside: avoid; }
 .mq-panneau li button, .mq-panneau .retour { font: inherit; text-align: left; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .mq-panneau li button:hover b, .mq-panneau li button:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
 .mq-panneau li b { font-weight: 600; color: var(--encre); }
 .mq-panneau .retour { font-size: 13.5px; font-weight: 600; color: var(--encre-2); text-decoration: underline; text-underline-offset: 3px; }
 .mq-panneau .pastilles { display: inline-flex; gap: 2px; margin-right: 7px; vertical-align: -1px; }
 .mq-panneau .pastilles .pastille { margin-right: 0; }
-.mq-plateau { grid-area: plateau; position: relative; min-width: 0; }
+.mq-plateau { position: relative; min-width: 0; }
 .mq-plateau canvas { display: block; width: 100%; cursor: grab; touch-action: pan-y; }
 .mq-plateau canvas.prise { cursor: grabbing; }
 .mq-plateau canvas:focus-visible { outline: 2px solid var(--aide); outline-offset: 2px; }
@@ -267,6 +270,7 @@ summary { cursor: pointer; font-weight: 600; }
 .mq-noms span { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: max-content; max-width: 150px; text-wrap: balance; font-size: 12.5px; line-height: 1.22; color: var(--encre-2); }
 .mq-noms span.fort { color: var(--encre); font-weight: 600; }
 .mq-noms.court span { font-size: 12px; max-width: none; white-space: nowrap; }
+.mq-noms.ample span { font-size: 13px; max-width: 270px; }
 .mq-outils { position: absolute; right: 0; top: 0; display: flex; gap: 6px; align-items: center; }
 .mq-outils > button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--encre-3); border-radius: 999px; background: var(--fond); color: var(--encre-2); font: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
 .mq-outils > button:hover { color: var(--encre); border-color: var(--encre); }
@@ -274,10 +278,14 @@ summary { cursor: pointer; font-weight: 600; }
   .pistes li { grid-template-columns: minmax(0, 1fr) 50px; }
   .pistes .nom { grid-column: 1 / 3; }
   .pistes li.axe .vide { display: none; }
-  .mq-scene { grid-template-columns: 1fr; grid-template-areas: "etapes" "plateau" "panneau"; }
-  .mq-plateau { margin-top: 14px; }
+  .mq-etapes { grid-template-columns: 1fr; }
+  .mq-etapes li { border-top-width: 1px; }
+  .mq-etapes button { grid-template-columns: 20px 1fr auto; padding: 9px 0; }
+  .mq-etapes .val { grid-column: 3; }
+  .mq-resume { font-size: 15px; }
   .mq-reglages .droite { margin-left: 0; }
-  .grille { grid-template-columns: 1fr; min-height: 0; }
+  .texte { grid-template-columns: 1fr; gap: 18px; }
+  .niveaux { grid-template-columns: 1fr 1fr; gap: 0 22px; }
   .liste th button { white-space: normal; }
   .partie { grid-template-columns: 1fr; padding: 26px 0 10px; }
   .tete { grid-template-columns: 1fr; }
@@ -288,16 +296,27 @@ summary { cursor: pointer; font-weight: 600; }
   .schema li:not(:last-child)::after { display: none; }
   .deux-fig { grid-template-columns: 1fr; }
   .sources { columns: 1; }
-  .figure { position: static; }
-  .texte { padding: 60px 0 0; }
+  .texte { padding: 60px 0 22px; }
   #carte { max-height: none; }
   .trois { grid-template-columns: 1fr; gap: 18px; }
   .page { padding: 0 16px; }
   .reglages { right: 16px; }
-  .unite { position: static; margin: 4px 0 0; }
   #volet { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 78vh; border-radius: 12px 12px 0 0; border-width: 1px 0 0; padding: 22px 18px 20px; transform: translateY(14px); }
 }
+@media (max-width: 600px) { .niveaux { grid-template-columns: 1fr; } .niveaux li + li { border-top: 1px solid var(--filet); } }
 @media (prefers-reduced-motion: reduce) { .pt, .anneau, #fiche, #volet { transition: none; } }
+/* apparition au défilement : les blocs montent en fondu, les marques d'une figure se posent de gauche à droite */
+.ap { opacity: 0; translate: 0 18px; }
+.ap.vu { opacity: 1; translate: none; transition: opacity .8s cubic-bezier(.16, .7, .2, 1) var(--ret, 0ms), translate .8s cubic-bezier(.16, .7, .2, 1) var(--ret, 0ms); }
+@keyframes ap-marque { from { opacity: 0; translate: 0 7px; } }
+@keyframes ap-fondu { from { opacity: 0; } }
+@keyframes ap-point { from { opacity: 0; scale: .15; } }
+.trace svg :is(circle, rect, path, line, polygon, polyline, text) { animation: ap-marque .6s cubic-bezier(.16, .7, .2, 1) backwards; }
+.anime #carte:not(.vu) :is(.pt, .zone, text) { opacity: 0; }
+#carte.entre .zone { animation: ap-fondu .7s ease-out var(--ret, 0ms) backwards; }
+#carte.entre .pt { transform-box: fill-box; transform-origin: center; animation: ap-point .55s cubic-bezier(.16, .7, .2, 1) var(--ret, 0ms) backwards; }
+#carte.entre text { animation: ap-fondu .9s ease-out 1.5s backwards; }
+@media print { .ap { opacity: 1; translate: none; } .anime #carte:not(.vu) :is(.pt, .zone, text) { opacity: 1; } }
 </style>
 <script>try { var th = localStorage.getItem("theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}</script>
 </head>
@@ -312,6 +331,7 @@ summary { cursor: pointer; font-weight: 600; }
   </div>
   <div class="grille">
     <section class="texte">
+      <div class="entete">
       <h1 data-t="h1"></h1>
       <p class="sous-titre" data-t="sous_titre"></p>
       <p class="auteurs" data-t="auteurs"></p>
@@ -322,19 +342,21 @@ summary { cursor: pointer; font-weight: 600; }
         <span><img src="logos/upec.svg" alt="Université Paris-Est Créteil" style="height:26px"></span>
         <span><img src="logos/aphp.png" alt="Assistance publique - Hôpitaux de Paris" style="height:15px"></span>
       </div>
-      <p class="chapeau" data-t="chapeau1"></p>
-      <p class="chapeau" data-t="chapeau2"></p>
-      <p class="chapeau" id="normes"></p>
-
-      <ol class="niveaux" id="niveaux"></ol>
-
-      <ul class="legende" id="legende"></ul>
-
+      </div>
+      <div class="intro">
+        <p class="chapeau" data-t="chapeau1"></p>
+        <p class="chapeau" data-t="chapeau2"></p>
+        <p class="chapeau" id="normes"></p>
+      </div>
     </section>
 
     <section class="figure">
+      <ol class="niveaux" id="niveaux"></ol>
       <svg id="carte" viewBox="62 126 1116 1052" role="img"></svg>
-      <p class="unite" data-t="unite"></p>
+      <div class="sous-carte">
+        <p class="unite" data-t="unite"></p>
+        <ul class="legende" id="legende"></ul>
+      </div>
     </section>
   </div>
 
@@ -983,7 +1005,7 @@ document.title = X.titre_page;
 document.querySelector('meta[name="description"]').setAttribute("content", X.description);
 document.querySelectorAll("[data-t]").forEach(e => { e.textContent = X[e.dataset.t]; });
 (e => { e.appendChild(document.createTextNode(X.normes[0])); h("i", X.normes[1], null, e); e.appendChild(document.createTextNode(X.normes[2])); })(document.getElementById("normes"));
-(e => { const mots = e.textContent.split(" "); e.textContent = ""; mots.forEach((m, i) => { h("span", m, null, e).style.whiteSpace = "nowrap"; if (i < mots.length - 1) e.appendChild(document.createTextNode(" ")); }); })(document.querySelector(".sous-titre"));   // pas de coupure au trait d'union
+const sansCoupure = e => { const mots = e.textContent.replace(/ ([?!:;])/g, "\u00a0$1").split(" "); e.textContent = ""; mots.forEach((m, i) => { h("span", m, null, e).style.whiteSpace = "nowrap"; if (i < mots.length - 1) e.appendChild(document.createTextNode(" ")); }); }; [".sous-titre", "h1"].forEach(q => sansCoupure(document.querySelector(q)));   // pas de coupure au trait d'union
 document.getElementById("carte").setAttribute("aria-label", X.aria_carte);
 const bl = document.getElementById("langue"); bl.setAttribute("aria-label", X.aria_langue);
 bl.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.langue === LANG);
@@ -1151,7 +1173,7 @@ function ancre(node, cote) {            // pose la fiche à côté d'un élémen
 }
 const ouvre = (kind, cle, node, cote) => { if (epingle) return; vise(kind, cle); ficheCategorie(kind, cle); fiche.classList.add("visible"); ancre(node, cote); };
 const ferme = () => { if (epingle) return; fiche.classList.remove("visible"); vise(null); };
-[1, 2, 3, 4].forEach(k => { const b = boutons[k]; ["pointerenter", "focus"].forEach(ev => b.addEventListener(ev, () => ouvre("niveau", k, b, innerWidth > 980 ? "droite" : "dessous"))); ["pointerleave", "blur"].forEach(ev => b.addEventListener(ev, ferme)); });
+[1, 2, 3, 4].forEach(k => { const b = boutons[k]; ["pointerenter", "focus"].forEach(ev => b.addEventListener(ev, () => ouvre("niveau", k, b, "dessous"))); ["pointerleave", "blur"].forEach(ev => b.addEventListener(ev, ferme)); });
 fams.forEach(f => { ["pointerenter", "focus"].forEach(ev => f.etiq.addEventListener(ev, () => ouvre("famille", f.cle, f.etiq, "dessous"))); ["pointerleave", "blur"].forEach(ev => f.etiq.addEventListener(ev, ferme)); });
 
 // ---------- fiche d'une étude ----------
@@ -1715,9 +1737,9 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
 
   // ----- structure de la figure -----
   const reglages = h("div", null, "mq-reglages", racine), legende = h("div", null, "mq-legende", racine), scene = h("div", null, "mq-scene", racine);
-  const etapes = h("ol", null, "mq-etapes", scene), plateau = h("div", null, "mq-plateau", scene), panneau = h("div", null, "mq-panneau", scene);
+  const etapes = h("ol", null, "mq-etapes", scene), resume = h("p", null, "mq-resume", scene), plateau = h("div", null, "mq-plateau", scene), panneau = h("div", null, "mq-panneau", scene);
   const toile = h("canvas", null, null, plateau), noms = h("div", null, "mq-noms", plateau), outils = h("div", null, "mq-outils", plateau), ctx = toile.getContext("2d");
-  toile.setAttribute("role", "img"); toile.setAttribute("aria-label", X.aria_maquette); toile.tabIndex = 0; noms.setAttribute("aria-hidden", "true"); panneau.setAttribute("aria-live", "polite");
+  toile.setAttribute("role", "img"); toile.setAttribute("aria-label", X.aria_maquette); toile.tabIndex = 0; noms.setAttribute("aria-hidden", "true"); resume.setAttribute("aria-live", "polite");
   const choix = (texte, parent) => { const l = h("label", texte, null, parent || reglages), s_ = h("select", null, null, l); return s_; };
   const sL = choix(X.mq_croiser), sC = choix(X.mq_avec), sF = choix(X.mq_garder), droite = h("div", null, "droite", reglages);
   [sL, sC].forEach(s_ => CLES.forEach(k => { h("option", X.mq_dims[k], null, s_).value = k; }));
@@ -1733,7 +1755,7 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   [["↺", X.mq_gauche, 1], ["↻", X.mq_droite, -1]].forEach(([signe_, titre, sens]) => { const b = h("button", signe_, null, outils); b.type = "button"; b.title = titre; b.setAttribute("aria-label", titre);
     b.addEventListener("click", () => { vise.yaw += sens * Math.PI / 2; relief.yaw = vise.yaw; relance(); }); });
   const boutonsEtape = ETAPES.map((k, i) => { const li = h("li", null, null, etapes), b = h("button", null, null, li); b.type = "button"; h("span", String(i + 1), "num", b); h("b", X.mq_etapes[k], null, b); const v = h("span", null, "val", b);
-    b.addEventListener("click", () => { etat.etape = k; etat.sel = null; regard(); maj(); }); return [k, b, v]; });
+    b.addEventListener("click", () => { etat.etape = k; etat.sel = null; regard(); maj(); }); return [k, b, v, li]; });
 
   // ----- couleurs lues dans le thème de la page -----
   const sonde = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), C = {};
@@ -1744,13 +1766,14 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   const base = o => etat.couleur === "conclusion" ? (o.g === "mixte" ? null : C[o.g]) : o.effet === null ? null : mel(C.aucun, o.effet >= 0 ? C.aide : C.nuit, Math.min(1, Math.abs(o.effet) / 0.3));
 
   // ----- calcul des croisements -----
-  let G = null, W = 0, H = 0, dpr = 1, etroit = false, spans = { l: [], c: [] };
+  let G = null, W = 0, H = 0, dpr = 1, etroit = false, ample = false, spans = { l: [], c: [] };
+  const hauteur = w => Math.round(w < 760 ? Math.min(640, Math.max(350, w * 1.06)) : Math.min(w * 0.62, Math.max(480, innerHeight - 164)));
   const titreCase = z => `${G.Ld.lib(z.l)} · ${G.Cd.lib(z.c)}`;
   const lignesCase = z => !z.n ? [X.pl_vide, `${G.Ld.lib(z.l)} : ${nb(G.totL[z.i], "exp")}`, `${G.Cd.lib(z.c)} : ${nb(G.totC[z.j], "exp")}`]
     : [`${nb(z.n, "exp")}, ${nb(z.etudes, "etu")}, ${nb(z.equipes, "eq")}.`, X.pl_concl(z.k), z.donnees ? X.pl_rean(nb(z.donnees, "etu"), signe(z.effet)) : X.pl_rean0];
   function calcule(vol) {
     const Ld = DIM[etat.lig], Cd = DIM[etat.col], nl = Ld.niveaux.length, nc = Cd.niveaux.length, [fd, fv] = etat.filtre ? etat.filtre.split("=") : [], cases = [], par = new Map();
-    Ld.niveaux.forEach((l, i) => Cd.niveaux.forEach((c, j) => { const z = { cle: l + "|" + c, i, j, l, c, x: j - (nc - 1) / 2, y: i - (nl - 1) / 2, L: [], tout: 0, acc: 1, accc: 1, plein: 0, pleinc: 0, haut: 0 }; cases.push(z); par.set(z.cle, z); }));
+    Ld.niveaux.forEach((l, i) => Cd.niveaux.forEach((c, j) => { const z = { cle: l + "|" + c, i, j, l, c, x: j - (nc - 1) / 2, y: i - (nl - 1) / 2, L: [], tout: 0, acc: 1, accc: 1, plein: 0, pleinc: 0, haut: 0 }; z.r = Math.hypot(z.x, z.y) + 0.55; cases.push(z); par.set(z.cle, z); }));
     EX.forEach(o => { const z = par.get(o[etat.lig] + "|" + o[etat.col]); o.z = z; z.tout++; o.garde = !fd || o[fd] === fv; if (o.garde) z.L.push(o); });
     const totL = Array(nl).fill(0), totC = Array(nc).fill(0);
     cases.forEach(z => { z.L.sort((u, v) => RANG[u.g] - RANG[v.g] || u.an - v.an); const k = { aide: 0, nuit: 0, aucun: 0, mixte: 0 }, et = new Set(), eq = new Set(), ef = new Map();
@@ -1783,16 +1806,17 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
     else { vise.tv = 0; vise.yaw = relief.yaw; vise.pitch = (etat.etape === "vides" || etat.etape === "seules") && !etat.sel ? 0.86 : relief.pitch; } relance(); }
 
   // ----- libellés des lignes et des colonnes, posés par-dessus le dessin -----
-  function etiquettes() { noms.textContent = ""; noms.classList.toggle("court", etroit); const f = d => k => etroit && d.court ? d.court(k) : d.lib(k);
+  function etiquettes() { noms.textContent = ""; noms.classList.toggle("court", etroit); noms.classList.toggle("ample", ample); const f = d => k => etroit && d.court ? d.court(k) : d.lib(k);
     spans = { l: G.Ld.niveaux.map(k => h("span", f(G.Ld)(k), null, noms)), c: G.Cd.niveaux.map(k => h("span", f(G.Cd)(k), null, noms)) }; }
 
   // ----- projection -----
   let cy_ = 1, sy_ = 0, sp = 1, cp = 0, ox = 0;
   const proj = (x, y, z) => { const yr = x * sy_ + y * cy_; return [ox + cam.sc * (x * cy_ - y * sy_), cam.oy + cam.sc * (yr * sp - z * cp), yr]; };
-  function cadrage() { const g = G, t = cam.tv, R = Math.hypot(g.nl, g.nc) / 2 + 0.2, ex = 2 * R + (g.nc + 0.4 - 2 * R) * t, ey = 2 * R + (g.nl + 0.4 - 2 * R) * t, m = etroit ? 46 : 150;
-    const mg = m + ((etroit ? 88 : 164) - m) * t, md = m + (8 - m) * t, mt = 30, mb = (etroit ? 66 : 104) + (etroit ? 8 : 30) * t, haut = ey * sp + g.zmax * cp;
+  function cadrage() { const g = G, t = cam.tv, R = Math.hypot(g.nl, g.nc) / 2 + 0.2, ex = 2 * R + (g.nc + 0.4 - 2 * R) * t, ey = 2 * R + (g.nl + 0.4 - 2 * R) * t, m = etroit ? 46 : ample ? 250 : 150;
+    const mg = m + ((etroit ? 88 : ample ? 280 : 164) - m) * t, md = m + ((ample ? 280 : 8) - m) * t, mt = 30, mb = (etroit ? 66 : 104) + (etroit ? 8 : 30) * t;
+    const bas = ey / 2 * sp, dessus = Math.max(bas, (1 - t) * Math.max(...g.cases.map(z => z.r * sp + z.tout * g.hs * cp))), haut = bas + dessus;      // au-dessus du centre : la plus haute tour, où qu'on la tourne
     const sc = Math.max(4, Math.min((W - mg - md) / ex, (H - mt - mb) / haut));
-    return { sc, ox: mg + (W - mg - md) / 2, oy: s_ => mt + s_ * (ey / 2 * sp + g.zmax * cp) + Math.max(0, H - mt - mb - s_ * haut) / 2 }; }
+    return { sc, ox: mg + (W - mg - md) / 2, oy: s_ => mt + s_ * dessus + Math.max(0, H - mt - mb - s_ * haut) / 2 }; }
 
   // ----- dessin -----
   const quad = (a, b, c, d, fond, trait, larg) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath();
@@ -1879,7 +1903,7 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
     const mis = new Set(etat.etape === "ens" ? g.cases : L[etat.etape]);
     g.cases.forEach(z => { z.accc = etat.sel ? (z.cle === etat.sel ? 1 : 0.22) : etat.etape === "vides" ? 0.1 : mis.has(z) ? 1 : 0.06; z.pleinc = !z.n && (etat.sel ? z.cle === etat.sel : etat.etape === "vides") ? 1 : 0; });
     const val = { ens: nb(g.N, "exp"), plus: X.mq_sur(L.plus.length, g.cases.length), vides: X.mq_sur(L.vides.length, g.cases.length), seules: fr(L.seules.length), opposees: X.mq_sur(L.opposees.length, g.deux.length) };
-    boutonsEtape.forEach(([k, b, v]) => { b.setAttribute("aria-pressed", !etat.sel && etat.etape === k); v.textContent = val[k]; });
+    boutonsEtape.forEach(([k, b, v, li]) => { const actif = !etat.sel && etat.etape === k; b.setAttribute("aria-pressed", actif); li.classList.toggle("actif", actif); v.textContent = val[k]; });
     // légende
     legende.textContent = ""; const plein = coul => sv => el("rect", { x: 7, y: 0, width: 12, height: 12, rx: 2, fill: coul }, sv);
     const items = etat.couleur === "conclusion" ? [[plein("var(--aide)"), X.sens.aide], [plein("var(--nuit)"), X.sens.nuit], [plein("var(--aucun)"), X.sens.aucun], [sv => { el("rect", { x: 7, y: 0, width: 6, height: 12, fill: "var(--aide)" }, sv); el("rect", { x: 13, y: 0, width: 6, height: 12, fill: "var(--nuit)" }, sv); }, X.sens.mixte]]
@@ -1905,6 +1929,10 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
     else if (etat.etape === "vides") { h("p", L.vides.length ? X.mq_vides(L.vides.length, g.cases.length) : X.mq_aucun, null, panneau); if (L.vides.length) { h("p", X.mq_vides2, null, panneau); liste(L.vides, z => X.mq_ailleurs(fr(g.totL[z.i]), fr(g.totC[z.j])), 6); } }
     else if (etat.etape === "seules") { h("p", L.seules.length ? X.mq_seules(L.seules.length) : X.mq_aucun, null, panneau); if (L.seules.length) liste(L.seules, z => nb(z.n, "exp"), 9); }
     else { h("p", L.opposees.length ? X.mq_opposees(L.opposees.length, g.deux.length) : X.mq_aucun, null, panneau); if (L.opposees.length) liste(L.opposees, z => X.mq_aide_nuit(z.k.aide, z.k.nuit), 7); }
+    resume.textContent = ""; const tete = panneau.firstElementChild, suite = tete.nextElementSibling;          // la phrase principale se lit au-dessus du dessin, le détail en dessous
+    if (etat.sel) { h("b", tete.textContent, null, resume); resume.appendChild(document.createTextNode(" " + suite.textContent)); suite.remove(); }
+    else { resume.textContent = tete.textContent; if (etat.etape === "vides" && suite && suite.tagName === "P") { resume.appendChild(document.createTextNode(" " + suite.textContent)); suite.remove(); } }
+    tete.remove();
     relance();
   }
 
@@ -1934,10 +1962,10 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   toile.addEventListener("keydown", ev => { if (etat.vue === "dessus" || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return; ev.preventDefault(); vise.yaw += ev.key === "ArrowLeft" ? 0.3 : -0.3; relief.yaw = vise.yaw; relance(); });
 
   // ----- mise en route -----
-  function mesure() { const w = Math.max(280, plateau.clientWidth), change = (w < 760) !== etroit; W = w; etroit = W < 760; H = Math.round(etroit ? Math.min(640, Math.max(350, W * 1.06)) : Math.min(700, Math.max(480, W * 0.8))); dpr = Math.min(2, devicePixelRatio || 1);
+  function mesure() { const w = Math.max(280, plateau.clientWidth), change = (w < 760) !== etroit || (w >= 1100) !== ample; W = w; etroit = W < 760; ample = W >= 1100; H = hauteur(W); dpr = Math.min(2, devicePixelRatio || 1);
     toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); toile.style.height = H + "px"; cam.sc = 0; if (G && change) etiquettes(); relance(); }
   couleurs(); mesure(); calcule(false);
-  redessine(() => { if (Math.max(280, plateau.clientWidth) !== W) mesure(); });
+  redessine(() => { const w = Math.max(280, plateau.clientWidth); if (w !== W || hauteur(w) !== H) mesure(); });
   const repeint = () => { couleurs(); relance(); };
   new MutationObserver(repeint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repeint);
   if (calme || !("IntersectionObserver" in window)) leve();
@@ -1974,18 +2002,31 @@ document.querySelector("#volet-liste summary").textContent = X.liste(fr(D.etudes
 const colle = () => document.querySelectorAll(".propos").forEach(p => p.classList.toggle("colle", innerWidth > 980 && p.offsetHeight < innerHeight - 60));
 redessine(colle); addEventListener("load", colle); if (document.fonts && document.fonts.ready) document.fonts.ready.then(colle);
 
-// ---------- les boutons du haut ne doivent pas toucher la carte : si la fenêtre est étroite, la carte descend sous eux ----------
-function degage() {
-  const fig = document.querySelector(".figure"), u = document.querySelector(".unite"); fig.classList.remove("serre"); u.classList.remove("dessous");
-  if (innerWidth <= 980) return;
-  const disque = () => { const z = zones[1].getBoundingClientRect(); return { x: z.left + z.width / 2, y: z.top + z.height / 2, r: z.width / 2 }; };
-  const ecart = (b, c) => Math.hypot(Math.max(b.left, Math.min(c.x, b.right)) - c.x, Math.max(b.top, Math.min(c.y, b.bottom)) - c.y);      // du centre du disque au point le plus proche d'une boîte
-  const touche = (a, b, m) => a.left < b.right + m && b.left < a.right + m && a.top < b.bottom + m && b.top < a.bottom + m;
-  const r = document.querySelector(".reglages").getBoundingClientRect();
-  if (ecart(r, disque()) < disque().r + 10 || fams.some(f => touche(r, f.etiq.getBoundingClientRect(), 6))) fig.classList.add("serre");   // boutons sur le disque ou sur un nom de famille
-  if (ecart(u.getBoundingClientRect(), disque()) < disque().r * 552 / R + 14) u.classList.add("dessous");                                    // mention trop près des noms : elle passe sous la carte
-}
-degage(); addEventListener("resize", degage); if (document.fonts && document.fonts.ready) document.fonts.ready.then(degage);
+// ---------- apparition des textes et des figures à mesure qu'on fait défiler la page ----------
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const BLOCS = ".entete > *, .intro > *, .niveaux > li, .sous-carte, .idee, .visuel, details.plus > summary, .propos > *, .figures > :not(.deux-fig), .deux-fig > div, #plans > .mq-reglages, #plans > .mq-legende, .mq-etapes > li, .mq-resume, .mq-panneau, #volet-liste";
+  const FIGURES = ".visuel, .figures > *, .deux-fig > div";
+  // les marques d'une figure se posent l'une après l'autre, de gauche à droite
+  const trace = fig => { const svgs = [...fig.querySelectorAll("svg")].filter(sv => sv.getBoundingClientRect().width > 60); if (!svgs.length) return;
+    svgs.forEach(sv => { const b = sv.getBoundingClientRect();
+      sv.querySelectorAll("circle, rect, path, line, polygon, polyline, text").forEach(m => { if (m.closest("defs")) return; const r = m.getBoundingClientRect();
+        m.style.animationDelay = Math.round(140 + 640 * Math.max(0, Math.min(1, (r.left + r.width / 2 - b.left) / b.width))) + "ms"; }); });
+    fig.classList.add("trace"); setTimeout(() => { fig.classList.remove("trace"); fig.querySelectorAll("svg [style*='animation-delay']").forEach(m => { m.style.animationDelay = ""; }); }, 1700); };
+  const io = new IntersectionObserver(es => {
+    const vus = es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return A.top - B.top || A.left - B.left; });
+    vus.forEach((t, i) => { const ret = Math.min(i * 70, 420); io.unobserve(t); t.style.setProperty("--ret", ret + "ms"); t.classList.add("vu");
+      if (t.matches(FIGURES)) setTimeout(() => trace(t), ret);
+      setTimeout(() => { t.classList.remove("ap", "vu"); t.style.removeProperty("--ret"); }, ret + 1000); }); }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  document.querySelectorAll(BLOCS).forEach(t => { t.classList.add("ap"); io.observe(t); });
+  // carte du haut : les anneaux puis les points se mettent en place depuis le centre, les noms viennent ensuite
+  const carte = document.getElementById("carte"), rangs = [1, 2, 3, 4].sort((a, b) => rayon[a][0] - rayon[b][0]);
+  rangs.forEach((k, i) => zones[k].style.setProperty("--ret", i * 130 + "ms"));
+  pts.forEach((p, i) => p.g.style.setProperty("--ret", Math.round(420 + 1150 * Math.hypot(p.x0 - CX, p.y0 - CY) / R + (i * 37 % 100) * 0.9) + "ms"));
+  document.documentElement.classList.add("anime");
+  const ioc = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; ioc.disconnect(); carte.classList.add("vu", "entre"); setTimeout(() => carte.classList.remove("entre"), 3200); }, { threshold: 0.12 });
+  ioc.observe(carte);
+})();
 })();
 </script>
 </body>
