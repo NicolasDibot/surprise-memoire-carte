@@ -704,10 +704,10 @@ const X = FR ? {
   },
   voir: "Voir le détail", masquer: "Masquer le détail",
   p1_titre: "Les études concluent de moins en moins que la surprise aide",
-  p1_phrase: "Chaque point est une expérience publiée. Les points bleus sont les expériences dont les auteurs concluent que la surprise aide la mémoire.",
-  periodes: ["Avant 2015", "2015 à 2019", "2020 à 2022", "2023 à 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
+  p1_phrase: "Chaque point est une expérience publiée. Les points bleus sont les expériences dont les auteurs concluent que la surprise aide la mémoire. Les quatre périodes réunissent chacune une centaine d'expériences.",
+  periodes: ["Jusqu'en 2012", "2013 à 2020", "2021 à 2024", "2025 et 2026"], periodes_court: ["≤ 2012", "2013-20", "2021-24", "2025-26"],
   v1_detail: (a, t) => `${a} expériences sur ${t}`,
-  p1_a: (n, a, b) => `Nous avons relevé la conclusion des auteurs dans ${n} expériences publiées. Avant 2015, ${a} concluent que la surprise aide la mémoire. Depuis 2023, c'est ${b}.`,
+  p1_a: (n, a, b) => `Nous avons relevé la conclusion des auteurs dans ${n} expériences publiées. Jusqu'en 2012, ${a} concluent que la surprise aide la mémoire. En 2025 et 2026, c'est ${b}.`,
   p1_b: "La baisse s'observe aussi à l'intérieur des deux familles de tâches les plus étudiées. La taille des études ne l'explique pas.",
   p1_h_ouvert: "Études qui partagent leurs données",
   p1_c: (a, b) => `Dans les études qui mettent leurs données en ligne, ${a} des expériences concluent que la surprise aide. Dans les autres études, c'est ${b}.`,
@@ -716,7 +716,7 @@ const X = FR ? {
   p1_fig_fam: "Part des expériences qui concluent « la surprise aide », dans les deux familles de tâches les plus étudiées",
   p1_fig_fam_sous: "Par période de publication. Le nombre d'expériences figure sous chaque période.",
   p1_fig_ouv: "Part des expériences qui concluent « la surprise aide », selon que l'étude partage ses données",
-  p1_fig_ouv_sous: "Par période de publication. Aucune étude d'avant 2015 ne partage ses données.",
+  p1_fig_ouv_sous: "Par période de publication. La première étude qui partage ses données date de 2017.",
   exp_n: n => `${n} exp.`, aria_courbe: "Part des expériences qui concluent que la surprise aide, par période de publication.",
   g_ouvertes: "Études qui partagent leurs données", g_fermees: "Études qui ne les partagent pas",
   g_detail: (a, t) => `${a} expériences sur ${t} concluent que la surprise aide`,
@@ -916,10 +916,10 @@ const X = FR ? {
   },
   voir: "Show details", masquer: "Hide details",
   p1_titre: "Studies conclude less and less often that surprise helps",
-  p1_phrase: "Each dot is a published experiment. Blue dots are the experiments whose authors conclude that surprise helps memory.",
-  periodes: ["Before 2015", "2015 to 2019", "2020 to 2022", "2023 to 2026"], periodes_court: ["< 2015", "2015-19", "2020-22", "2023-26"],
+  p1_phrase: "Each dot is a published experiment. Blue dots are the experiments whose authors conclude that surprise helps memory. Each of the four periods holds about a hundred experiments.",
+  periodes: ["Up to 2012", "2013 to 2020", "2021 to 2024", "2025 and 2026"], periodes_court: ["≤ 2012", "2013-20", "2021-24", "2025-26"],
   v1_detail: (a, t) => `${a} of ${t} experiments`,
-  p1_a: (n, a, b) => `We recorded the authors' conclusion in ${n} published experiments. Before 2015, ${a} conclude that surprise helps memory. Since 2023, the figure is ${b}.`,
+  p1_a: (n, a, b) => `We recorded the authors' conclusion in ${n} published experiments. Up to 2012, ${a} conclude that surprise helps memory. In 2025 and 2026, the figure is ${b}.`,
   p1_b: "The decline is also seen within the two most studied task families. Study size does not explain it.",
   p1_h_ouvert: "Studies that share their data",
   p1_c: (a, b) => `In studies that put their data online, ${a} of experiments conclude that surprise helps. In the other studies, the figure is ${b}.`,
@@ -928,7 +928,7 @@ const X = FR ? {
   p1_fig_fam: "Share of experiments concluding “surprise helps”, in the two most studied task families",
   p1_fig_fam_sous: "By publication period. The number of experiments is given under each period.",
   p1_fig_ouv: "Share of experiments concluding “surprise helps”, according to whether the study shares its data",
-  p1_fig_ouv_sous: "By publication period. No study from before 2015 shares its data.",
+  p1_fig_ouv_sous: "By publication period. The first study that shares its data dates from 2017.",
   exp_n: n => `${n} exp.`, aria_courbe: "Share of experiments concluding that surprise helps, by publication period.",
   g_ouvertes: "Studies that share their data", g_fermees: "Studies that do not share their data",
   g_detail: (a, t) => `${a} of ${t} experiments conclude that surprise helps`,
@@ -1357,8 +1357,9 @@ const pasRond = e => { const p = Math.pow(10, Math.floor(Math.log10(e))), m = e 
 const cle = (cible, items) => { const c = h("div", null, "cle", cible); items.forEach(([dessin, texte]) => { const sp = h("span", null, null, c), sv = el("svg", { width: 26, height: 12, viewBox: "0 0 26 12", "aria-hidden": "true" }); dessin(sv); sp.appendChild(sv); sp.appendChild(document.createTextNode(texte)); }); return c; };
 const chiffres = (cible, items) => { const c = h("div", null, "chiffres", cible); items.forEach(([v, t, coul]) => { const d = h("div", null, null, c), b = h("b", null, null, d); if (coul) h("i", null, null, b).style.background = coul; b.appendChild(document.createTextNode(v)); d.appendChild(document.createTextNode(t)); }); };
 
-// périodes de publication : part des expériences qui concluent que la surprise aide, calculée sur les points de la carte
-const PERIODES = [[0, 2014], [2015, 2019], [2020, 2022], [2023, 9999]], TESTE = s => s !== "non testé" && s !== "en doute" && s !== "non éligible";
+// périodes de publication : les quatre périodes qui se suivent et dont les nombres d'expériences sont les plus proches (89, 104, 101 et 95) ;
+// part des expériences qui concluent que la surprise aide, calculée sur les points de la carte
+const PERIODES = [[0, 2012], [2013, 2020], [2021, 2024], [2025, 9999]], TESTE = s => s !== "non testé" && s !== "en doute" && s !== "non éligible";
 const parPeriode = garde => PERIODES.map(([a, b]) => { const o = { aide: 0, total: 0 };
   D.etudes.forEach(e => { const an = +e.annee; if (!(an >= a && an <= b)) return; e.experiences.forEach(x => { if (!TESTE(x.sens) || (garde && !garde(e, x))) return; o.total++; if (x.sens === "aide") o.aide++; }); }); return o; });
 const PT = parPeriode(), pour = o => 100 * o.aide / o.total;
@@ -1774,7 +1775,7 @@ document.getElementById("p3-forte").textContent = X.p3_forte(S.forte); document.
   D.etudes.forEach(e => { const pl = PL[e.id]; if (!pl) return;
     const an = +e.annee, b = (e.jeux || []).map(j => j.beta), effet = b.length ? b.reduce((u, v) => u + v, 0) / b.length : null;
     e.experiences.forEach((x, j) => { if (!TESTE(x.sens) || !pl.x[j]) return;
-      EX.push({ e, x, an, g: GROUPE(x.sens), fam: x.fam, test: pl.x[j][0], delai: pl.x[j][1], role: pl.x[j][2], periode: String(an < 2015 ? 0 : an < 2020 ? 1 : an < 2023 ? 2 : 3), ouvert: e.ouvert ? "oui" : "non", prereg: x.prereg ? "oui" : "non",
+      EX.push({ e, x, an, g: GROUPE(x.sens), fam: x.fam, test: pl.x[j][0], delai: pl.x[j][1], role: pl.x[j][2], periode: String(PERIODES.findIndex(([a, b]) => an >= a && an <= b)), ouvert: e.ouvert ? "oui" : "non", prereg: x.prereg ? "oui" : "non",
         eq: pl.q, effet, alea: ((EX.length * 7919) % 97) / 97, p: null, c: null, op: 0, opc: 1, t0: 0, d0: 0 }); }); });
   const DIM = {
     fam: { niveaux: D.familles.map(f => f.cle), lib: k => nomF[k], court: k => X.mq_fam_court[k] },
