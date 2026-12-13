@@ -455,14 +455,6 @@ summary { cursor: pointer; font-weight: 600; }
     </div>
   </section>
 
-  <section class="figure" id="recherche">
-    <div class="visuel" id="vis0">
-      <h3 class="legende-fig" id="v0-titre"></h3>
-      <p class="sous-fig" data-t="v0_sous"></p>
-      <div id="v0-zone"></div>
-    </div>
-  </section>
-
   <section class="suite bloc" id="partie1">
     <div class="tete">
       <div class="idee">
@@ -838,13 +830,6 @@ const X = FR ? {
   p3_titre: "Une même mesure de la surprise pour toutes les tâches",
   p3_phrase: "Nous avons construit une mesure commune de la surprise. Un même modèle de langage IA (LLM, Large Language Model) suit chaque tâche et note la surprise de chaque événement de 0 à 1, ce qui permet de comparer les tâches entre elles.",
   v3_modele: ["un même modèle de langage IA (LLM)", "un même modèle"],
-  v0_titre: (a, b) => `De ${a} références à ${b} études`,
-  v0_sous: "D'abord les références trouvées dans les bases de publications, et ce qu'il en reste après chaque tri. Ensuite les études de la carte, à raison d'un fil par étude, de la couleur de la conclusion de ses auteurs.",
-  v0_bases: { openalex: "OpenAlex", pubmed: "PubMed", wos: "Web of Science", psycnet: "APA PsycNet" },
-  v0_etapes: ["références trouvées", "sans les doublons", "résumés lus", "études retenues"],
-  v0_sorties: [n => `${n} doublons retirés`, n => `${n} écartées sur le titre`, n => `${n} non retenues après lecture`], v0_connues: n => `${n} études déjà connues`,
-  v0_unites: [n => `un fil pour ${n} références`, "un fil par étude"], v0_autre: "résultat mixte ou effet non testé",
-  v0_aria: (a, u, r, e) => `Schéma. ${a} références trouvées dans quatre bases, ${u} après retrait des doublons, ${r} résumés lus, ${e} études retenues en comptant celles déjà connues. Parmi elles, les études avec une taille d'effet, celles dont les données sont ouvertes et celles couvertes par la mesure commune.`,
   v3_surprise: "surprise", v3_attendu: "attendu", v3_inattendu: "inattendu",
   v3_chiffres: ["jeux de données mesurés de la même façon", "donnent un effet de même sens qu'avec la mesure de l'étude", "étendue de l'effet entre les tâches qui ont au moins deux jeux de données"], a: " à ",
   v3_aria: (t, j) => `Schéma. Les ${j} jeux de données de ${t} tâches sont suivis par un même modèle de langage, qui note la surprise de 0 à 1. Avec cette note, l'effet de la surprise sur la mémoire est positif dans certaines tâches et négatif dans d'autres.`,
@@ -1077,13 +1062,6 @@ const X = FR ? {
   p3_titre: "One measure of surprise for all tasks",
   p3_phrase: "We built a common measure of surprise. The same AI language model (LLM, large language model) follows each task and rates the surprise of each event from 0 to 1, which makes the tasks comparable.",
   v3_modele: ["the same AI language model (LLM)", "the same model"],
-  v0_titre: (a, b) => `From ${a} records to ${b} studies`,
-  v0_sous: "First the records found in the publication databases, and what remains after each screening step. Then the studies on the map, one thread per study, in the colour of its authors' conclusion.",
-  v0_bases: { openalex: "OpenAlex", pubmed: "PubMed", wos: "Web of Science", psycnet: "APA PsycNet" },
-  v0_etapes: ["records found", "without duplicates", "abstracts read", "studies retained"],
-  v0_sorties: [n => `${n} duplicates removed`, n => `${n} excluded on title`, n => `${n} not retained after reading`], v0_connues: n => `${n} studies already known`,
-  v0_unites: [n => `one thread per ${n} records`, "one thread per study"], v0_autre: "mixed result or effect not tested",
-  v0_aria: (a, u, r, e) => `Diagram. ${a} records found in four databases, ${u} after removing duplicates, ${r} abstracts read, ${e} studies retained including those already known. Among them, the studies with an effect size, those with open data and those covered by the common measure.`,
   v3_surprise: "surprise", v3_attendu: "expected", v3_inattendu: "unexpected",
   v3_chiffres: ["datasets measured in the same way", "give an effect in the same direction as with the study's own measure", "range of the effect across tasks with at least two datasets"], a: " to ",
   v3_aria: (t, j) => `Diagram. The ${j} datasets of ${t} tasks are followed by the same language model, which rates surprise from 0 to 1. With this rating, the effect of surprise on memory is positive in some tasks and negative in others.`,
@@ -1588,112 +1566,6 @@ const graduations = (sv, Xp, min, max, y0, y1, n, dec) => { const pas = pasRond(
     }
     const n = v => T.filter(t => t.verdict === v).length;
     chiffres(c, [[String(n("aide")), X.v2_chiffres[0], "var(--aide)"], [String(n("nuit")), X.v2_chiffres[1], "var(--nuit)"], [String(n("aucun")), X.v2_chiffres[2], "var(--creux)"]]);
-  });
-})();
-
-// ---------- visuel 0 : de la recherche dans les bases aux études de la carte ; un faisceau de fils qui s'amincit, puis un fil par étude ----------
-(() => {
-  const zone = document.getElementById("v0-zone"), F = D.flux, OR = S.origine_etudes, repos = matchMedia("(prefers-reduced-motion: reduce)").matches, f1 = v => v.toFixed(1);
-  document.getElementById("v0-titre").textContent = X.v0_titre(fr(F.brutes), fr(N1.etudes));
-  cle(zone.parentNode, [[traitCle("var(--aide)"), X.legende.aide], [traitCle("var(--nuit)"), X.legende.nuit], [traitCle("var(--aucun)"), X.legende.aucun], [sv => { traitCle("var(--creux)")(sv); sv.setAttribute("opacity", 0.5); }, X.v0_autre]]).style.margin = "0 0 8px";
-  zone.parentNode.appendChild(zone);
-  const NA = 260, unite = F.brutes / NA, BASES = ["openalex", "pubmed", "wos", "psycnet"].sort((u, v) => F[v] - F[u]);
-  const n2 = Math.round(F.uniques / unite), n3 = Math.round(F.resumes_lus / unite), n4 = Math.max(2, Math.round(OR.recherche / unite)), nt = Math.max(1, Math.round(OR.connues / unite));
-  const garde = (Lst, k) => Lst.filter((_, i) => Math.floor((i + 1) * k / Lst.length) > Math.floor(i * k / Lst.length));
-  const A1 = Array.from({ length: NA }, (_, i) => i), A2 = garde(A1, n2), A3 = garde(A2, n3), A4 = garde(A3, n4), R2 = new Map(A2.map((i, r) => [i, r])), R3 = new Map(A3.map((i, r) => [i, r])), R4 = new Map(A4.map((i, r) => [i, r]));
-  // fils de chaque base, en proportion de ses références (plus fort reste)
-  const parts = BASES.map(b => F[b] / unite), nb = parts.map(Math.floor); [...parts.keys()].sort((u, v) => (parts[v] - nb[v]) - (parts[u] - nb[u])).slice(0, NA - nb.reduce((s, v) => s + v, 0)).forEach(k => { nb[k]++; });
-  const NIV = [N4.etudes, N3.etudes, N2.etudes, N1.etudes], NE = N1.etudes;      // études qui atteignent chaque niveau, du centre de la carte vers l'extérieur
-  // un fil par étude, de la couleur de son point sur la carte ; les fils sont rangés par conclusion, si bien que chaque couleur forme une bande
-  const TEINTES = { aide: "var(--aide)", nuit: "var(--nuit)", aucun: "var(--aucun)", autre: "var(--creux)" }, FORCE = { aide: 0.9, nuit: 0.9, aucun: 0.9, autre: 0.4 }, RG = ["aide", "aucun", "autre", "nuit"], gr = e => { const g = GROUPE(e.sens); return TEINTES[g] ? g : "autre"; };
-  const ET = D.etudes.map(e => ({ g: gr(e), niv: e.niveau })).sort((u, v) => RG.indexOf(u.g) - RG.indexOf(v.g) || v.niv - u.niv);
-  const rangNiv = [2, 3, 4].map(s => { const m = new Map(); ET.forEach((e, i) => { if (e.niv >= s) m.set(i, m.size); }); return m; });
-  let grains = [], visible = false, tourne = false;
-  function boucle(t) {
-    if (!visible || !grains.length || document.hidden) { tourne = false; return; }
-    for (const g of grains) {
-      if (!g.pts) { const Lg = g.p.getTotalLength() * g.part, N = 60; g.pts = []; for (let k = 0; k <= N; k++) { const q = g.p.getPointAtLength(Lg * k / N); g.pts.push(q.x, q.y); } }
-      const u = (t * g.v + g.ph) % 1, s = u * (g.pts.length / 2 - 1), k = Math.floor(s), r = s - k;
-      g.e.setAttribute("cx", f1(g.pts[2 * k] + (g.pts[2 * k + 2] - g.pts[2 * k]) * r)); g.e.setAttribute("cy", f1(g.pts[2 * k + 1] + (g.pts[2 * k + 3] - g.pts[2 * k + 1]) * r));
-      g.e.setAttribute("opacity", Math.max(0, Math.min(1, u / 0.06, (1 - u) / g.fin)).toFixed(2));
-    }
-    requestAnimationFrame(boucle);
-  }
-  const lance = () => { if (!repos && visible && !tourne && grains.length) { tourne = true; requestAnimationFrame(boucle); } };
-  if (!repos && "IntersectionObserver" in window) new IntersectionObserver(Z => { visible = Z.some(z => z.isIntersecting); lance(); }, { rootMargin: "80px" }).observe(zone);
-  document.addEventListener("visibilitychange", lance);
-  redessine(() => {
-    zone.textContent = ""; grains = [];
-    const Wd = Math.max(280, zone.clientWidth), couche = Wd < 900, sp = couche ? (Wd < 520 ? 0.5 : 0.8) : Wd >= 1100 ? 1 : 0.86, ep = couche ? (Wd < 520 ? 0.55 : 0.8) : 0.9, demi = NE * sp / 2;
-    // u : avancée le long du flux ; w : écart à l'axe du flux. À l'horizontale sur grand écran, à la verticale sur petit écran.
-    const marge = couche ? 0 : 150, U = couche ? [34, 112, 196, 280, 384, 458, 540, 622, 704] : (S0 => [0, 0.1, 0.24, 0.38, 0.5, 0.6, 0.74, 0.87, 1].map(q => marge + q * S0))(Wd - marge - 26);
-    const H = couche ? U[8] + 44 : 56 + 2 * demi + 62, axe = couche ? (Wd < 520 ? Wd - demi - 12 : Wd * 0.62) : 56 + demi, P = (u, w) => couche ? [axe + w, u] : [u, axe + w], pt = (u, w) => { const [x, y] = P(u, w); return f1(x) + " " + f1(y); };
-    const lien = (u0, w0, u1, w1) => `C${pt(u0 + (u1 - u0) * 0.5, w0)} ${pt(u1 - (u1 - u0) * 0.5, w1)} ${pt(u1, w1)}`;
-    const sv = el("svg", { class: "v0", width: Wd, height: H, viewBox: `0 0 ${Wd} ${H}`, role: "img", "aria-label": X.v0_aria(fr(F.brutes), fr(F.uniques), fr(F.resumes_lus), fr(NE)) }, zone), defs = el("defs", {}, sv);
-    // dégradés : un fil qui sort du flux s'efface juste après l'étape où il s'arrête
-    const fondu = (id, u) => { const a = P(0, 0), b = P(u + (couche ? 46 : 0.085 * (Wd - marge)), 0), z = P(u, 0), g = el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: couche ? 0 : f1(z[0]), x2: couche ? 0 : f1(b[0]), y1: couche ? f1(z[1]) : 0, y2: couche ? f1(b[1]) : 0 }, defs);
-      el("stop", { offset: 0, style: "stop-color: var(--encre-2); stop-opacity: .7" }, g); el("stop", { offset: 1, style: "stop-color: var(--encre-2); stop-opacity: 0" }, g); };
-    const fondu2 = (id, u, coul, force) => { const b = P(u + (couche ? 46 : 0.085 * (Wd - marge)), 0), z = P(u, 0), g = el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: couche ? 0 : f1(z[0]), x2: couche ? 0 : f1(b[0]), y1: couche ? f1(z[1]) : 0, y2: couche ? f1(b[1]) : 0 }, defs);
-      el("stop", { offset: 0, style: `stop-color: ${coul}; stop-opacity: ${force}` }, g); el("stop", { offset: 1, style: `stop-color: ${coul}; stop-opacity: 0` }, g); };
-    [1, 2, 3].forEach(k => fondu("v0-f" + k, U[k])); [5, 6, 7].forEach(k => RG.forEach(g => fondu2(`v0-f${k}-${g}`, U[k], TEINTES[g], FORCE[g])));
-    const gF = el("g", { fill: "none", "stroke-linecap": "round", "stroke-width": ep }, sv), gG = repos ? null : el("g", { class: "v3-grains", "data-libre": 1 }, sv);
-    const plein = { stroke: "var(--encre-2)", "stroke-opacity": 0.7 }, grain = (p, part, fin, k) => { if (gG) grains.push({ p, part, fin, e: el("circle", { r: couche ? 1.5 : 2, fill: "var(--encre)", opacity: 0 }, gG), v: 1 / (7000 + 3800 * ((k * 37) % 53) / 53), ph: ((k * 29) % 53) / 53, pts: null }); };
-    // ---- première moitié : les références, de leur base au tri ----
-    const w1 = i => (i - (NA - 1) / 2) * sp * NE / NA, wR = (r, n) => (r - (n - 1) / 2) * sp * NE / NA, vide = (2 * demi - NA * 0.55 * sp * NE / NA) / (BASES.length - 1);
-    let rang = 0; const depart = [];      // écart de départ de chaque fil, dans le paquet de sa base
-    nb.forEach((n, b) => { const debut = -demi + rang * 0.55 * sp * NE / NA + b * vide; for (let k = 0; k < n; k++) depart.push({ w: debut + k * 0.55 * sp * NE / NA, b }); rang += n; });
-    A1.forEach(i => { let d = `M${pt(U[0], depart[i].w)}${lien(U[0], depart[i].w, U[1], w1(i))}`, style = plein, fin = 0.07, part = 1;
-      if (R2.has(i)) { const a = wR(R2.get(i), n2); d += lien(U[1], w1(i), U[2], a);
-        if (R3.has(i)) { const b3 = wR(R3.get(i), n3); d += lien(U[2], a, U[3], b3);
-          if (R4.has(i)) d += lien(U[3], b3, U[4], (R4.get(i) - (n4 + nt - 1) / 2 + nt) * 0.7);
-          else { d += lien(U[3], b3, U[3] + (U[4] - U[3]) * 0.8, b3 + 22 * (b3 >= 0 ? 1 : -1) + 14); style = { stroke: "url(#v0-f3)" }; fin = 0.3; part = 0.9; } }
-        else { d += lien(U[2], a, U[2] + (U[3] - U[2]) * 0.8, a * 1.1 + 12); style = { stroke: "url(#v0-f2)" }; fin = 0.3; part = 0.88; } }
-      else { d += lien(U[1], w1(i), U[1] + (U[2] - U[1]) * 0.8, w1(i) * 1.1 + 12); style = { stroke: "url(#v0-f1)" }; fin = 0.35; part = 0.8; }
-      const p = el("path", { d, ...style, "data-trace": 1 }, gF); if (R3.has(i) || i % 9 === 4) grain(p, part, fin, i); });
-    // études déjà connues : quelques fils qui rejoignent le flux juste avant le disque
-    const uc = U[3] + (U[4] - U[3]) * (couche ? 0.62 : 0.42), wc = -(couche ? 30 : 46);
-    for (let k = 0; k < nt; k++) { const p = el("path", { d: `M${pt(uc, wc + k * 1.6)}${lien(uc, wc + k * 1.6, U[4], (k - (n4 + nt - 1) / 2) * 0.7)}`, ...plein, "data-trace": 1 }, gF); grain(p, 1, 0.07, 300 + k); }
-    // ---- seconde moitié : un fil par étude, qui va jusqu'au niveau atteint par l'étude ----
-    const wE = (i, n) => (i - (n - 1) / 2) * sp, wS = (i, s) => wE(rangNiv[s - 2].get(i), rangNiv[s - 2].size);
-    ET.forEach((e, i) => { const coul = TEINTES[e.g], w0 = wE(i, NE); let d = `M${pt(U[4], w0 * 0.03)}${lien(U[4], w0 * 0.03, U[5], w0)}`, style = { stroke: coul, "stroke-opacity": FORCE[e.g] }, fin = 0.07, part = 1;
-      if (e.niv >= 2) { d += lien(U[5], w0, U[6], wS(i, 2));
-        if (e.niv >= 3) { d += lien(U[6], wS(i, 2), U[7], wS(i, 3));
-          if (e.niv >= 4) d += lien(U[7], wS(i, 3), U[8], wS(i, 4));
-          else { d += lien(U[7], wS(i, 3), U[7] + (U[8] - U[7]) * 0.8, wS(i, 3) * 1.15 + 10); style = { stroke: `url(#v0-f7-${e.g})` }; fin = 0.3; part = 0.9; } }
-        else { d += lien(U[6], wS(i, 2), U[6] + (U[7] - U[6]) * 0.8, wS(i, 2) * 1.1 + 10); style = { stroke: `url(#v0-f6-${e.g})` }; fin = 0.3; part = 0.88; } }
-      else { d += lien(U[5], w0, U[5] + (U[6] - U[5]) * 0.8, w0 * 1.06 + 8); style = { stroke: `url(#v0-f5-${e.g})` }; fin = 0.35; part = 0.8; }
-      const p = el("path", { d, ...style, "data-trace": 1 }, gF); if (e.niv >= 4 ? rangNiv[2].get(i) % 2 === 0 : i % 11 === 5) grain(p, part, fin, 400 + i);
-      if (e.niv >= 4) { const [x, y] = P(U[8], wS(i, 4)); el("circle", { cx: f1(x), cy: f1(y), r: couche ? 1.2 : 1.7, fill: coul }, sv); } });
-    // le disque : les fils des références y entrent, un fil par étude en sort
-    { const [x, y] = P(U[4], 0), rd = couche ? 9 : 12;
-      if (!repos) { const gO = el("g", { class: "v3-ondes", "data-libre": 1 }, sv); [0, 1].forEach(k => el("circle", { class: "v3-onde" + (k ? " b" : ""), cx: f1(x), cy: f1(y), r: rd, fill: "none", stroke: "var(--encre)", "stroke-width": 1 }, gO)); }
-      el("circle", { cx: f1(x), cy: f1(y), r: rd, fill: "var(--carte)", stroke: "var(--encre)", "stroke-width": 1.5 }, sv); }
-    // ---- textes ----
-    const NB = [fr(F.brutes), fr(F.uniques), fr(F.resumes_lus), fr(NE), null, fr(NIV[2]), fr(NIV[1]), fr(NIV[0])], NOM = [...X.v0_etapes, null, NOMS[2], NOMS[3], NOMS[4]];
-    const sorties = [F.brutes - F.uniques, F.uniques - F.resumes_lus, F.resumes_lus - OR.recherche], haut = [demi, wR(n2 - 1, n2) + 6, wR(n3 - 1, n3) + 6];
-    if (!couche) {
-      [1, 2, 3, 4, 6, 7, 8].forEach((k, j) => { const anc = k === 8 ? "end" : "middle", x = k === 8 ? Wd - 2 : U[k];
-        el("text", { x: f1(x), y: 17, "text-anchor": anc, "font-size": 17, "font-weight": 650, fill: "var(--encre)", style: "font-stretch: 88%; font-variant-numeric: tabular-nums" }, sv).textContent = NB[k - 1];
-        el("text", { x: f1(x), y: 34, "text-anchor": anc, "font-size": 12.5, fill: "var(--encre-2)" }, sv).textContent = NOM[k - 1]; });
-      BASES.forEach((b, k) => { const L = depart.filter(q => q.b === k), yc = axe + (L[0].w + L[L.length - 1].w) / 2;
-        el("text", { x: marge - 12, y: f1(yc - 1), "text-anchor": "end", "font-size": 13, fill: "var(--encre)" }, sv).textContent = X.v0_bases[b];
-        el("text", { x: marge - 12, y: f1(yc + 15), "text-anchor": "end", "font-size": 12, fill: "var(--encre-3)", style: "font-variant-numeric: tabular-nums" }, sv).textContent = fr(F[b]); });
-      sorties.forEach((n, k) => el("text", { x: f1((U[k + 1] + U[k + 2]) / 2 + (U[k + 2] - U[k + 1]) * 0.12), y: f1(axe + haut[k] + 30 + (k === 0 ? 4 : 0)), "text-anchor": "middle", "font-size": 12, fill: "var(--encre-3)", style: HALO }, sv).textContent = X.v0_sorties[k](fr(n)));
-      el("text", { x: f1(uc), y: f1(axe + wc - 9), "text-anchor": "middle", "font-size": 12, fill: "var(--encre-3)", style: HALO }, sv).textContent = X.v0_connues(fr(OR.connues));
-      el("text", { class: "v3-cap", x: marge, y: H - 6, "font-size": 11, "font-weight": 600, fill: "var(--encre-3)" }, sv).textContent = X.v0_unites[0](fr(Math.round(unite)));
-      el("text", { class: "v3-cap", x: Wd - 2, y: H - 6, "text-anchor": "end", "font-size": 11, "font-weight": 600, fill: "var(--encre-3)" }, sv).textContent = X.v0_unites[1];
-    } else {
-      const xt = Wd < 520 ? 0 : Math.max(0, axe - demi - 250), large = axe - demi - 14 - xt;
-      [1, 2, 3, 4, 6, 7, 8].forEach(k => { const y = U[k] + (k === 4 ? 4 : 0);
-        el("text", { x: xt, y: y - 3, "font-size": 16, "font-weight": 650, fill: "var(--encre)", style: "font-stretch: 88%; font-variant-numeric: tabular-nums" }, sv).textContent = NB[k - 1];
-        el("text", { x: xt, y: y + 13, "font-size": 12, fill: "var(--encre-2)" }, sv).textContent = NOM[k - 1]; });
-      sorties.forEach((n, k) => { const tx = el("text", { x: xt, y: f1(k === 2 ? U[3] + 40 : (U[k + 1] + U[k + 2]) / 2 + 12), "font-size": 11, fill: "var(--encre-3)" }, sv); tient(tx, X.v0_sorties[k](fr(n)), k === 2 ? axe - 18 - xt : large); });
-      { const tx = el("text", { x: xt, y: f1(uc + 4), "font-size": 11, fill: "var(--encre-3)" }, sv); tient(tx, X.v0_connues(fr(OR.connues)), axe + wc - 10 - xt); }
-      BASES.forEach((b, k) => { const tx = el("text", { x: xt, y: 11 + k * 14, "font-size": 11, fill: "var(--encre-2)" }, sv); tx.textContent = X.v0_bases[b]; el("tspan", { dx: 6, fill: "var(--encre-3)" }, tx).textContent = fr(F[b]); });
-      el("text", { class: "v3-cap", x: xt, y: U[1] + 32, "font-size": 10, "font-weight": 600, fill: "var(--encre-3)" }, sv).textContent = X.v0_unites[0](fr(Math.round(unite)));
-      el("text", { class: "v3-cap", x: xt, y: U[4] + 36, "font-size": 10, "font-weight": 600, fill: "var(--encre-3)" }, sv).textContent = X.v0_unites[1];
-    }
-    lance();
   });
 })();
 
