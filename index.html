@@ -370,9 +370,14 @@ summary { cursor: pointer; font-weight: 600; }
 .scene-titre .chapeau { font-size: clamp(15px, 1.25vw, 18px); color: var(--encre-2); max-width: 54ch; margin: 0 auto 22px; }
 .scene-titre .tutelles { justify-content: center; margin: 28px 0 0; }
 .scene-titre .tutelles span { height: 50px; }
-.scene-bas { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; font-size: 13px; letter-spacing: .03em; color: var(--encre-3); }
-.scene-bas::after { content: ""; display: block; width: 9px; height: 9px; margin: 10px auto 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; animation: scene-fleche 2.4s ease-in-out infinite; }
-@keyframes scene-fleche { 50% { translate: 0 6px; opacity: .45; } }
+.scene-bas { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 3; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.scene-bas p { margin: 0; font-size: 13px; letter-spacing: .03em; color: var(--encre-2); }
+.scene-suite { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 17px 9px 20px; border: 1.5px solid var(--encre); border-radius: 999px; background: var(--fond); color: var(--encre); cursor: pointer; }
+.scene-suite:focus-visible { outline: 2px solid var(--aide); outline-offset: 3px; }
+.scene-suite svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: scene-fleche 1.7s ease-in-out infinite; }
+@media (hover: hover) { .scene-suite:hover { background: var(--encre); color: var(--fond); } }
+@media (max-height: 620px) { .scene-bas { bottom: 14px; } .scene-bas p { display: none; } }
+@keyframes scene-fleche { 50% { translate: 0 4px; } }
 @keyframes scene-monte { from { opacity: 0; translate: 0 26px; } }
 @keyframes ap-point { from { opacity: 0; scale: .1; } }
 .anime .scene-titre > * { animation: scene-monte 1.3s cubic-bezier(.16, .7, .2, 1) backwards; }
@@ -436,7 +441,10 @@ summary { cursor: pointer; font-weight: 600; }
           <span><img src="logos/aphp.png" alt="Assistance publique - Hôpitaux de Paris" style="height:15px"></span>
         </div>
       </div>
-      <p class="scene-bas" id="scene-bas" data-t="scene_bas"></p>
+      <div class="scene-bas" id="scene-bas">
+        <p data-t="scene_bas"></p>
+        <button type="button" class="scene-suite" id="scene-suite"><span data-t="scene_suite"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10.5M3.5 8.5 8 13l4.5-4.5"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -689,7 +697,7 @@ const part = o => o.total ? (FR ? `${fr(o.aide)} sur ${fr(o.total)} (${pc(100 * 
 const X = FR ? {
   titre_page: "Surprise et mémoire : revue de la littérature, méta-analyse et méga-analyse",
   description: "Carte des études qui ont testé l'effet de la surprise sur la mémoire.",
-  barre_titre: "Surprise et mémoire", barre_liste: "Liste des études", scene_bas: "Chaque point est une expérience publiée",
+  barre_titre: "Surprise et mémoire", barre_liste: "Liste des études", scene_bas: "Chaque point est une expérience publiée", scene_suite: "Faire défiler",
   h1: "La surprise aide-t-elle à mémoriser ?", sous_titre: "Revue de la littérature, méta-analyse et méga-analyse", auteurs: "Nicolas Dibot et Marine Lunven",
   chapeau1: `Selon une idée répandue, un événement inattendu se retient mieux qu'un événement attendu. Les ${fr(N1.etudes)} études que nous avons recensées utilisent des tâches variées et n'aboutissent pas aux mêmes conclusions.`,
   chapeau2: "Nous avons recherché les études sur cette question et lu leurs articles. Nous avons refait les analyses de celles dont les données sont en ligne, puis construit une mesure de la surprise commune à toutes les tâches. Sur la carte, les études sont réparties en quatre anneaux emboîtés, décrits ci-dessus. Ceux du centre regroupent les études pour lesquelles nous disposons du plus d'éléments.",
@@ -921,7 +929,7 @@ const X = FR ? {
 } : {
   titre_page: "Surprise and memory: literature review, meta-analysis and mega-analysis",
   description: "A map of the studies that tested the effect of surprise on memory.",
-  barre_titre: "Surprise and memory", barre_liste: "List of studies", scene_bas: "Each dot is one published experiment",
+  barre_titre: "Surprise and memory", barre_liste: "List of studies", scene_bas: "Each dot is one published experiment", scene_suite: "Scroll down",
   h1: "Does surprise help us remember?", sous_titre: "Literature review, meta-analysis and mega-analysis", auteurs: "Nicolas Dibot and Marine Lunven",
   chapeau1: `It is commonly thought that an unexpected event is remembered better than an expected one. The ${fr(N1.etudes)} studies we identified use varied tasks and do not reach the same conclusions.`,
   chapeau2: "We searched for the studies on this question and read their articles. We re-ran the analyses of those whose data are online, then built a measure of surprise common to all tasks. On the map, the studies are spread over four nested rings, described above. The central rings hold the studies for which we have the most material.",
@@ -2342,10 +2350,16 @@ redessine(colle); addEventListener("load", colle); if (document.fonts && documen
   const vol = pts.map((p, i) => { const dx = p.x0 - CX, dy = p.y0 - CY, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx), u = (i * 0.61803398875) % 1, v = (i * 0.754877666) % 1;
     p.g.style.setProperty("--ret", Math.round(250 + 1500 * v) + "ms");
     return { g: p.g, x0: p.x0, y0: p.y0, r, a, rs: R * (1.12 + 1.5 * Math.pow(u, 0.8)), as: a - (0.7 + 1.1 * v), w: 0.6 * r / R + 0.4 * v, s: 0.5 + 0.35 * u }; });
+  // le bouton du bas de la scène fait défiler jusqu'à la carte rangée ; au premier geste du lecteur, le défilement lui est rendu
+  document.getElementById("scene-suite").addEventListener("click", () => {
+    const d0 = scrollY, d1 = scene.getBoundingClientRect().top + scrollY + scene.offsetHeight - innerHeight, t0 = performance.now(), duree = 2600; let rendu = false;
+    ["wheel", "touchstart", "keydown"].forEach(n => addEventListener(n, () => { rendu = true; }, { passive: true, once: true }));
+    const pas = t => { if (rendu) return; const k = borne((t - t0) / duree); scrollTo({ top: d0 + (d1 - d0) * doux(k), behavior: "instant" }); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas); });
   let enVol = null;
   function pose(p) {
     const e0 = borne((p - 0.03) / 0.25); titre.style.opacity = (1 - e0).toFixed(3); titre.style.transform = `translateY(${(-80 * e0).toFixed(1)}px) scale(${(1 - 0.05 * e0).toFixed(3)})`; titre.style.visibility = e0 >= 1 ? "hidden" : "";
-    bas.style.opacity = (1 - borne(p / 0.06)).toFixed(3);
+    bas.style.opacity = (1 - borne(p / 0.06)).toFixed(3); bas.style.visibility = p >= 0.06 ? "hidden" : "";
     const vole = p < 0.9;
     if (vole !== enVol) { enVol = vole; carte.classList.toggle("vol", vole); if (!vole) { gA.style.opacity = ""; vol.forEach(o => { o.g.style.transform = ""; o.g.style.opacity = ""; }); } }
     if (!vole) return;
