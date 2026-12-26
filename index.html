@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Surprise et mémoire</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Archivo"; src: url(polices/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { color-scheme: light; --fond: #f6f7f9; --encre: #12161a; --encre-2: #454c53; --encre-3: #69717a; --aide: #2a78d6; --nuit: #d4501c; --neutre: #9aa2aa; --marge: clamp(20px, 5.4vw, 84px); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { color-scheme: dark; --fond: #0b0d0f; --encre: #eceef0; --encre-2: #b9bfc5; --encre-3: #8a9199; --aide: #3987e5; --nuit: #d95926; --neutre: #6c737b; } }
+:root[data-theme="dark"] { color-scheme: dark; --fond: #0b0d0f; --encre: #eceef0; --encre-2: #b9bfc5; --encre-3: #8a9199; --aide: #3987e5; --nuit: #d95926; --neutre: #6c737b; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; background: var(--fond); color: var(--encre); font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.45; }
+.passe body > * { visibility: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 4px; border-radius: 2px; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+header { position: fixed; inset: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 18px; height: 56px; padding-inline: max(var(--marge), 50% - 640px); font-size: 14.5px; z-index: 1; }
+header button { background: none; border: 0; padding: 8px 0; color: var(--encre-3); cursor: pointer; }
+header button:hover, header button[aria-pressed="true"] { color: var(--encre); }
+header button[aria-pressed="true"] { font-weight: 640; }
+header div { display: flex; gap: 10px; }
+main { position: relative; width: 100%; padding: 84px max(var(--marge), 50% - 640px) 48px; transition: opacity .45s; }
+#bloc { width: fit-content; max-width: 100%; }
+h1 { margin: 0; font-size: clamp(44px, 6.4vw, 96px); font-weight: 640; font-stretch: 82%; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
+#dire { margin: 24px 0 0; font-size: clamp(18px, 1.6vw, 22px); color: var(--encre-2); max-width: 27em; }
+form { margin-top: clamp(34px, 6vh, 56px); max-width: 32em; }
+form > label { display: block; font-size: 15px; color: var(--encre-2); }
+.champ { display: flex; align-items: baseline; gap: 16px; border-bottom: 1.5px solid var(--encre); }
+.champ:focus-within { border-bottom-width: 2.5px; margin-bottom: -1px; }
+#mot { flex: 1; min-width: 0; padding: 8px 0 11px; border: 0; border-radius: 0; background: none; font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; outline: 0; }
+#voir { background: none; border: 0; padding: 8px 0; font-size: 15px; color: var(--encre-3); cursor: pointer; }
+#voir:hover { color: var(--encre); }
+#note { margin: 12px 0 0; min-height: 2.9em; font-size: 15px; color: var(--encre-3); }
+#note.faux { color: var(--encre); font-weight: 580; }
+.suite { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 10px; }
+.plein { padding: 12px 20px 13px; border: 0; border-radius: 3px; background: var(--encre); color: var(--fond); font-weight: 580; cursor: pointer; }
+.plein:hover { background: var(--encre-2); }
+.plein:disabled { background: var(--encre-3); cursor: progress; }
+.garder { display: flex; align-items: center; gap: 9px; font-size: 15px; color: var(--encre-2); cursor: pointer; }
+.garder input { width: 18px; height: 18px; margin: 0; accent-color: var(--encre); }
+.part main, .part header { opacity: 0; transition: opacity .3s; }
+@media (max-height: 520px) { h1 { font-size: 40px; } #dire { margin-top: 10px; font-size: 16px; } form { margin-top: 16px; } #note { min-height: 1.5em; margin-top: 8px; } main { padding-top: 58px; padding-bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<header>
+  <button type="button" id="theme"></button>
+  <div role="group" id="langue"><button type="button" data-langue="fr" lang="fr">FR</button><button type="button" data-langue="en" lang="en">EN</button></div>
+</header>
+<main>
+  <div id="bloc">
+    <h1 id="titre"></h1>
+    <p id="dire"></p>
+    <form id="porte">
+      <input type="text" autocomplete="username" value="surprise-memoire" hidden>
+      <label for="mot" id="nom"></label>
+      <div class="champ"><input type="password" id="mot" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="note" required><button type="button" id="voir" aria-pressed="false"></button></div>
+      <p id="note" aria-live="polite"></p>
+      <div class="suite"><button class="plein" id="ouvrir"></button><label class="garder"><input type="checkbox" id="garder"><span id="retenir"></span></label></div>
+    </form>
+  </div>
+</main>
+<noscript><p style="padding:90px 24px">Cette page a besoin de JavaScript. This page needs JavaScript.</p></noscript>
+<script>
+// La page elle-même est dans le fichier chiffré COFFRE. Mot de passe -> PBKDF2-SHA-512 -> clé AES-256-GCM. Tout se passe dans ce navigateur : le mot de passe n'est envoyé nulle part.
+(() => {
+  const COFFRE = "index.bin", CLE = "cle-surprise-memoire", R = document.documentElement, $ = s => document.getElementById(s), fin = new AbortController(), ecoute = (o, e, f) => o.addEventListener(e, f, { signal: fin.signal });
+  const rang = n => { try { return window[n]; } catch { return null; } }, L = rang("localStorage"), S = rang("sessionStorage"), lit = (b, k) => { try { return b.getItem(k); } catch { return null; } }, garde = (b, k, v) => { try { b.setItem(k, v); } catch {} }, ote = k => [L, S].forEach(b => { try { b.removeItem(k); } catch {} });
+  const MOTS = {
+    fr: { titre: "Surprise et mémoire", dire: "Cette page est réservée. Entrez le mot de passe que vous avez reçu.", nom: "Mot de passe", ouvrir: "Ouvrir la page", ouvre: "Ouverture…", retenir: "S'en souvenir sur cet appareil", voir: ["Afficher", "Masquer"], theme: ["Mode clair", "Mode sombre"], note: "Les majuscules, les accents et les espaces ne comptent pas.", faux: "Ce mot de passe n'ouvre pas la page. Vérifiez-le et réessayez.", panne: "La page ne s'est pas chargée. Vérifiez votre connexion, puis rechargez.", vieux: "Ce navigateur est trop ancien pour ouvrir la page. Mettez-le à jour ou essayez-en un autre." },
+    en: { titre: "Surprise and memory", dire: "This page is private. Enter the password you were given.", nom: "Password", ouvrir: "Open the page", ouvre: "Opening…", retenir: "Remember on this device", voir: ["Show", "Hide"], theme: ["Light mode", "Dark mode"], note: "Capital letters, accents and spaces do not matter.", faux: "This password does not open the page. Check it and try again.", panne: "The page did not load. Check your connection, then reload.", vieux: "This browser is too old to open the page. Update it or try another one." } };
+
+  // langue et thème : mêmes règles que la page
+  const connue = v => v === "fr" || v === "en", q = new URLSearchParams(location.search).get("lang"), systeme = matchMedia("(prefers-color-scheme: dark)"), sombre = () => R.dataset.theme ? R.dataset.theme === "dark" : systeme.matches;
+  let langue = connue(q) ? q : connue(lit(L, "langue")) ? lit(L, "langue") : (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en", etat = "note", T;
+  const th = lit(L, "theme"); if (th === "dark" || th === "light") R.dataset.theme = th;
+  const dit = () => { T = MOTS[langue]; R.lang = langue; document.title = T.titre; ["titre", "dire", "nom", "retenir"].forEach(k => { $(k).textContent = T[k]; }); $("ouvrir").textContent = $("ouvrir").disabled ? T.ouvre : T.ouvrir; $("note").textContent = T[etat]; $("note").classList.toggle("faux", etat !== "note"); $("voir").textContent = T.voir[$("mot").type === "text" ? 1 : 0]; $("theme").textContent = T.theme[sombre() ? 0 : 1]; $("langue").setAttribute("aria-label", langue === "fr" ? "Langue" : "Language"); $("langue").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.langue === langue)); };
+  const annonce = e => { etat = e; $("mot").setAttribute("aria-invalid", e === "faux"); dit(); };
+  ecoute($("langue"), "click", e => { const l = e.target.dataset.langue; if (!l) return; langue = l; garde(L, "langue", l); const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); dit(); });
+  ecoute($("theme"), "click", () => { R.dataset.theme = sombre() ? "light" : "dark"; garde(L, "theme", R.dataset.theme); dit(); peint(); }); ecoute(systeme, "change", () => { dit(); peint(); });
+  ecoute($("voir"), "click", () => { const m = $("mot"); m.type = m.type === "text" ? "password" : "text"; $("voir").setAttribute("aria-pressed", m.type === "text"); dit(); m.focus(); });
+
+  // un ciel de points, comme l'ouverture de la page ; il s'écarte quand la porte s'ouvre
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, toile = $("ciel"), c = toile.getContext("2d"), TAU = Math.PI * 2; let graine = 7, points = [], l = 0, h = 0, depart = 0, fini = false;
+  const alea = () => { graine = (graine + 0x6D2B79F5) | 0; let t = Math.imul(graine ^ (graine >>> 15), 1 | graine); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const place = () => { l = innerWidth; h = innerHeight; const d = Math.min(2, devicePixelRatio || 1); toile.width = l * d; toile.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); graine = 7; const z = $("bloc").getBoundingClientRect(), u = $("theme").getBoundingClientRect(), n = l < 700 ? 150 : 340; points = [];
+    for (let i = 0; i < n; i++) { let x, y, k = 0; do { x = (alea() * 1.08 - .04) * l; y = (alea() * 1.08 - .04) * h; } while (++k < 40 && (x > z.left - 28 && x < z.right + 28 && y > z.top - 28 && y < z.bottom + 28 || x > u.left - 20 && y < 64)); const p = alea(); points.push({ x, y, r: 1.3 + p * p * (l < 700 ? 2.6 : 4), s: Math.floor(alea() * 5), v: alea() * TAU }); } peint(); };
+  const peint = (t = 0) => { if (fini) return; const st = getComputedStyle(R), teinte = ["aide", "nuit", "neutre", "encre-3"].map(k => st.getPropertyValue(`--${k}`)), e = depart ? Math.min(1, (performance.now() - depart) / 620) : 0, w = e * e * 1.5; c.clearRect(0, 0, l, h);
+    for (const p of points) { const x = p.x + 5 * Math.sin(t * .00022 + p.v) + (p.x - l / 2) * w, y = p.y + 5 * Math.cos(t * .00019 + p.v * 1.7) + (p.y - h / 2) * w, r = p.r * (1 + w); c.globalAlpha = .6 * (1 - e * e); c.beginPath();
+      if (p.s === 3) { c.arc(x, y, r, 1.5708, 4.7124); c.fillStyle = teinte[0]; c.fill(); c.beginPath(); c.arc(x, y, r, -1.5708, 1.5708); c.fillStyle = teinte[1]; c.fill(); } else if (p.s === 4) { c.arc(x, y, Math.max(.6, r - .7), 0, TAU); c.lineWidth = 1.2; c.strokeStyle = teinte[3]; c.stroke(); } else { c.arc(x, y, r, 0, TAU); c.fillStyle = teinte[p.s]; c.fill(); } } };
+  const anime = t => { if (fini) return; peint(t); requestAnimationFrame(anime); };
+
+  // le coffre : 4 octets de repère, 16 de sel, 4 pour le nombre de tours, 12 de vecteur, puis la page compressée et chiffrée
+  const simple = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const sait = window.crypto && crypto.subtle && window.DecompressionStream, paquet = fetch(COFFRE, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("panne"); return r.arrayBuffer(); }).then(b => ({ tete: b.slice(0, 36), sel: b.slice(4, 20), tours: new DataView(b).getUint32(20), iv: b.slice(24, 36), corps: b.slice(36) })); paquet.catch(() => {});
+  const derive = async (mot, o) => crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-512", salt: o.sel, iterations: o.tours }, await crypto.subtle.importKey("raw", new TextEncoder().encode(simple(mot)), "PBKDF2", false, ["deriveBits"]), 256);
+  const ouvre = async (brute, o) => { const clair = await crypto.subtle.decrypt({ name: "AES-GCM", iv: o.iv, additionalData: o.tete }, await crypto.subtle.importKey("raw", brute, "AES-GCM", false, ["decrypt"]), o.corps); return new Response(new Blob([clair]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); };
+  const montre = page => { fini = true; fin.abort(); R.classList.remove("passe", "part"); document.open(); document.write(page); document.close(); };
+  const enTexte = b => btoa(String.fromCharCode(...new Uint8Array(b))), enOctets = t => Uint8Array.from(atob(t), x => x.charCodeAt(0));
+
+  ecoute($("porte"), "submit", async e => { e.preventDefault(); if (!sait) return annonce("vieux"); $("ouvrir").disabled = true; annonce("note"); let o; try { o = await paquet; } catch { $("ouvrir").disabled = false; return annonce("panne"); }
+    let brute, page; try { brute = await derive($("mot").value, o); page = await ouvre(brute, o); } catch { $("ouvrir").disabled = false; annonce("faux"); $("mot").focus(); $("mot").select(); return; }
+    garde(S, CLE, enTexte(brute)); if ($("garder").checked) garde(L, CLE, enTexte(brute)); if (calme) return montre(page); R.classList.add("part"); depart = performance.now(); setTimeout(() => montre(page), 640); });
+  const seul = () => { R.classList.remove("passe"); place(); ecoute(window, "resize", place); if (!calme) requestAnimationFrame(anime); if (matchMedia("(hover: hover)").matches) $("mot").focus({ preventScroll: true }); if (document.fonts) document.fonts.ready.then(() => { if (!fini) place(); }); };
+  const connu = sait && (lit(S, CLE) || lit(L, CLE)); if (connu) R.classList.add("passe"); dit(); if (!sait) annonce("vieux");
+  if (connu) paquet.then(o => ouvre(enOctets(connu), o)).then(page => { garde(S, CLE, connu); montre(page); }, x => { if (x.message === "panne") etat = "panne"; else ote(CLE); dit(); seul(); }); else seul();      // déjà ouverte dans cet onglet ou sur cet appareil
+})();
+</script>
+</body>
+</html>
